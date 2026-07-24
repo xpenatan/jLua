@@ -7,7 +7,9 @@ import lua.extension.LuaErrorStatus;
 import lua.extension.LuaExt;
 
 public final class LuaBasicSample {
+    private static final long INTEGER_SMOKE_VALUE = 4_294_967_297L;
     private static final String SCRIPT =
+            "assert(_VERSION == \"Lua 5.5\", \"Expected Lua 5.5, got \" .. tostring(_VERSION))\n" +
             "local time = 0.0\n" +
             "function render(delta)\n" +
             "    time = time + delta\n" +
@@ -46,6 +48,9 @@ public final class LuaBasicSample {
             LuaErrorStatus status = lua.buildScript(SCRIPT);
             if(!status.isValid()) {
                 fail(status.getError(), null);
+                return;
+            }
+            if(!verifyIntegerRoundTrip()) {
                 return;
             }
             ready = true;
@@ -103,6 +108,33 @@ public final class LuaBasicSample {
                 return 0;
             }
         });
+    }
+
+    private boolean verifyIntegerRoundTrip() {
+        LuaState luaState = lua.getLuaState();
+        luaState.lua_pushinteger(INTEGER_SMOKE_VALUE);
+        luaState.lua_setglobal("__jlua_integer_smoke");
+        luaState.lua_getglobal("__jlua_integer_smoke");
+
+        if(luaState.lua_isinteger(-1) == 0) {
+            luaState.lua_pop(1);
+            fail("jLua did not preserve the Lua integer type", null);
+            return false;
+        }
+
+        long actual = luaState.lua_tointeger(-1);
+        luaState.lua_pop(1);
+        luaState.lua_pushnil();
+        luaState.lua_setglobal("__jlua_integer_smoke");
+        if(actual != INTEGER_SMOKE_VALUE) {
+            fail(
+                    "jLua 64-bit integer round-trip failed: expected " +
+                            INTEGER_SMOKE_VALUE + ", got " + actual,
+                    null
+            );
+            return false;
+        }
+        return true;
     }
 
     private void fail(String message, Throwable error) {

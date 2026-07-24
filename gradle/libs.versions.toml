@@ -1,11 +1,11 @@
 [versions]
 jLuaGroup = "com.github.xpenatan.jLua"
 jLuaName = "jLua"
-jLuaRelease = "5.4.6.0"
+jLuaRelease = "5.5.0.0"
 jLuaSnapshot = "-SNAPSHOT"
-luaSource = "5.4.6"
+luaSource = "5.5.0"
 
-jParser = "1.2.5"
+jParser = "-SNAPSHOT"
 libfdx = "-SNAPSHOT"
 gdx = "1.14.2"
 gdxTeaVM = "1.6.0"
@@ -16,14 +16,6 @@ desugarJdkLibs = "2.0.3"
 [libraries]
 jParserApiCore = { module = "com.github.xpenatan.jParser:api-core", version.ref = "jParser" }
 jParserApiWeb = { module = "com.github.xpenatan.jParser:api-web", version.ref = "jParser" }
-jParserGenBuild = { module = "com.github.xpenatan.jParser:gen-build", version.ref = "jParser" }
-jParserGenBuildTool = { module = "com.github.xpenatan.jParser:gen-build-tool", version.ref = "jParser" }
-jParserGenC = { module = "com.github.xpenatan.jParser:gen-c", version.ref = "jParser" }
-jParserGenCore = { module = "com.github.xpenatan.jParser:gen-core", version.ref = "jParser" }
-jParserGenFfm = { module = "com.github.xpenatan.jParser:gen-ffm", version.ref = "jParser" }
-jParserGenIdl = { module = "com.github.xpenatan.jParser:gen-idl", version.ref = "jParser" }
-jParserGenJni = { module = "com.github.xpenatan.jParser:gen-jni", version.ref = "jParser" }
-jParserGenWeb = { module = "com.github.xpenatan.jParser:gen-web", version.ref = "jParser" }
 jParserLoaderC = { module = "com.github.xpenatan.jParser:loader-c", version.ref = "jParser" }
 jParserLoaderCore = { module = "com.github.xpenatan.jParser:loader-core", version.ref = "jParser" }
 jParserLoaderWeb = { module = "com.github.xpenatan.jParser:loader-web", version.ref = "jParser" }
@@ -67,17 +59,6 @@ gdxPlatform = { module = "com.badlogicgames.gdx:gdx-platform", version.ref = "gd
 desugarJdkLibs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 
 [bundles]
-jParserBuilder = [
-    "jParserGenCore",
-    "jParserGenBuild",
-    "jParserGenBuildTool",
-    "jParserGenC",
-    "jParserGenFfm",
-    "jParserGenWeb",
-    "jParserGenJni",
-    "jParserGenIdl",
-    "jParserRuntimeCore",
-]
 jParserBase = [
     "jParserLoaderCore",
     "jParserApiCore",
@@ -121,6 +102,7 @@ jParserDesktopFfmNatives = [
 
 [plugins]
 easyPublishing = { id = "com.github.xpenatan.easy-publishing", version.ref = "easyPublishing" }
+jParser = { id = "com.github.xpenatan.jparser", version.ref = "jParser" }
 libfdx = { id = "io.github.libfdx", version.ref = "libfdx" }
 gdxTeaVM = { id = "com.github.xpenatan.gdx-teavm", version.ref = "gdxTeaVM" }
 androidApplication = { id = "com.android.application", version.ref = "androidGradlePlugin" }

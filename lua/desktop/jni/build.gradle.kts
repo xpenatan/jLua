@@ -1,3 +1,6 @@
+import org.gradle.api.GradleException
+import org.gradle.nativeplatform.platform.internal.DefaultNativePlatform
+
 plugins {
     id("java-library")
 }
@@ -16,10 +19,30 @@ val nativePaths = listOf(
     "$nativeRoot/mac/arm/jni/libluaarm64.dylib"
 )
 
+val currentOs = DefaultNativePlatform.getCurrentOperatingSystem()
+val currentArch = DefaultNativePlatform.getCurrentArchitecture().name.lowercase()
+val isX64 = currentArch == "x86-64" || currentArch == "x86_64" || currentArch == "amd64"
+val isArm64 = currentArch == "aarch64" || currentArch == "arm64"
+val hostNative = when {
+    currentOs.isWindows && isX64 ->
+        ":lua:builder:jParser_build_windows64_jni" to file(nativePaths[0])
+    currentOs.isLinux && isX64 ->
+        ":lua:builder:jParser_build_linux64_jni" to file(nativePaths[1])
+    currentOs.isMacOsX && isX64 ->
+        ":lua:builder:jParser_build_mac64_jni" to file(nativePaths[2])
+    currentOs.isMacOsX && isArm64 ->
+        ":lua:builder:jParser_build_macArm_jni" to file(nativePaths[3])
+    else -> throw GradleException("Unsupported desktop JNI platform: ${currentOs.name} $currentArch")
+}
+
 tasks.named<Jar>("jar") {
-    from(provider {
-        nativePaths.map(::file).filter { it.exists() }
-    })
+    dependsOn(hostNative.first)
+    from(nativePaths)
+    doFirst {
+        if(!hostNative.second.isFile) {
+            throw GradleException("Missing jLua JNI native payload: ${hostNative.second.absolutePath}")
+        }
+    }
 }
 
 dependencies {

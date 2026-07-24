@@ -17,7 +17,7 @@ data class PlatformSpec(
 
 val platforms = mapOf(
     "windows_x64" to PlatformSpec(
-        ":lua:builder:lua_build_project_windows64_teavm_c",
+        ":lua:builder:jParser_build_windows64_teavm_c",
         listOf(
             "$libDir/windows/vc/teavm_c/lua64_.lib",
             "$libDir/windows/vc/teavm_c/lua64.lib",
@@ -25,21 +25,21 @@ val platforms = mapOf(
         ),
     ),
     "linux_x64" to PlatformSpec(
-        ":lua:builder:lua_build_project_linux64_teavm_c",
+        ":lua:builder:jParser_build_linux64_teavm_c",
         listOf(
             "$libDir/linux/teavm_c/liblua64_.a",
             "$libDir/linux/teavm_c/liblua64.so",
         ),
     ),
     "mac_x64" to PlatformSpec(
-        ":lua:builder:lua_build_project_mac64_teavm_c",
+        ":lua:builder:jParser_build_mac64_teavm_c",
         listOf(
             "$libDir/mac/teavm_c/liblua64_.a",
             "$libDir/mac/teavm_c/liblua64.dylib",
         ),
     ),
     "mac_arm64" to PlatformSpec(
-        ":lua:builder:lua_build_project_macArm_teavm_c",
+        ":lua:builder:jParser_build_macArm_teavm_c",
         listOf(
             "$libDir/mac/arm/teavm_c/liblua64_.a",
             "$libDir/mac/arm/teavm_c/libluaarm64.dylib",

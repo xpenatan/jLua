@@ -33,9 +33,13 @@ public class LuaLibrary {
                     return 0;
                 }
                 else {
-                    int id = luaState.lua_tointeger(-1);
+                    long luaId = luaState.lua_tointeger(-1);
                     luaState.lua_pop(1);
-                    return id;
+                    if(luaId < Integer.MIN_VALUE || luaId > Integer.MAX_VALUE) {
+                        luaState.luaL_error("Java instance id is outside the 32-bit range: " + luaId);
+                        return 0;
+                    }
+                    return (int)luaId;
                 }
             }
         }
@@ -422,8 +426,13 @@ public class LuaLibrary {
                     public int onCall(LuaState luaState) {
                         luaState.lua_getfield(-1, LUA_J_ID);
                         if(luaState.lua_isinteger(-1) != 0) {
-                            int javaInstanceId = luaState.lua_tointeger(-1);
-                            instanceCreation.onDisposeJavaInstance(javaInstanceId);
+                            long luaId = luaState.lua_tointeger(-1);
+                            if(luaId < Integer.MIN_VALUE || luaId > Integer.MAX_VALUE) {
+                                luaState.luaL_error("Java instance id is outside the 32-bit range: " + luaId);
+                            }
+                            else {
+                                instanceCreation.onDisposeJavaInstance((int)luaId);
+                            }
                         }
                         return 0;
                     }

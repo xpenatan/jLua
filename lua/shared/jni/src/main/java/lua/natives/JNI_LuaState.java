@@ -14,7 +14,7 @@ final public class JNI_LuaState {
 
     public static native void internal_native_deleteNative(long this_addr);
 
-    public static native void internal_native_x_lua_absindex(long this_addr, int idx);
+    public static native int internal_native_x_lua_absindex(long this_addr, int idx);
 
     public static native void internal_native_x_lua_arith(long this_addr, int op);
 
@@ -22,7 +22,7 @@ final public class JNI_LuaState {
 
     public static native int internal_native_x_lua_compare(long this_addr, int index1, int index2, int op);
 
-    public static native void internal_native_x_lua_concat(long this_addr, int op, int n);
+    public static native void internal_native_x_lua_concat(long this_addr, int n);
 
     public static native void internal_native_x_lua_copy(long this_addr, int fromidx, int toidx);
 
@@ -32,7 +32,7 @@ final public class JNI_LuaState {
 
     public static native int internal_native_x_lua_getglobal(long this_addr, String name);
 
-    public static native int internal_native_x_lua_geti(long this_addr, int index, int i);
+    public static native int internal_native_x_lua_geti(long this_addr, int index, long i);
 
     public static native int internal_native_x_lua_getmetatable(long this_addr, int index);
 
@@ -76,7 +76,7 @@ final public class JNI_LuaState {
 
     public static native void internal_native_x_lua_newtable(long this_addr);
 
-    public static native long internal_native_x_lua_newuserdatauv_addr(long this_addr, int size, int nuvalue);
+    public static native long internal_native_x_lua_newuserdatauv_addr(long this_addr, long size, int nuvalue);
 
     public static native int internal_native_x_lua_next(long this_addr, int index);
 
@@ -92,21 +92,19 @@ final public class JNI_LuaState {
 
     public static native void internal_native_x_lua_pushcfunction(long this_addr, long callback_addr);
 
-    public static native long internal_native_x_lua_pushfstring_addr(long this_addr, String fmt);
-
     public static native void internal_native_x_lua_pushglobaltable(long this_addr);
 
-    public static native void internal_native_x_lua_pushinteger(long this_addr, int n);
+    public static native void internal_native_x_lua_pushinteger(long this_addr, long n);
 
     public static native void internal_native_x_lua_pushlightuserdata(long this_addr, long n_addr);
 
-    public static native long internal_native_x_lua_pushlstring_addr(long this_addr, String s, int len);
+    public static native long internal_native_x_lua_pushlstring_addr(long this_addr, String s, long len);
 
     public static native void internal_native_x_lua_pushnil(long this_addr);
 
     public static native void internal_native_x_lua_pushnumber(long this_addr, double n);
 
-    public static native void internal_native_x_lua_pushstring(long this_addr, String s);
+    public static native long internal_native_x_lua_pushstring_addr(long this_addr, String s);
 
     public static native int internal_native_x_lua_pushthread(long this_addr);
 
@@ -116,17 +114,17 @@ final public class JNI_LuaState {
 
     public static native int internal_native_x_lua_rawget(long this_addr, int index);
 
-    public static native int internal_native_x_lua_rawgeti(long this_addr, int index, int n);
+    public static native int internal_native_x_lua_rawgeti(long this_addr, int index, long n);
 
     public static native void internal_native_x_lua_rawset(long this_addr, int index);
 
-    public static native void internal_native_x_lua_rawseti(long this_addr, int index, int i);
+    public static native void internal_native_x_lua_rawseti(long this_addr, int index, long i);
 
     public static native void internal_native_x_lua_remove(long this_addr, int index);
 
     public static native void internal_native_x_lua_replace(long this_addr, int index);
 
-    public static native int internal_native_x_lua_resetthread(long this_addr, int index);
+    public static native int internal_native_x_lua_closethread(long this_addr, long from_addr);
 
     public static native void internal_native_x_lua_rotate(long this_addr, int index, int n);
 
@@ -134,9 +132,7 @@ final public class JNI_LuaState {
 
     public static native void internal_native_x_lua_setglobal(long this_addr, String name);
 
-    public static native void internal_native_x_lua_seti(long this_addr, int index, int n);
-
-    public static native int internal_native_x_lua_setuservalue(long this_addr, int index);
+    public static native void internal_native_x_lua_seti(long this_addr, int index, long n);
 
     public static native int internal_native_x_lua_setiuservalue(long this_addr, int index, int n);
 
@@ -148,13 +144,13 @@ final public class JNI_LuaState {
 
     public static native int internal_native_x_lua_status(long this_addr);
 
-    public static native int internal_native_x_lua_stringtonumber(long this_addr, String s);
+    public static native long internal_native_x_lua_stringtonumber(long this_addr, String s);
 
     public static native int internal_native_x_lua_toboolean(long this_addr, int index);
 
     public static native void internal_native_x_lua_toclose(long this_addr, int index);
 
-    public static native int internal_native_x_lua_tointeger(long this_addr, int index);
+    public static native long internal_native_x_lua_tointeger(long this_addr, int index);
 
     public static native double internal_native_x_lua_tonumber(long this_addr, int index);
 
@@ -192,7 +188,7 @@ final public class JNI_LuaState {
 
     public static native int internal_native_x_luaL_getsubtable(long this_addr, int idx, String fname);
 
-    public static native int internal_native_x_luaL_len(long this_addr, int index);
+    public static native long internal_native_x_luaL_len(long this_addr, int index);
 
     public static native void internal_native_x_luaL_pushfail(long this_addr);
 

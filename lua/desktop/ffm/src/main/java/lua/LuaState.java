@@ -77,13 +77,13 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public void lua_absindex(int idx) {
-        internal_native_x_lua_absindex(native_address, idx);
+    public int lua_absindex(int idx) {
+        return internal_native_x_lua_absindex(native_address, idx);
     }
 
-    public static void internal_native_x_lua_absindex(long this_addr, int idx) {
+    public static int internal_native_x_lua_absindex(long this_addr, int idx) {
         try {
-            FFMHandles.internal_native_x_lua_absindex__JI.invokeExact(this_addr, idx);
+            return (int) FFMHandles.internal_native_x_lua_absindex__JI.invokeExact(this_addr, idx);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -125,13 +125,13 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public void lua_concat(int op, int n) {
-        internal_native_x_lua_concat(native_address, op, n);
+    public void lua_concat(int n) {
+        internal_native_x_lua_concat(native_address, n);
     }
 
-    public static void internal_native_x_lua_concat(long this_addr, int op, int n) {
+    public static void internal_native_x_lua_concat(long this_addr, int n) {
         try {
-            FFMHandles.internal_native_x_lua_concat__JII.invokeExact(this_addr, op, n);
+            FFMHandles.internal_native_x_lua_concat__JI.invokeExact(this_addr, n);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -185,13 +185,13 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public int lua_geti(int index, int i) {
+    public int lua_geti(int index, long i) {
         return internal_native_x_lua_geti(native_address, index, i);
     }
 
-    public static int internal_native_x_lua_geti(long this_addr, int index, int i) {
+    public static int internal_native_x_lua_geti(long this_addr, int index, long i) {
         try {
-            return (int) FFMHandles.internal_native_x_lua_geti__JII.invokeExact(this_addr, index, i);
+            return (int) FFMHandles.internal_native_x_lua_geti__JIJ.invokeExact(this_addr, index, i);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -449,7 +449,7 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public NativeObject lua_newuserdatauv(int size, int nuvalue) {
+    public NativeObject lua_newuserdatauv(long size, int nuvalue) {
         long addr = internal_native_x_lua_newuserdatauv_addr(native_address, size, nuvalue);
         if (addr == 0)
             return NativeObject.NULL;
@@ -459,9 +459,9 @@ public class LuaState extends NativeObject {
         return NativeObject_TEMP_GEN_0;
     }
 
-    public static long internal_native_x_lua_newuserdatauv_addr(long this_addr, int size, int nuvalue) {
+    public static long internal_native_x_lua_newuserdatauv_addr(long this_addr, long size, int nuvalue) {
         try {
-            return (long) FFMHandles.internal_native_x_lua_newuserdatauv_addr__JII.invokeExact(this_addr, size, nuvalue);
+            return (long) FFMHandles.internal_native_x_lua_newuserdatauv_addr__JJI.invokeExact(this_addr, size, nuvalue);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -551,24 +551,6 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public NativeString lua_pushfstring(String fmt) {
-        long addr = internal_native_x_lua_pushfstring_addr(native_address, fmt);
-        if (addr == 0)
-            return NativeString.NULL;
-        if (NativeString_TEMP_GEN_0 == null)
-            NativeString_TEMP_GEN_0 = NativeString.native_new();
-        NativeString_TEMP_GEN_0.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_0;
-    }
-
-    public static long internal_native_x_lua_pushfstring_addr(long this_addr, String fmt) {
-        try {
-            return (long) FFMHandles.internal_native_x_lua_pushfstring_addr__JLjava_lang_String_2.invokeExact(this_addr, com.github.xpenatan.jparser.runtime.helper.NativeUtils.toCString(fmt));
-        } catch (Throwable e) {
-            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
-        }
-    }
-
     public void lua_pushglobaltable() {
         internal_native_x_lua_pushglobaltable(native_address);
     }
@@ -581,13 +563,13 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public void lua_pushinteger(int n) {
+    public void lua_pushinteger(long n) {
         internal_native_x_lua_pushinteger(native_address, n);
     }
 
-    public static void internal_native_x_lua_pushinteger(long this_addr, int n) {
+    public static void internal_native_x_lua_pushinteger(long this_addr, long n) {
         try {
-            FFMHandles.internal_native_x_lua_pushinteger__JI.invokeExact(this_addr, n);
+            FFMHandles.internal_native_x_lua_pushinteger__JJ.invokeExact(this_addr, n);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -605,19 +587,19 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public NativeString lua_pushlstring(String s, int len) {
+    public NativeString lua_pushlstring(String s, long len) {
         long addr = internal_native_x_lua_pushlstring_addr(native_address, s, len);
         if (addr == 0)
             return NativeString.NULL;
-        if (NativeString_TEMP_GEN_1 == null)
-            NativeString_TEMP_GEN_1 = NativeString.native_new();
-        NativeString_TEMP_GEN_1.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_1;
+        if (NativeString_TEMP_GEN_0 == null)
+            NativeString_TEMP_GEN_0 = NativeString.native_new();
+        NativeString_TEMP_GEN_0.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_0;
     }
 
-    public static long internal_native_x_lua_pushlstring_addr(long this_addr, String s, int len) {
+    public static long internal_native_x_lua_pushlstring_addr(long this_addr, String s, long len) {
         try {
-            return (long) FFMHandles.internal_native_x_lua_pushlstring_addr__JLjava_lang_String_2I.invokeExact(this_addr, com.github.xpenatan.jparser.runtime.helper.NativeUtils.toCString(s), len);
+            return (long) FFMHandles.internal_native_x_lua_pushlstring_addr__JLjava_lang_String_2J.invokeExact(this_addr, com.github.xpenatan.jparser.runtime.helper.NativeUtils.toCString(s), len);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -647,13 +629,19 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public void lua_pushstring(String s) {
-        internal_native_x_lua_pushstring(native_address, s);
+    public NativeString lua_pushstring(String s) {
+        long addr = internal_native_x_lua_pushstring_addr(native_address, s);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_1 == null)
+            NativeString_TEMP_GEN_1 = NativeString.native_new();
+        NativeString_TEMP_GEN_1.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_1;
     }
 
-    public static void internal_native_x_lua_pushstring(long this_addr, String s) {
+    public static long internal_native_x_lua_pushstring_addr(long this_addr, String s) {
         try {
-            FFMHandles.internal_native_x_lua_pushstring__JLjava_lang_String_2.invokeExact(this_addr, com.github.xpenatan.jparser.runtime.helper.NativeUtils.toCString(s));
+            return (long) FFMHandles.internal_native_x_lua_pushstring_addr__JLjava_lang_String_2.invokeExact(this_addr, com.github.xpenatan.jparser.runtime.helper.NativeUtils.toCString(s));
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -707,13 +695,13 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public int lua_rawgeti(int index, int n) {
+    public int lua_rawgeti(int index, long n) {
         return internal_native_x_lua_rawgeti(native_address, index, n);
     }
 
-    public static int internal_native_x_lua_rawgeti(long this_addr, int index, int n) {
+    public static int internal_native_x_lua_rawgeti(long this_addr, int index, long n) {
         try {
-            return (int) FFMHandles.internal_native_x_lua_rawgeti__JII.invokeExact(this_addr, index, n);
+            return (int) FFMHandles.internal_native_x_lua_rawgeti__JIJ.invokeExact(this_addr, index, n);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -731,13 +719,13 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public void lua_rawseti(int index, int i) {
+    public void lua_rawseti(int index, long i) {
         internal_native_x_lua_rawseti(native_address, index, i);
     }
 
-    public static void internal_native_x_lua_rawseti(long this_addr, int index, int i) {
+    public static void internal_native_x_lua_rawseti(long this_addr, int index, long i) {
         try {
-            FFMHandles.internal_native_x_lua_rawseti__JII.invokeExact(this_addr, index, i);
+            FFMHandles.internal_native_x_lua_rawseti__JIJ.invokeExact(this_addr, index, i);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -767,13 +755,13 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public int lua_resetthread(int index) {
-        return internal_native_x_lua_resetthread(native_address, index);
+    public int lua_closethread(LuaState from) {
+        return internal_native_x_lua_closethread(native_address, from.native_address);
     }
 
-    public static int internal_native_x_lua_resetthread(long this_addr, int index) {
+    public static int internal_native_x_lua_closethread(long this_addr, long from_addr) {
         try {
-            return (int) FFMHandles.internal_native_x_lua_resetthread__JI.invokeExact(this_addr, index);
+            return (int) FFMHandles.internal_native_x_lua_closethread__JJ.invokeExact(this_addr, from_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -815,25 +803,13 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public void lua_seti(int index, int n) {
+    public void lua_seti(int index, long n) {
         internal_native_x_lua_seti(native_address, index, n);
     }
 
-    public static void internal_native_x_lua_seti(long this_addr, int index, int n) {
+    public static void internal_native_x_lua_seti(long this_addr, int index, long n) {
         try {
-            FFMHandles.internal_native_x_lua_seti__JII.invokeExact(this_addr, index, n);
-        } catch (Throwable e) {
-            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
-        }
-    }
-
-    public int lua_setuservalue(int index) {
-        return internal_native_x_lua_setuservalue(native_address, index);
-    }
-
-    public static int internal_native_x_lua_setuservalue(long this_addr, int index) {
-        try {
-            return (int) FFMHandles.internal_native_x_lua_setuservalue__JI.invokeExact(this_addr, index);
+            FFMHandles.internal_native_x_lua_seti__JIJ.invokeExact(this_addr, index, n);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -899,13 +875,13 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public int lua_stringtonumber(String s) {
+    public long lua_stringtonumber(String s) {
         return internal_native_x_lua_stringtonumber(native_address, s);
     }
 
-    public static int internal_native_x_lua_stringtonumber(long this_addr, String s) {
+    public static long internal_native_x_lua_stringtonumber(long this_addr, String s) {
         try {
-            return (int) FFMHandles.internal_native_x_lua_stringtonumber__JLjava_lang_String_2.invokeExact(this_addr, com.github.xpenatan.jparser.runtime.helper.NativeUtils.toCString(s));
+            return (long) FFMHandles.internal_native_x_lua_stringtonumber__JLjava_lang_String_2.invokeExact(this_addr, com.github.xpenatan.jparser.runtime.helper.NativeUtils.toCString(s));
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -935,13 +911,13 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public int lua_tointeger(int index) {
+    public long lua_tointeger(int index) {
         return internal_native_x_lua_tointeger(native_address, index);
     }
 
-    public static int internal_native_x_lua_tointeger(long this_addr, int index) {
+    public static long internal_native_x_lua_tointeger(long this_addr, int index) {
         try {
-            return (int) FFMHandles.internal_native_x_lua_tointeger__JI.invokeExact(this_addr, index);
+            return (long) FFMHandles.internal_native_x_lua_tointeger__JI.invokeExact(this_addr, index);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -1187,13 +1163,13 @@ public class LuaState extends NativeObject {
         }
     }
 
-    public int luaL_len(int index) {
+    public long luaL_len(int index) {
         return internal_native_x_luaL_len(native_address, index);
     }
 
-    public static int internal_native_x_luaL_len(long this_addr, int index) {
+    public static long internal_native_x_luaL_len(long this_addr, int index) {
         try {
-            return (int) FFMHandles.internal_native_x_luaL_len__JI.invokeExact(this_addr, index);
+            return (long) FFMHandles.internal_native_x_luaL_len__JI.invokeExact(this_addr, index);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -1337,7 +1313,7 @@ public class LuaState extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_deleteNative__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_deletenative", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_absindex__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_absindex", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_absindex__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_absindex", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_arith__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_arith", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
@@ -1345,7 +1321,7 @@ public class LuaState extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_compare__JIII = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_compare", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_concat__JII = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_concat", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_concat__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_concat", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_copy__JII = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_copy", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT));
 
@@ -1355,7 +1331,7 @@ public class LuaState extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_getglobal__JLjava_lang_String_2 = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_getglobal", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_geti__JII = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_geti", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_geti__JIJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_geti", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_getmetatable__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_getmetatable", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
@@ -1399,7 +1375,7 @@ public class LuaState extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_newtable__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_newtable", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_newuserdatauv_addr__JII = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("lua_luastate_x_lua_newuserdatauv_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_newuserdatauv_addr__JJI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("lua_luastate_x_lua_newuserdatauv_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_next__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_next", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
@@ -1415,21 +1391,19 @@ public class LuaState extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_pushcfunction__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_pushcfunction", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_pushfstring_addr__JLjava_lang_String_2 = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("lua_luastate_x_lua_pushfstring_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
-
         static final java.lang.invoke.MethodHandle internal_native_x_lua_pushglobaltable__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_pushglobaltable", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_pushinteger__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_pushinteger", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_pushinteger__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_pushinteger", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_pushlightuserdata__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_pushlightuserdata", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_pushlstring_addr__JLjava_lang_String_2I = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("lua_luastate_x_lua_pushlstring_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.ADDRESS, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_pushlstring_addr__JLjava_lang_String_2J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("lua_luastate_x_lua_pushlstring_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.ADDRESS, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_pushnil__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_pushnil", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_pushnumber__JD = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_pushnumber", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_DOUBLE));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_pushstring__JLjava_lang_String_2 = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_pushstring", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_pushstring_addr__JLjava_lang_String_2 = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("lua_luastate_x_lua_pushstring_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_pushthread__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_pushthread", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
 
@@ -1439,17 +1413,17 @@ public class LuaState extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_rawget__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_rawget", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_rawgeti__JII = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_rawgeti", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_rawgeti__JIJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_rawgeti", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_rawset__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_rawset", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_rawseti__JII = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_rawseti", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_rawseti__JIJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_rawseti", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_remove__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_remove", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_replace__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_replace", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_resetthread__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_resetthread", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_closethread__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_closethread", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_rotate__JII = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_rotate", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT));
 
@@ -1457,9 +1431,7 @@ public class LuaState extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_setglobal__JLjava_lang_String_2 = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_setglobal", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_seti__JII = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_seti", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT));
-
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_setuservalue__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_setuservalue", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_seti__JIJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_seti", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_setiuservalue__JII = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_setiuservalue", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT));
 
@@ -1471,13 +1443,13 @@ public class LuaState extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_status__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_status", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_stringtonumber__JLjava_lang_String_2 = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_stringtonumber", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_stringtonumber__JLjava_lang_String_2 = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_stringtonumber", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_toboolean__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_toboolean", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_toclose__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_toclose", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_lua_tointeger__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_tointeger", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_lua_tointeger__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_tointeger", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
         static final java.lang.invoke.MethodHandle internal_native_x_lua_tonumber__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lua_tonumber", FunctionDescriptor.of(ValueLayout.JAVA_DOUBLE, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
@@ -1515,7 +1487,7 @@ public class LuaState extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_x_luaL_getsubtable__JILjava_lang_String_2 = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lual_getsubtable", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT, ValueLayout.ADDRESS));
 
-        static final java.lang.invoke.MethodHandle internal_native_x_luaL_len__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lual_len", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
+        static final java.lang.invoke.MethodHandle internal_native_x_luaL_len__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lual_len", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
         static final java.lang.invoke.MethodHandle internal_native_x_luaL_pushfail__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("lua_luastate_x_lual_pushfail", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
 

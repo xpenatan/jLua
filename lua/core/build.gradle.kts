@@ -3,7 +3,7 @@ plugins {
 }
 
 val moduleName = "lua-core"
-val luaGenerationTask = ":lua:builder:lua_build_project"
+val luaGenerationTask = ":lua:builder:jParser_generate"
 
 dependencies {
     api(libs.bundles.jParserCore)

@@ -12,14 +12,6 @@ extern "C" {
 #include <iostream>
 #include "RuntimeHelper.h"
 
-#if defined(_MSC_VER) && _MSC_VER <= 1500 // MSVC 2008 or earlier
-#include <stddef.h>     // intptr_t
-#else
-#include <stdint.h>     // intptr_t
-#endif
-
-const char GLOBAL_TABLE_FUNCTIONS[] = "__cppfunction__";
-
 class LuaState;
 
 
@@ -35,7 +27,6 @@ class LuaFunction
 };
 
 
-static int lua_function(lua_State* L);
 static int lua_function2(lua_State* L);
 static int lua_panic(lua_State* L);
 
@@ -52,14 +43,13 @@ public:
 
     // #### BEGIN LOW LEVEL LUA METHODS
 
-    void x_lua_absindex(int idx)                               { lua_absindex(L, idx); }
+    int x_lua_absindex(int idx)                                { return lua_absindex(L, idx); }
     void x_lua_arith(int op)                                   { lua_arith(L, op); }
     int x_lua_checkstack(int n)                                { return lua_checkstack(L, n); }
     int x_lua_compare(int index1, int index2, int op)          { return lua_compare(L, index1, index2, op); }
-    void x_lua_concat(int op, int n)                           { lua_concat(L, n); }
+    void x_lua_concat(int n)                                   { lua_concat(L, n); }
     void x_lua_copy(int fromidx, int toidx)                    { lua_copy(L, fromidx, toidx); }
-    void x_lua_createtable(int narr, int nrec)                { lua_createtable(L, narr, nrec); }
-    int x_lua_error()                                          { return lua_error(L); }
+    void x_lua_createtable(int narr, int nrec)                 { lua_createtable(L, narr, nrec); }
     int x_lua_getfield(int index, const char* k)               { return lua_getfield(L, index, k); }
 
     int x_lua_getglobal(const char* name)                      { return lua_getglobal(L, name); }
@@ -87,7 +77,6 @@ public:
 
     void x_lua_newtable()                                      { lua_newtable(L); }
 
-    void* x_lua_newuserdata(size_t size)                       { return lua_newuserdata(L, size); }
     void* x_lua_newuserdatauv(size_t size, int nuvalue)        { return lua_newuserdatauv(L, size, nuvalue); }
     int x_lua_next(int index)                                  { return lua_next(L, index); }
     void x_lua_call(int nargs, int nresults)                   { lua_call(L, nargs, nresults); }
@@ -99,8 +88,7 @@ public:
         callback->lua = this;
         auto pointer = reinterpret_cast<std::uintptr_t>(callback);
         lua_pushinteger(L, pointer);
-        int top = lua_gettop(L);
-        lua_rotate(L, -top, 1);
+        lua_rotate(L, -(n + 1), 1);
         lua_pushcclosure(L, lua_function2, 1 + n);
     }
     void x_lua_pushcfunction(LuaFunction* callback) {
@@ -110,15 +98,13 @@ public:
         lua_pushcclosure(L, &lua_function2, 1);
     }
 
-    const std::string x_lua_pushfstring(const char* fmt)       { return lua_pushfstring(L, fmt); }
     void x_lua_pushglobaltable()                               { lua_pushglobaltable(L); }
-    void x_lua_pushinteger(lua_Integer n)                        { lua_pushinteger(L, n); }
+    void x_lua_pushinteger(lua_Integer n)                      { lua_pushinteger(L, n); }
     void x_lua_pushlightuserdata(void *p)                      { lua_pushlightuserdata(L, p); }
-    //const char* x_lua_pushliteral(const char* s)               { return lua_pushliteral(L, s); }
-    const std::string x_lua_pushlstring(const char* s, int len){ return lua_pushlstring(L, s, len); }
+    const std::string x_lua_pushlstring(const char* s, size_t len) { return lua_pushlstring(L, s, len); }
     void x_lua_pushnil()                                       { lua_pushnil(L); }
     void x_lua_pushnumber(double n)                            { lua_pushnumber(L, n); }
-    void x_lua_pushstring(const char* s)                       { lua_pushstring(L, s); }
+    const std::string x_lua_pushstring(const char* s)          { return lua_pushstring(L, s); }
     int x_lua_pushthread()                                     { return lua_pushthread(L); }
     void x_lua_pushvalue(int index)                            { lua_pushvalue(L, index); }
 
@@ -131,14 +117,13 @@ public:
 
     void x_lua_remove(int index)                               { lua_remove(L, index); }
     void x_lua_replace(int index)                              { lua_replace(L, index); }
-    int x_lua_resetthread(int index)                           { return lua_resetthread(L); }
+    int x_lua_closethread(LuaState* from)                      { return lua_closethread(L, from == NULL ? NULL : from->L); }
     void x_lua_rotate(int index, int n)                        { lua_rotate(L, index, n); }
 
     void x_lua_setfield(int index, const char* k)              { lua_setfield(L, index, k); }
     void x_lua_setglobal(const char* name)                     { lua_setglobal(L, name); }
     void x_lua_seti(int index, lua_Integer n)                  { lua_seti(L, index, n); }
 
-    int x_lua_setuservalue(int index)                          { return lua_setuservalue(L, index); }
     int x_lua_setiuservalue(int index, int n)                  { return lua_setiuservalue(L, index, n); }
     int x_lua_setmetatable(int index)                          { return lua_setmetatable(L, index); }
     void x_lua_settable(int index)                             { lua_settable(L, index); }
@@ -151,7 +136,6 @@ public:
     void x_lua_toclose(int index)                              { lua_toclose(L, index); }
     lua_Integer x_lua_tointeger(int index)                     { return lua_tointeger(L, index); }
 
-    const std::string x_lua_tolstring(int index, size_t* len)  { return lua_tolstring(L, index, len); }
     lua_Number x_lua_tonumber(int index)                       { return lua_tonumber(L, index); }
 
     const void* x_lua_topointer(int index)                     { return lua_topointer(L, index); }
@@ -172,11 +156,20 @@ public:
     int x_luaL_loadstring(const char* s)                       { return luaL_loadstring(L, s); }
 
 
-    const char* lastLuaLError = NULL;
-    void x_luaL_error(const char* fmt)                         { lastLuaLError = fmt; }
-    const char* lastLuaLArgError = NULL;
+    bool hasLuaLError = false;
+    std::string lastLuaLError;
+    void x_luaL_error(const char* message) {
+        lastLuaLError = message == NULL ? "" : message;
+        hasLuaLError = true;
+    }
+    bool hasLuaLArgError = false;
+    std::string lastLuaLArgError;
     int intArg = 0;
-    void x_luaL_argerror(int arg, const char* extramsg)        { lastLuaLArgError = extramsg; intArg = arg; }
+    void x_luaL_argerror(int arg, const char* extramsg) {
+        lastLuaLArgError = extramsg == NULL ? "" : extramsg;
+        hasLuaLArgError = true;
+        intArg = arg;
+    }
 
     bool checkVersion = false;
     void x_luaL_checkversion()                                 { checkVersion = true; }
@@ -207,18 +200,6 @@ public:
             lua_close(L);
             L = NULL;
         }
-    }
-
-    void registerFunction(const char* key, LuaFunction* callback) {
-        callback->lua = this;
-        intptr_t ptr = reinterpret_cast<intptr_t>(callback);
-        intptr_t* data = (intptr_t*)lua_newuserdata(L, sizeof(intptr_t));
-        *data = ptr;
-        luaL_setmetatable(L, GLOBAL_TABLE_FUNCTIONS);
-        lua_getfield(L, LUA_REGISTRYINDEX, GLOBAL_TABLE_FUNCTIONS);
-        lua_setmetatable(L, -2);
-        lua_pushcclosure(L, &lua_function, 1);
-        lua_setglobal((lua_State*)L, (const char*)key);
     }
 
     std::string dumpStack() {
@@ -256,8 +237,22 @@ public:
         return stackStr;
     }
 
-    std::string dumpTable(std::vector<std::string> vector = std::vector<std::string>(), int indent = 0)
-    {
+    std::string dumpTable() {
+        return dumpTableRecursive(std::vector<std::string>(), 0);
+    }
+
+    static void setIntToVoid(void * pointer, int value) {
+      int * data = (int *) pointer;
+      *data = value;
+    }
+
+    static int getIntFromVoid(void * pointer) {
+      int * data = (int *) pointer;
+      return *data;
+    }
+
+private:
+    std::string dumpTableRecursive(std::vector<std::string> vector, int indent) {
         if (lua_istable(L, -1) == 0) {
             return "";
         }
@@ -326,22 +321,12 @@ public:
                 std::string stack = dumpStack();
 
                 if (count < 2) {
-                    tableStr += dumpTable(vector, indent + 1);
+                    tableStr += dumpTableRecursive(vector, indent + 1);
                 }
             }
             lua_pop(L, 1);
         }
         return tableStr;
-    }
-
-    static void setIntToVoid(void * pointer, int value) {
-      int * data = (int *) pointer;
-      *data = value;
-    }
-
-    static int getIntFromVoid(void * pointer) {
-      int * data = (int *) pointer;
-      return *data;
     }
 };
 
@@ -357,25 +342,18 @@ static void validate(lua_State* L, LuaState* lua) {
         lua->checkVersion = false;
         luaL_checkversion(L);
     }
-    if (lua->lastLuaLError != NULL) {
-        const char* error = lua->lastLuaLError;
-        lua->lastLuaLError = NULL;
-        luaL_error(L, error);
+    if (lua->hasLuaLError) {
+        std::string error = lua->lastLuaLError;
+        lua->lastLuaLError.clear();
+        lua->hasLuaLError = false;
+        luaL_error(L, "%s", error.c_str());
     }
-    else if (lua->lastLuaLArgError != NULL) {
-        const char* error = lua->lastLuaLArgError;
-        lua->lastLuaLArgError = NULL;
-        luaL_argerror(L, lua->intArg, error);
+    else if (lua->hasLuaLArgError) {
+        std::string error = lua->lastLuaLArgError;
+        lua->lastLuaLArgError.clear();
+        lua->hasLuaLArgError = false;
+        luaL_argerror(L, lua->intArg, error.c_str());
     }
-}
-
-static int lua_function(lua_State* L) {
-    intptr_t* data = (intptr_t*)lua_touserdata(L, lua_upvalueindex(1));
-    LuaFunction* function = reinterpret_cast<LuaFunction*>(*data);
-    LuaState* lua = function->lua;
-    int retValue = function->onCall(lua);
-    validate(L, lua);
-    return retValue;
 }
 
 static int lua_function2(lua_State* L) {
@@ -386,12 +364,3 @@ static int lua_function2(lua_State* L) {
     validate(L, lua);
     return retValue;
 }
-
-//int luaopen_array(lua_State* L) {
-//    luaL_newmetatable(L, "LuaBook.array"); /* create metatable */
-//    lua_pushvalue(L, -1); /* duplicate the metatable */
-//    lua_setfield(L, -2, "__index"); /* mt.__index = mt */
-//    luaL_setfuncs(L, arraylib_m, 0); /* register metamethods */
-//    luaL_newlib(L, arraylib_f); /* create lib table */
-//    return 1;
-//}

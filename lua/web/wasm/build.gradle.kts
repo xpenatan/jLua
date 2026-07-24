@@ -3,7 +3,7 @@ plugins {
 }
 
 val moduleName = "lua-web"
-val luaGenerationTask = ":lua:builder:lua_build_project"
+val luaGenerationTask = ":lua:builder:jParser_build_web_wasm"
 
 val emscriptenJS = "$projectDir/../../builder/build/c++/libs/emscripten/lua.js"
 val emscriptenWASM = "$projectDir/../../builder/build/c++/libs/emscripten/lua.wasm"
@@ -16,9 +16,20 @@ val compileWebCompat by tasks.registering(JavaCompile::class) {
 }
 
 tasks.jar {
-    dependsOn(compileWebCompat)
+    dependsOn(compileWebCompat, luaGenerationTask)
     from(compileWebCompat.map { it.destinationDirectory })
     from(emscriptenJS, emscriptenWASM)
+    doFirst {
+        val missingFiles = listOf(emscriptenJS, emscriptenWASM)
+            .map(::file)
+            .filterNot { it.isFile }
+        if(missingFiles.isNotEmpty()) {
+            throw GradleException(
+                "Missing jLua web runtime payloads:\n" +
+                    missingFiles.joinToString("\n") { it.absolutePath }
+            )
+        }
+    }
 }
 
 dependencies {

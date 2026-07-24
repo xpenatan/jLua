@@ -1,14 +1,28 @@
 # jLua
 
-WIP Lua bindings for Java applications on desktop, web, and Android.
+WIP Lua 5.5 bindings for Java applications on desktop, web, and Android.
+
+## Lua 5.5 migration
+
+jLua `5.5.0.0` is a breaking upgrade and does not provide deprecated or
+compatibility aliases:
+
+- Replace `lua_resetthread(index)` with `lua_closethread(LuaState.NULL)`, or
+  pass the originating state when closing a coroutine.
+- Replace `lua_setuservalue(index)` with `lua_setiuservalue(index, 1)`.
+- Replace `lua_concat(op, count)` with `lua_concat(count)`.
+- `lua_absindex` now returns the absolute index.
+- Lua integers and native sizes now use Java `long`.
+- Replace the removed format-only `lua_pushfstring` binding with
+  `lua_pushstring` for plain strings.
 
 TeaVM C bindings and native libraries can be generated for each supported desktop target with:
 
 ```powershell
-.\gradlew.bat :lua:builder:lua_build_project_windows64_teavm_c
-.\gradlew.bat :lua:builder:lua_build_project_linux64_teavm_c
-.\gradlew.bat :lua:builder:lua_build_project_mac64_teavm_c
-.\gradlew.bat :lua:builder:lua_build_project_macArm_teavm_c
+.\gradlew.bat :lua:builder:jParser_build_windows64_teavm_c
+.\gradlew.bat :lua:builder:jParser_build_linux64_teavm_c
+.\gradlew.bat :lua:builder:jParser_build_mac64_teavm_c
+.\gradlew.bat :lua:builder:jParser_build_macArm_teavm_c
 ```
 
 ## Samples

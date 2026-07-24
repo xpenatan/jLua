@@ -73,7 +73,7 @@ fun registerLuaRuntimeScriptCopy(
             if(missing.isNotEmpty()) {
                 throw GradleException(
                     "Missing jLua web runtime scripts: ${missing.joinToString()}. " +
-                        "Run :lua:builder:lua_build_project_web before building the web sample."
+                        "Run :lua:builder:jParser_build_web_wasm before building the web sample."
                 )
             }
         }

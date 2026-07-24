@@ -3,7 +3,7 @@ plugins {
 }
 
 val moduleName = "lua-c"
-val luaGenerationTask = ":lua:builder:lua_build_project"
+val luaGenerationTask = ":lua:builder:jParser_generate"
 
 base {
     archivesName.set(moduleName)

@@ -42,7 +42,7 @@ dependencies {
 }
 
 tasks.named("preBuild") {
-    dependsOn(":lua:builder:lua_build_project_android")
+    dependsOn(":lua:builder:jParser_build_android_jni")
 }
 
 fun adbExecutable(): String {

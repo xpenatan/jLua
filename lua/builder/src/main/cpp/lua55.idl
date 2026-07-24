@@ -4,18 +4,17 @@ interface LuaState {
 
     // #### BEGIN LOW LEVEL LUA METHODS
 
-    void x_lua_absindex(long idx);
+    long x_lua_absindex(long idx);
     void x_lua_arith(long op);
     long x_lua_checkstack(long n);
     long x_lua_compare(long index1, long index2, long op);
-    void x_lua_concat(long op, long n);
+    void x_lua_concat(long n);
     void x_lua_copy(long fromidx, long toidx);
     void x_lua_createtable(long narr, long nrec);
-//    long x_lua_error();
     long x_lua_getfield(long index, [Const] DOMString k);
 
     long x_lua_getglobal([Const] DOMString name);
-    long x_lua_geti(long index, long i);
+    long x_lua_geti(long index, long long i);
     long x_lua_getmetatable(long index);
     long x_lua_gettable(long index);
     long x_lua_gettop();
@@ -39,7 +38,7 @@ interface LuaState {
 
     void x_lua_newtable();
 
-    any x_lua_newuserdatauv(unsigned long size, long nuvalue);
+    any x_lua_newuserdatauv(unsigned long long size, long nuvalue);
     long x_lua_next(long index);
 
     void x_lua_call(long nargs, long nresults);
@@ -51,52 +50,43 @@ interface LuaState {
     // Upvalue starts at index 2
     void x_lua_pushcclosure(LuaFunction callback, long n);
     void x_lua_pushcfunction(LuaFunction callback);
-    [Const, Value] NativeString x_lua_pushfstring([Const] DOMString fmt);
     void x_lua_pushglobaltable();
-    void x_lua_pushinteger(long n);
+    void x_lua_pushinteger(long long n);
     void x_lua_pushlightuserdata(any n);
-//    NativeString x_lua_pushliteral([Const] DOMString s);
-    [Const, Value] NativeString x_lua_pushlstring([Const] DOMString s, long len);
+    [Const, Value] NativeString x_lua_pushlstring([Const] DOMString s, unsigned long long len);
     void x_lua_pushnil();
     void x_lua_pushnumber(double n);
-    void x_lua_pushstring([Const] DOMString s);
+    [Const, Value] NativeString x_lua_pushstring([Const] DOMString s);
     long x_lua_pushthread();
     void x_lua_pushvalue(long index);
 
     long x_lua_rawequal(long index1, long index2);
     long x_lua_rawget(long index);
-    long x_lua_rawgeti(long index, long n);
+    long x_lua_rawgeti(long index, long long n);
 
     void x_lua_rawset(long index);
-    void x_lua_rawseti(long index, long i);
+    void x_lua_rawseti(long index, long long i);
 
     void x_lua_remove(long index);
     void x_lua_replace(long index);
-    long x_lua_resetthread(long index);
+    long x_lua_closethread(LuaState from);
     void x_lua_rotate(long index, long n);
 
     void x_lua_setfield(long index, [Const] DOMString k);
     void x_lua_setglobal([Const] DOMString name);
-    void x_lua_seti(long index, long n);
-    long x_lua_setuservalue(long index);
+    void x_lua_seti(long index, long long n);
     long x_lua_setiuservalue(long index, long n);
     long x_lua_setmetatable(long index);
     void x_lua_settable(long index);
     void x_lua_settop(long index);
-//    void lua_setwarnf (lua_State *L, lua_WarnFunction f, void *ud);
     long x_lua_status();
-    unsigned long x_lua_stringtonumber([Const] DOMString s);
+    unsigned long long x_lua_stringtonumber([Const] DOMString s);
     long x_lua_toboolean(long index);
-//    lua_CFunction lua_tocfunction (lua_State *L, int index);
     void x_lua_toclose(long index);
-    long x_lua_tointeger(long index);
-//    lua_Integer lua_tointegerx (lua_State *L, int index, int *isnum);
-//    [Const, Value] NativeString x_lua_tolstring(long index, size_t* len);
+    long long x_lua_tointeger(long index);
     double x_lua_tonumber(long index);
-//    lua_Number lua_tonumberx (lua_State *L, int index, int *isnum);
     [Const] any x_lua_topointer (long index);
     [Const, Value] NativeString x_lua_tostring(long index);
-//    lua_State *lua_tothread (lua_State *L, int index);
     any x_lua_touserdata(long index);
     long x_lua_type(long index);
     [Const, Value] NativeString x_lua_typename(long tp);
@@ -120,7 +110,7 @@ interface LuaState {
     long x_luaL_getmetatable([Const] DOMString tname);
     long x_luaL_getsubtable(long idx, [Const] DOMString fname);
 
-    long x_luaL_len(long index);
+    long long x_luaL_len(long index);
 
     void x_luaL_pushfail();
 
