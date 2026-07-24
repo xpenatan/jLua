@@ -5,7 +5,7 @@ jLuaRelease = "5.5.0.0"
 jLuaSnapshot = "-SNAPSHOT"
 luaSource = "5.5.0"
 
-jParser = "-SNAPSHOT"
+jParser = "1.2.6"
 libfdx = "-SNAPSHOT"
 gdx = "1.14.2"
 gdxTeaVM = "1.6.0"
