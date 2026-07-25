@@ -1,15 +1,9 @@
 pluginManagement {
     repositories {
+        maven("https://central.sonatype.com/repository/maven-snapshots/")
         google()
-        mavenCentral()
         gradlePluginPortal()
-        maven {
-            url = uri("https://central.sonatype.com/repository/maven-snapshots/")
-        }
-        maven {
-            url = uri("http://teavm.org/maven/repository/")
-            isAllowInsecureProtocol = true
-        }
+        mavenCentral()
     }
 }
 

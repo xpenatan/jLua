@@ -7,9 +7,10 @@ luaSource = "5.5.0"
 
 jParser = "1.2.6"
 libfdx = "-SNAPSHOT"
-gdx = "1.14.2"
+libgdx = "1.14.2"
 gdxTeaVM = "1.6.0"
-easyPublishing = "0.1.0"
+easyPublishing = "0.1.1"
+
 androidGradlePlugin = "9.1.1"
 desugarJdkLibs = "2.0.3"
 
@@ -51,10 +52,10 @@ libfdxGlDesktopC = { module = "io.github.libfdx:gl_desktop_c", version.ref = "li
 libfdxGlWeb = { module = "io.github.libfdx:gl_web", version.ref = "libfdx" }
 libfdxGraphics = { module = "io.github.libfdx:graphics", version.ref = "libfdx" }
 
-gdxBackendAndroid = { module = "com.badlogicgames.gdx:gdx-backend-android", version.ref = "gdx" }
-gdxBackendLwjgl3 = { module = "com.badlogicgames.gdx:gdx-backend-lwjgl3", version.ref = "gdx" }
-gdxCore = { module = "com.badlogicgames.gdx:gdx", version.ref = "gdx" }
-gdxPlatform = { module = "com.badlogicgames.gdx:gdx-platform", version.ref = "gdx" }
+gdxBackendAndroid = { module = "com.badlogicgames.gdx:gdx-backend-android", version.ref = "libgdx" }
+gdxBackendLwjgl3 = { module = "com.badlogicgames.gdx:gdx-backend-lwjgl3", version.ref = "libgdx" }
+gdxCore = { module = "com.badlogicgames.gdx:gdx", version.ref = "libgdx" }
+gdxPlatform = { module = "com.badlogicgames.gdx:gdx-platform", version.ref = "libgdx" }
 
 desugarJdkLibs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 
