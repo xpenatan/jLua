@@ -6,6 +6,7 @@ plugins {
 }
 
 val luaRuntimeProject = ":lua:desktop:jni"
+val jLuaSamplesUseMavenArtifacts = rootProject.extra["jLuaSamplesUseMavenArtifacts"] as Boolean
 val luaRuntimeClasspath by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
@@ -28,7 +29,10 @@ val sampleMainClass = "lua.sample.gdx.gl.desktop.LuaGdxDesktopLauncher"
 tasks.register("lua_gdx_desktop_jni_build") {
     group = "samples"
     description = "Builds the jLua libGDX OpenGL desktop JNI sample."
-    dependsOn("classes", "$luaRuntimeProject:jar")
+    dependsOn("classes")
+    if(!jLuaSamplesUseMavenArtifacts) {
+        dependsOn("$luaRuntimeProject:jar")
+    }
     inputs.files(luaRuntimeClasspath)
 }
 

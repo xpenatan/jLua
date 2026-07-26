@@ -41,8 +41,12 @@ dependencies {
     implementation(libs.libfdxBackendAndroid)
 }
 
-tasks.named("preBuild") {
-    dependsOn(":lua:builder:jParser_build_android_jni")
+val jLuaSamplesUseMavenArtifacts = rootProject.extra["jLuaSamplesUseMavenArtifacts"] as Boolean
+
+if(!jLuaSamplesUseMavenArtifacts) {
+    tasks.named("preBuild") {
+        dependsOn(":lua:builder:jParser_build_android_jni")
+    }
 }
 
 fun adbExecutable(): String {

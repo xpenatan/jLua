@@ -20,6 +20,7 @@ fun currentDesktopPlatformName(): String {
 }
 
 val currentDesktopPlatform = currentDesktopPlatformName()
+val jLuaSamplesUseMavenArtifacts = rootProject.extra["jLuaSamplesUseMavenArtifacts"] as Boolean
 val jParserDesktopCRuntimes = mapOf(
     "windows_x64" to libs.jParserRuntimeDesktopCWindowsX64,
     "linux_x64" to libs.jParserRuntimeDesktopCLinuxX64,
@@ -31,10 +32,22 @@ dependencies {
     implementation(libs.gdxCore)
     implementation(project(":samples:basic:gdx:gl:core"))
     implementation(project(":lua:shared:c"))
-    runtimeOnly(project(mapOf(
-        "path" to ":lua:desktop:c",
-        "configuration" to "nativeRuntime_$currentDesktopPlatform",
-    )))
+    if(jLuaSamplesUseMavenArtifacts) {
+        runtimeOnly(
+            "${libs.versions.jLuaGroup.get()}:lua-desktop-c_$currentDesktopPlatform:" +
+                libs.versions.jLuaSamplesMavenVersion.get()
+        ) {
+            // Older publications used the local project group for this dependency.
+            // lua-c is already declared above and substituted with the public coordinate.
+            exclude(module = "lua-c")
+        }
+    }
+    else {
+        runtimeOnly(project(mapOf(
+            "path" to ":lua:desktop:c",
+            "configuration" to "nativeRuntime_$currentDesktopPlatform",
+        )))
+    }
     runtimeOnly(jParserDesktopCRuntimes.getValue(currentDesktopPlatform))
 }
 
@@ -56,9 +69,11 @@ gdxTeaVM {
     }
 }
 
-tasks.matching { it.name.startsWith("gdx_teavm_glfw_") }.configureEach {
-    dependsOn(":lua:shared:c:jar")
-    dependsOn(":lua:desktop:c:nativeJar_$currentDesktopPlatform")
+if(!jLuaSamplesUseMavenArtifacts) {
+    tasks.matching { it.name.startsWith("gdx_teavm_glfw_") }.configureEach {
+        dependsOn(":lua:shared:c:jar")
+        dependsOn(":lua:desktop:c:nativeJar_$currentDesktopPlatform")
+    }
 }
 
 // This module declares GLFW as its only TeaVM native backend. The plugin normally

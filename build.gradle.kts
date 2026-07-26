@@ -27,6 +27,45 @@ allprojects  {
     }
 }
 
+val jLuaSamplesUseMavenArtifactsSetting = libs.versions.jLuaSamplesUseMavenArtifacts.get()
+val jLuaSamplesUseMavenArtifacts = jLuaSamplesUseMavenArtifactsSetting.toBooleanStrictOrNull()
+    ?: throw GradleException(
+        "jLuaSamplesUseMavenArtifacts must be either 'true' or 'false', " +
+            "but was '$jLuaSamplesUseMavenArtifactsSetting'."
+    )
+
+val jLuaGroup = libs.versions.jLuaGroup.get()
+val jLuaSamplesMavenVersion = libs.versions.jLuaSamplesMavenVersion.get()
+
+extra["jLuaSamplesUseMavenArtifacts"] = jLuaSamplesUseMavenArtifacts
+
+if(jLuaSamplesUseMavenArtifacts) {
+    val jLuaPublishedModules = mapOf(
+        ":extensions:lua-ext" to "lua-ext",
+        ":lua:core" to "lua-core",
+        ":lua:shared:jni" to "lua-jni",
+        ":lua:shared:c" to "lua-c",
+        ":lua:desktop:jni" to "lua-desktop-jni",
+        ":lua:desktop:ffm" to "lua-ffm",
+        ":lua:web:wasm" to "lua-web",
+        ":lua:android:jni" to "lua-android",
+    )
+
+    subprojects {
+        if(path.startsWith(":samples:")) {
+            configurations.configureEach {
+                resolutionStrategy.dependencySubstitution {
+                    jLuaPublishedModules.forEach { (projectPath, artifactId) ->
+                        substitute(project(projectPath))
+                            .using(module("$jLuaGroup:$artifactId:$jLuaSamplesMavenVersion"))
+                            .because("The jLua samples are configured to use Maven artifacts")
+                    }
+                }
+            }
+        }
+    }
+}
+
 easyPublishing {
     modules(
         ":lua:core",

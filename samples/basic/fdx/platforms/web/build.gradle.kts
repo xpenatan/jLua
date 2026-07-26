@@ -36,6 +36,7 @@ libfdx {
 
 val jsWebappDir = layout.buildDirectory.dir("dist/web-js/webapp")
 val wasmWebappDir = layout.buildDirectory.dir("dist/web-wasm/webapp")
+val jLuaSamplesUseMavenArtifacts = rootProject.extra["jLuaSamplesUseMavenArtifacts"] as Boolean
 
 fun registerLuaRuntimeScriptCopy(
     taskName: String,
@@ -44,7 +45,10 @@ fun registerLuaRuntimeScriptCopy(
 ): TaskProvider<Task> {
     val runtimeClasspath = configurations.named("runtimeClasspath")
     return tasks.register(taskName) {
-        dependsOn(prepareTaskName, ":lua:web:wasm:jar")
+        dependsOn(prepareTaskName)
+        if(!jLuaSamplesUseMavenArtifacts) {
+            dependsOn(":lua:web:wasm:jar")
+        }
         inputs.files(runtimeClasspath)
         outputs.file(webappDir.map { it.file("scripts/lua.js") })
         outputs.file(webappDir.map { it.file("scripts/lua.wasm") })
@@ -71,9 +75,16 @@ fun registerLuaRuntimeScriptCopy(
             }
             val missing = scriptNames.filterNot { File(scriptsDir, it).isFile }
             if(missing.isNotEmpty()) {
+                val runtimeSource = if(jLuaSamplesUseMavenArtifacts) {
+                    "${libs.versions.jLuaGroup.get()}:lua-web:" +
+                        libs.versions.jLuaSamplesMavenVersion.get()
+                }
+                else {
+                    "the local :lua:web:wasm project"
+                }
                 throw GradleException(
                     "Missing jLua web runtime scripts: ${missing.joinToString()}. " +
-                        "Run :lua:builder:jParser_build_web_wasm before building the web sample."
+                        "The selected runtime ($runtimeSource) did not provide them."
                 )
             }
         }

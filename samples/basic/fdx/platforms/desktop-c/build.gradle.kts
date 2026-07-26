@@ -22,6 +22,7 @@ fun currentDesktopPlatformName(): String {
 }
 
 val currentDesktopPlatform = currentDesktopPlatformName()
+val jLuaSamplesUseMavenArtifacts = rootProject.extra["jLuaSamplesUseMavenArtifacts"] as Boolean
 val jParserDesktopCRuntimes = mapOf(
     "windows_x64" to libs.jParserRuntimeDesktopCWindowsX64,
     "linux_x64" to libs.jParserRuntimeDesktopCLinuxX64,
@@ -32,10 +33,22 @@ val jParserDesktopCRuntimes = mapOf(
 dependencies {
     implementation(project(":samples:basic:fdx:core"))
     implementation(project(":lua:shared:c"))
-    runtimeOnly(project(mapOf(
-        "path" to ":lua:desktop:c",
-        "configuration" to "nativeRuntime_$currentDesktopPlatform",
-    )))
+    if(jLuaSamplesUseMavenArtifacts) {
+        runtimeOnly(
+            "${libs.versions.jLuaGroup.get()}:lua-desktop-c_$currentDesktopPlatform:" +
+                libs.versions.jLuaSamplesMavenVersion.get()
+        ) {
+            // Older publications used the local project group for this dependency.
+            // lua-c is already declared above and substituted with the public coordinate.
+            exclude(module = "lua-c")
+        }
+    }
+    else {
+        runtimeOnly(project(mapOf(
+            "path" to ":lua:desktop:c",
+            "configuration" to "nativeRuntime_$currentDesktopPlatform",
+        )))
+    }
 
     implementation(libs.libfdxBackendDesktopC)
     runtimeOnly(libs.libfdxGlDesktopC)
@@ -61,9 +74,11 @@ libfdx {
     }
 }
 
-tasks.matching { it.name.startsWith("libfdx_desktop_c_") }.configureEach {
-    dependsOn(":lua:shared:c:jar")
-    dependsOn(":lua:desktop:c:nativeJar_$currentDesktopPlatform")
+if(!jLuaSamplesUseMavenArtifacts) {
+    tasks.matching { it.name.startsWith("libfdx_desktop_c_") }.configureEach {
+        dependsOn(":lua:shared:c:jar")
+        dependsOn(":lua:desktop:c:nativeJar_$currentDesktopPlatform")
+    }
 }
 
 val integrateJParserTeaVMCResources = tasks.register<Copy>("integrateJParserTeaVMCResources") {

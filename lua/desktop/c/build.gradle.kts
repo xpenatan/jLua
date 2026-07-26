@@ -102,7 +102,7 @@ publishing {
                     val dependenciesNode = asNode().appendNode("dependencies")
 
                     val luaCDependency = dependenciesNode.appendNode("dependency")
-                    luaCDependency.appendNode("groupId", project.group.toString())
+                    luaCDependency.appendNode("groupId", libs.versions.jLuaGroup.get())
                     luaCDependency.appendNode("artifactId", "lua-c")
                     luaCDependency.appendNode("version", project.version.toString())
                     luaCDependency.appendNode("scope", "compile")
