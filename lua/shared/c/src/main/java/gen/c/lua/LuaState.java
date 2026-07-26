@@ -9,7 +9,7 @@ package gen.c.lua;
 import com.github.xpenatan.jParser.api.NativeObject;
 import com.github.xpenatan.jparser.runtime.helper.NativeString;
 
-public class LuaState extends NativeObject {
+public final class LuaState extends NativeObject {
 
     private NativeObject NativeObject_TEMP_GEN_0;
 
