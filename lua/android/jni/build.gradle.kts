@@ -37,7 +37,7 @@ dependencies {
 }
 
 tasks.named("preBuild") {
-    dependsOn(":lua:builder:jParser_build_android_jni")
+    dependsOn(":lua:builder:jParser_generate")
 }
 
 publishing {

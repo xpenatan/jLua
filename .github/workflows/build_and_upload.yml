@@ -275,10 +275,6 @@ jobs:
           distribution: "corretto"
           java-version: 25
 
-      - name: Set up MinGW
-        run: |
-          sudo apt install -y --force-yes mingw-w64 lib32z1
-
       - name: Change wrapper permissions
         run: chmod +x ./gradlew
 

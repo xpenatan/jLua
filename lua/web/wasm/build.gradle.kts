@@ -3,7 +3,8 @@ plugins {
 }
 
 val moduleName = "lua-web"
-val luaGenerationTask = ":lua:builder:jParser_build_web_wasm"
+// Native WebAssembly is built by the dedicated CI job and downloaded before publishing.
+val luaGenerationTask = ":lua:builder:jParser_generate"
 
 val emscriptenJS = "$projectDir/../../builder/build/c++/libs/emscripten/lua.js"
 val emscriptenWASM = "$projectDir/../../builder/build/c++/libs/emscripten/lua.wasm"

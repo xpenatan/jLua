@@ -1,5 +1,4 @@
 import org.gradle.api.GradleException
-import java.util.Locale
 
 plugins {
     id("base")
@@ -11,13 +10,11 @@ val nativeResourceRoot = "external_cpp/jparser/lua/native"
 val gdxTeaVMMarker = resources.text.fromString("ignore-resources=META-INF\n")
 
 data class PlatformSpec(
-    val buildTask: String,
     val nativeFiles: List<String>,
 )
 
 val platforms = mapOf(
     "windows_x64" to PlatformSpec(
-        ":lua:builder:jParser_build_windows64_teavm_c",
         listOf(
             "$libDir/windows/vc/teavm_c/lua64_.lib",
             "$libDir/windows/vc/teavm_c/lua64.lib",
@@ -25,21 +22,18 @@ val platforms = mapOf(
         ),
     ),
     "linux_x64" to PlatformSpec(
-        ":lua:builder:jParser_build_linux64_teavm_c",
         listOf(
             "$libDir/linux/teavm_c/liblua64_.a",
             "$libDir/linux/teavm_c/liblua64.so",
         ),
     ),
     "mac_x64" to PlatformSpec(
-        ":lua:builder:jParser_build_mac64_teavm_c",
         listOf(
             "$libDir/mac/teavm_c/liblua64_.a",
             "$libDir/mac/teavm_c/liblua64.dylib",
         ),
     ),
     "mac_arm64" to PlatformSpec(
-        ":lua:builder:jParser_build_macArm_teavm_c",
         listOf(
             "$libDir/mac/arm/teavm_c/liblua64_.a",
             "$libDir/mac/arm/teavm_c/libluaarm64.dylib",
@@ -53,18 +47,6 @@ val jParserDesktopCRuntimes = mapOf(
     "mac_x64" to libs.jParserRuntimeDesktopCMacX64,
     "mac_arm64" to libs.jParserRuntimeDesktopCMacArm64,
 )
-
-fun currentDesktopPlatform(): String {
-    val os = System.getProperty("os.name").lowercase(Locale.ROOT)
-    val arch = System.getProperty("os.arch").lowercase(Locale.ROOT)
-    return when {
-        os.contains("windows") && (arch == "amd64" || arch == "x86_64" || arch == "x86-64") -> "windows_x64"
-        os.contains("linux") && (arch == "amd64" || arch == "x86_64" || arch == "x86-64") -> "linux_x64"
-        os.contains("mac") && (arch == "aarch64" || arch == "arm64") -> "mac_arm64"
-        os.contains("mac") && (arch == "amd64" || arch == "x86_64" || arch == "x86-64") -> "mac_x64"
-        else -> throw GradleException("Unsupported desktop TeaVM C host: os=$os arch=$arch")
-    }
-}
 
 val nativeJars = platforms.mapValues { (platform, spec) ->
     tasks.register<Jar>("nativeJar_$platform") {
@@ -108,11 +90,6 @@ artifacts {
         add(nativeRuntime.name, nativeJar)
         add(platformNativeRuntimes.getValue(platform).name, nativeJar)
     }
-}
-
-val hostPlatform = currentDesktopPlatform()
-nativeJars.getValue(hostPlatform).configure {
-    dependsOn(platforms.getValue(hostPlatform).buildTask)
 }
 
 publishing {
