@@ -30,6 +30,10 @@ android {
 dependencies {
     api(project(":lua:shared:jni"))
     api(libs.bundles.jParserAndroid)
+    runtimeOnly(libs.jParserRuntimeAndroidX86)
+    runtimeOnly(libs.jParserRuntimeAndroidX8664)
+    runtimeOnly(libs.jParserRuntimeAndroidArmeabiV7a)
+    runtimeOnly(libs.jParserRuntimeAndroidArm64V8a)
 }
 
 tasks.named("preBuild") {
