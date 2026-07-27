@@ -7,7 +7,7 @@ jLuaSamplesUseMavenArtifacts = "true"
 jLuaSamplesMavenVersion = "-SNAPSHOT"
 luaSource = "5.5.0"
 
-jParser = "-SNAPSHOT"
+jParser = "1.2.8"
 libfdx = "-SNAPSHOT"
 libgdx = "1.14.2"
 gdxTeaVM = "1.6.0"
