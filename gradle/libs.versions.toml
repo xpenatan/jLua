@@ -1,11 +1,11 @@
 [versions]
 jLuaGroup = "com.github.xpenatan.jLua"
 jLuaName = "jLua"
-jLuaRelease = "5.5.0.0"
+jLuaRelease = "5.5.1.0"
 jLuaSnapshot = "-SNAPSHOT"
 jLuaSamplesUseMavenArtifacts = "true"
 jLuaSamplesMavenVersion = "-SNAPSHOT"
-luaSource = "5.5.0"
+luaSource = "5.5.1"
 
 jParser = "1.2.8"
 libfdx = "-SNAPSHOT"

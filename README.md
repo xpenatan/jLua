@@ -4,7 +4,7 @@ WIP Lua 5.5 bindings for Java applications on desktop, web, and Android.
 
 ## Lua 5.5 migration
 
-jLua `5.5.0.0` is a breaking upgrade and does not provide deprecated or
+jLua `5.5.1.0` is a breaking upgrade and does not provide deprecated or
 compatibility aliases:
 
 - Replace `lua_resetthread(index)` with `lua_closethread(LuaState.NULL)`, or

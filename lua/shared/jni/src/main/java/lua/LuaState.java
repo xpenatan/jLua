@@ -11,23 +11,69 @@ import com.github.xpenatan.jparser.runtime.helper.NativeString;
 
 public final class LuaState extends NativeObject {
 
-    private NativeObject NativeObject_TEMP_GEN_0;
-
     private NativeString NativeString_TEMP_GEN_0;
 
-    private NativeString NativeString_TEMP_GEN_1;
+    private NativeObject NativeObject_TEMP_GEN_0;
 
     private NativeObject NativeObject_TEMP_GEN_1;
 
-    private NativeString NativeString_TEMP_GEN_2;
-
     private NativeObject NativeObject_TEMP_GEN_2;
 
+    private NativeString NativeString_TEMP_GEN_1;
+
+    private NativeString NativeString_TEMP_GEN_2;
+
     private NativeString NativeString_TEMP_GEN_3;
+
+    private NativeObject NativeObject_TEMP_GEN_3;
 
     private NativeString NativeString_TEMP_GEN_4;
 
     private NativeString NativeString_TEMP_GEN_5;
+
+    private NativeObject NativeObject_TEMP_GEN_4;
+
+    private NativeString NativeString_TEMP_GEN_6;
+
+    private NativeString NativeString_TEMP_GEN_7;
+
+    private NativeString NativeString_TEMP_GEN_8;
+
+    private NativeString NativeString_TEMP_GEN_9;
+
+    private NativeObject NativeObject_TEMP_GEN_5;
+
+    private NativeObject NativeObject_TEMP_GEN_6;
+
+    private NativeObject NativeObject_TEMP_GEN_7;
+
+    private NativeObject NativeObject_TEMP_GEN_8;
+
+    private NativeObject NativeObject_TEMP_GEN_9;
+
+    private NativeObject NativeObject_TEMP_GEN_10;
+
+    static private NativeObject NativeObject_TEMP_STATIC_GEN_0;
+
+    private NativeString NativeString_TEMP_GEN_10;
+
+    private NativeString NativeString_TEMP_GEN_11;
+
+    private NativeString NativeString_TEMP_GEN_12;
+
+    private NativeString NativeString_TEMP_GEN_13;
+
+    private NativeObject NativeObject_TEMP_GEN_11;
+
+    private NativeObject NativeObject_TEMP_GEN_12;
+
+    private NativeObject NativeObject_TEMP_GEN_13;
+
+    private NativeObject NativeObject_TEMP_GEN_14;
+
+    private NativeString NativeString_TEMP_GEN_14;
+
+    private NativeString NativeString_TEMP_GEN_15;
 
     static public final LuaState NULL = LuaState.native_new();
 
@@ -62,100 +108,41 @@ public final class LuaState extends NativeObject {
         lua.natives.JNI_LuaState.internal_native_deleteNative(this_addr);
     }
 
+    public void lua_close() {
+        internal_native_x_lua_close(native_address);
+    }
+
+    public static void internal_native_x_lua_close(long this_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_close(this_addr);
+    }
+
+    public LuaState lua_newthread() {
+        long addr = internal_native_x_lua_newthread_addr(native_address);
+        if (addr == 0)
+            return LuaState.NULL;
+        LuaState LuaState_NEW = LuaState.native_new();
+        LuaState_NEW.internal_reset(addr, true);
+        return LuaState_NEW;
+    }
+
+    public static long internal_native_x_lua_newthread_addr(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_newthread_addr(this_addr);
+    }
+
+    public int lua_closethread(LuaState from) {
+        return internal_native_x_lua_closethread(native_address, from.native_address);
+    }
+
+    public static int internal_native_x_lua_closethread(long this_addr, long from_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_closethread(this_addr, from_addr);
+    }
+
     public int lua_absindex(int idx) {
         return internal_native_x_lua_absindex(native_address, idx);
     }
 
     public static int internal_native_x_lua_absindex(long this_addr, int idx) {
         return lua.natives.JNI_LuaState.internal_native_x_lua_absindex(this_addr, idx);
-    }
-
-    public void lua_arith(int op) {
-        internal_native_x_lua_arith(native_address, op);
-    }
-
-    public static void internal_native_x_lua_arith(long this_addr, int op) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_arith(this_addr, op);
-    }
-
-    public int lua_checkstack(int n) {
-        return internal_native_x_lua_checkstack(native_address, n);
-    }
-
-    public static int internal_native_x_lua_checkstack(long this_addr, int n) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_checkstack(this_addr, n);
-    }
-
-    public int lua_compare(int index1, int index2, int op) {
-        return internal_native_x_lua_compare(native_address, index1, index2, op);
-    }
-
-    public static int internal_native_x_lua_compare(long this_addr, int index1, int index2, int op) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_compare(this_addr, index1, index2, op);
-    }
-
-    public void lua_concat(int n) {
-        internal_native_x_lua_concat(native_address, n);
-    }
-
-    public static void internal_native_x_lua_concat(long this_addr, int n) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_concat(this_addr, n);
-    }
-
-    public void lua_copy(int fromidx, int toidx) {
-        internal_native_x_lua_copy(native_address, fromidx, toidx);
-    }
-
-    public static void internal_native_x_lua_copy(long this_addr, int fromidx, int toidx) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_copy(this_addr, fromidx, toidx);
-    }
-
-    public void lua_createtable(int narr, int nrec) {
-        internal_native_x_lua_createtable(native_address, narr, nrec);
-    }
-
-    public static void internal_native_x_lua_createtable(long this_addr, int narr, int nrec) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_createtable(this_addr, narr, nrec);
-    }
-
-    public int lua_getfield(int index, String k) {
-        return internal_native_x_lua_getfield(native_address, index, k);
-    }
-
-    public static int internal_native_x_lua_getfield(long this_addr, int index, String k) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_getfield(this_addr, index, k);
-    }
-
-    public int lua_getglobal(String name) {
-        return internal_native_x_lua_getglobal(native_address, name);
-    }
-
-    public static int internal_native_x_lua_getglobal(long this_addr, String name) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_getglobal(this_addr, name);
-    }
-
-    public int lua_geti(int index, long i) {
-        return internal_native_x_lua_geti(native_address, index, i);
-    }
-
-    public static int internal_native_x_lua_geti(long this_addr, int index, long i) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_geti(this_addr, index, i);
-    }
-
-    public int lua_getmetatable(int index) {
-        return internal_native_x_lua_getmetatable(native_address, index);
-    }
-
-    public static int internal_native_x_lua_getmetatable(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_getmetatable(this_addr, index);
-    }
-
-    public int lua_gettable(int index) {
-        return internal_native_x_lua_gettable(native_address, index);
-    }
-
-    public static int internal_native_x_lua_gettable(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_gettable(this_addr, index);
     }
 
     public int lua_gettop() {
@@ -166,28 +153,68 @@ public final class LuaState extends NativeObject {
         return lua.natives.JNI_LuaState.internal_native_x_lua_gettop(this_addr);
     }
 
-    public int lua_getiuservalue(int index, int n) {
-        return internal_native_x_lua_getiuservalue(native_address, index, n);
+    public void lua_settop(int index) {
+        internal_native_x_lua_settop(native_address, index);
     }
 
-    public static int internal_native_x_lua_getiuservalue(long this_addr, int index, int n) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_getiuservalue(this_addr, index, n);
+    public static void internal_native_x_lua_settop(long this_addr, int index) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_settop(this_addr, index);
     }
 
-    public void lua_insert(int index) {
-        internal_native_x_lua_insert(native_address, index);
+    public void lua_pushvalue(int index) {
+        internal_native_x_lua_pushvalue(native_address, index);
     }
 
-    public static void internal_native_x_lua_insert(long this_addr, int index) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_insert(this_addr, index);
+    public static void internal_native_x_lua_pushvalue(long this_addr, int index) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_pushvalue(this_addr, index);
     }
 
-    public int lua_isboolean(int index) {
-        return internal_native_x_lua_isboolean(native_address, index);
+    public void lua_rotate(int index, int n) {
+        internal_native_x_lua_rotate(native_address, index, n);
     }
 
-    public static int internal_native_x_lua_isboolean(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_isboolean(this_addr, index);
+    public static void internal_native_x_lua_rotate(long this_addr, int index, int n) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_rotate(this_addr, index, n);
+    }
+
+    public void lua_copy(int fromidx, int toidx) {
+        internal_native_x_lua_copy(native_address, fromidx, toidx);
+    }
+
+    public static void internal_native_x_lua_copy(long this_addr, int fromidx, int toidx) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_copy(this_addr, fromidx, toidx);
+    }
+
+    public int lua_checkstack(int n) {
+        return internal_native_x_lua_checkstack(native_address, n);
+    }
+
+    public static int internal_native_x_lua_checkstack(long this_addr, int n) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_checkstack(this_addr, n);
+    }
+
+    public void lua_xmove(LuaState to, int n) {
+        internal_native_x_lua_xmove(native_address, to.native_address, n);
+    }
+
+    public static void internal_native_x_lua_xmove(long this_addr, long to_addr, int n) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_xmove(this_addr, to_addr, n);
+    }
+
+    public int lua_isnumber(int index) {
+        return internal_native_x_lua_isnumber(native_address, index);
+    }
+
+    public static int internal_native_x_lua_isnumber(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_isnumber(this_addr, index);
+    }
+
+    public int lua_isstring(int index) {
+        return internal_native_x_lua_isstring(native_address, index);
+    }
+
+    public static int internal_native_x_lua_isstring(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_isstring(this_addr, index);
     }
 
     public int lua_iscfunction(int index) {
@@ -198,20 +225,145 @@ public final class LuaState extends NativeObject {
         return lua.natives.JNI_LuaState.internal_native_x_lua_iscfunction(this_addr, index);
     }
 
-    public int lua_isfunction(int index) {
-        return internal_native_x_lua_isfunction(native_address, index);
-    }
-
-    public static int internal_native_x_lua_isfunction(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_isfunction(this_addr, index);
-    }
-
     public int lua_isinteger(int index) {
         return internal_native_x_lua_isinteger(native_address, index);
     }
 
     public static int internal_native_x_lua_isinteger(long this_addr, int index) {
         return lua.natives.JNI_LuaState.internal_native_x_lua_isinteger(this_addr, index);
+    }
+
+    public int lua_isuserdata(int index) {
+        return internal_native_x_lua_isuserdata(native_address, index);
+    }
+
+    public static int internal_native_x_lua_isuserdata(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_isuserdata(this_addr, index);
+    }
+
+    public int lua_type(int index) {
+        return internal_native_x_lua_type(native_address, index);
+    }
+
+    public static int internal_native_x_lua_type(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_type(this_addr, index);
+    }
+
+    public NativeString lua_typename(int type) {
+        long addr = internal_native_x_lua_typename_addr(native_address, type);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_0 == null)
+            NativeString_TEMP_GEN_0 = NativeString.native_new();
+        NativeString_TEMP_GEN_0.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_0;
+    }
+
+    public static long internal_native_x_lua_typename_addr(long this_addr, int type) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_typename_addr(this_addr, type);
+    }
+
+    public double lua_tonumberx(int index) {
+        return internal_native_x_lua_tonumberx(native_address, index);
+    }
+
+    public static double internal_native_x_lua_tonumberx(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_tonumberx(this_addr, index);
+    }
+
+    public long lua_tointegerx(int index) {
+        return internal_native_x_lua_tointegerx(native_address, index);
+    }
+
+    public static long internal_native_x_lua_tointegerx(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_tointegerx(this_addr, index);
+    }
+
+    public int lua_toboolean(int index) {
+        return internal_native_x_lua_toboolean(native_address, index);
+    }
+
+    public static int internal_native_x_lua_toboolean(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_toboolean(this_addr, index);
+    }
+
+    public NativeObject lua_tolstring(int index) {
+        long addr = internal_native_x_lua_tolstring_addr(native_address, index);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_0 == null)
+            NativeObject_TEMP_GEN_0 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_0.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_0;
+    }
+
+    public static long internal_native_x_lua_tolstring_addr(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_tolstring_addr(this_addr, index);
+    }
+
+    public long lua_rawlen(int index) {
+        return internal_native_x_lua_rawlen(native_address, index);
+    }
+
+    public static long internal_native_x_lua_rawlen(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_rawlen(this_addr, index);
+    }
+
+    public NativeObject lua_touserdata(int index) {
+        long addr = internal_native_x_lua_touserdata_addr(native_address, index);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_1 == null)
+            NativeObject_TEMP_GEN_1 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_1.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_1;
+    }
+
+    public static long internal_native_x_lua_touserdata_addr(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_touserdata_addr(this_addr, index);
+    }
+
+    public LuaState lua_tothread(int index) {
+        long addr = internal_native_x_lua_tothread_addr(native_address, index);
+        if (addr == 0)
+            return LuaState.NULL;
+        LuaState LuaState_NEW = LuaState.native_new();
+        LuaState_NEW.internal_reset(addr, true);
+        return LuaState_NEW;
+    }
+
+    public static long internal_native_x_lua_tothread_addr(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_tothread_addr(this_addr, index);
+    }
+
+    public NativeObject lua_topointer(int index) {
+        long addr = internal_native_x_lua_topointer_addr(native_address, index);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_2 == null)
+            NativeObject_TEMP_GEN_2 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_2.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_2;
+    }
+
+    public static long internal_native_x_lua_topointer_addr(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_topointer_addr(this_addr, index);
+    }
+
+    public int lua_isboolean(int index) {
+        return internal_native_x_lua_isboolean(native_address, index);
+    }
+
+    public static int internal_native_x_lua_isboolean(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_isboolean(this_addr, index);
+    }
+
+    public int lua_isfunction(int index) {
+        return internal_native_x_lua_isfunction(native_address, index);
+    }
+
+    public static int internal_native_x_lua_isfunction(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_isfunction(this_addr, index);
     }
 
     public int lua_islightuserdata(int index) {
@@ -246,22 +398,6 @@ public final class LuaState extends NativeObject {
         return lua.natives.JNI_LuaState.internal_native_x_lua_isnoneornil(this_addr, index);
     }
 
-    public int lua_isnumber(int index) {
-        return internal_native_x_lua_isnumber(native_address, index);
-    }
-
-    public static int internal_native_x_lua_isnumber(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_isnumber(this_addr, index);
-    }
-
-    public int lua_isstring(int index) {
-        return internal_native_x_lua_isstring(native_address, index);
-    }
-
-    public static int internal_native_x_lua_isstring(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_isstring(this_addr, index);
-    }
-
     public int lua_istable(int index) {
         return internal_native_x_lua_istable(native_address, index);
     }
@@ -278,144 +414,28 @@ public final class LuaState extends NativeObject {
         return lua.natives.JNI_LuaState.internal_native_x_lua_isthread(this_addr, index);
     }
 
-    public int lua_isuserdata(int index) {
-        return internal_native_x_lua_isuserdata(native_address, index);
+    public void lua_arith(int op) {
+        internal_native_x_lua_arith(native_address, op);
     }
 
-    public static int internal_native_x_lua_isuserdata(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_isuserdata(this_addr, index);
+    public static void internal_native_x_lua_arith(long this_addr, int op) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_arith(this_addr, op);
     }
 
-    public int lua_isyieldable() {
-        return internal_native_x_lua_isyieldable(native_address);
+    public int lua_rawequal(int index1, int index2) {
+        return internal_native_x_lua_rawequal(native_address, index1, index2);
     }
 
-    public static int internal_native_x_lua_isyieldable(long this_addr) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_isyieldable(this_addr);
+    public static int internal_native_x_lua_rawequal(long this_addr, int index1, int index2) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_rawequal(this_addr, index1, index2);
     }
 
-    public void lua_len(int index) {
-        internal_native_x_lua_len(native_address, index);
+    public int lua_compare(int index1, int index2, int op) {
+        return internal_native_x_lua_compare(native_address, index1, index2, op);
     }
 
-    public static void internal_native_x_lua_len(long this_addr, int index) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_len(this_addr, index);
-    }
-
-    public void lua_newtable() {
-        internal_native_x_lua_newtable(native_address);
-    }
-
-    public static void internal_native_x_lua_newtable(long this_addr) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_newtable(this_addr);
-    }
-
-    public NativeObject lua_newuserdatauv(long size, int nuvalue) {
-        long addr = internal_native_x_lua_newuserdatauv_addr(native_address, size, nuvalue);
-        if (addr == 0)
-            return NativeObject.NULL;
-        if (NativeObject_TEMP_GEN_0 == null)
-            NativeObject_TEMP_GEN_0 = NativeObject.native_new();
-        NativeObject_TEMP_GEN_0.internal_reset(addr, false);
-        return NativeObject_TEMP_GEN_0;
-    }
-
-    public static long internal_native_x_lua_newuserdatauv_addr(long this_addr, long size, int nuvalue) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_newuserdatauv_addr(this_addr, size, nuvalue);
-    }
-
-    public int lua_next(int index) {
-        return internal_native_x_lua_next(native_address, index);
-    }
-
-    public static int internal_native_x_lua_next(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_next(this_addr, index);
-    }
-
-    public void lua_call(int nargs, int nresults) {
-        internal_native_x_lua_call(native_address, nargs, nresults);
-    }
-
-    public static void internal_native_x_lua_call(long this_addr, int nargs, int nresults) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_call(this_addr, nargs, nresults);
-    }
-
-    public int lua_pcall(int nargs, int nresults, int msgh) {
-        return internal_native_x_lua_pcall(native_address, nargs, nresults, msgh);
-    }
-
-    public static int internal_native_x_lua_pcall(long this_addr, int nargs, int nresults, int msgh) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_pcall(this_addr, nargs, nresults, msgh);
-    }
-
-    public void lua_pop(int n) {
-        internal_native_x_lua_pop(native_address, n);
-    }
-
-    public static void internal_native_x_lua_pop(long this_addr, int n) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_pop(this_addr, n);
-    }
-
-    public void lua_pushboolean(int b) {
-        internal_native_x_lua_pushboolean(native_address, b);
-    }
-
-    public static void internal_native_x_lua_pushboolean(long this_addr, int b) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_pushboolean(this_addr, b);
-    }
-
-    public void lua_pushcclosure(LuaFunction callback, int n) {
-        internal_native_x_lua_pushcclosure(native_address, callback.native_address, n);
-    }
-
-    public static void internal_native_x_lua_pushcclosure(long this_addr, long callback_addr, int n) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_pushcclosure(this_addr, callback_addr, n);
-    }
-
-    public void lua_pushcfunction(LuaFunction callback) {
-        internal_native_x_lua_pushcfunction(native_address, callback.native_address);
-    }
-
-    public static void internal_native_x_lua_pushcfunction(long this_addr, long callback_addr) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_pushcfunction(this_addr, callback_addr);
-    }
-
-    public void lua_pushglobaltable() {
-        internal_native_x_lua_pushglobaltable(native_address);
-    }
-
-    public static void internal_native_x_lua_pushglobaltable(long this_addr) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_pushglobaltable(this_addr);
-    }
-
-    public void lua_pushinteger(long n) {
-        internal_native_x_lua_pushinteger(native_address, n);
-    }
-
-    public static void internal_native_x_lua_pushinteger(long this_addr, long n) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_pushinteger(this_addr, n);
-    }
-
-    public void lua_pushlightuserdata(NativeObject n) {
-        internal_native_x_lua_pushlightuserdata(native_address, n.native_void_address);
-    }
-
-    public static void internal_native_x_lua_pushlightuserdata(long this_addr, long n_addr) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_pushlightuserdata(this_addr, n_addr);
-    }
-
-    public NativeString lua_pushlstring(String s, long len) {
-        long addr = internal_native_x_lua_pushlstring_addr(native_address, s, len);
-        if (addr == 0)
-            return NativeString.NULL;
-        if (NativeString_TEMP_GEN_0 == null)
-            NativeString_TEMP_GEN_0 = NativeString.native_new();
-        NativeString_TEMP_GEN_0.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_0;
-    }
-
-    public static long internal_native_x_lua_pushlstring_addr(long this_addr, String s, long len) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_pushlstring_addr(this_addr, s, len);
+    public static int internal_native_x_lua_compare(long this_addr, int index1, int index2, int op) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_compare(this_addr, index1, index2, op);
     }
 
     public void lua_pushnil() {
@@ -434,8 +454,16 @@ public final class LuaState extends NativeObject {
         lua.natives.JNI_LuaState.internal_native_x_lua_pushnumber(this_addr, n);
     }
 
-    public NativeString lua_pushstring(String s) {
-        long addr = internal_native_x_lua_pushstring_addr(native_address, s);
+    public void lua_pushinteger(long n) {
+        internal_native_x_lua_pushinteger(native_address, n);
+    }
+
+    public static void internal_native_x_lua_pushinteger(long this_addr, long n) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_pushinteger(this_addr, n);
+    }
+
+    public NativeString lua_pushlstring(String s, long len) {
+        long addr = internal_native_x_lua_pushlstring_addr(native_address, s, len);
         if (addr == 0)
             return NativeString.NULL;
         if (NativeString_TEMP_GEN_1 == null)
@@ -444,8 +472,68 @@ public final class LuaState extends NativeObject {
         return NativeString_TEMP_GEN_1;
     }
 
+    public static long internal_native_x_lua_pushlstring_addr(long this_addr, String s, long len) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_pushlstring_addr(this_addr, s, len);
+    }
+
+    public NativeString lua_pushstring(String s) {
+        long addr = internal_native_x_lua_pushstring_addr(native_address, s);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_2 == null)
+            NativeString_TEMP_GEN_2 = NativeString.native_new();
+        NativeString_TEMP_GEN_2.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_2;
+    }
+
     public static long internal_native_x_lua_pushstring_addr(long this_addr, String s) {
         return lua.natives.JNI_LuaState.internal_native_x_lua_pushstring_addr(this_addr, s);
+    }
+
+    public NativeString lua_pushliteral(String s) {
+        long addr = internal_native_x_lua_pushliteral_addr(native_address, s);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_3 == null)
+            NativeString_TEMP_GEN_3 = NativeString.native_new();
+        NativeString_TEMP_GEN_3.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_3;
+    }
+
+    public static long internal_native_x_lua_pushliteral_addr(long this_addr, String s) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_pushliteral_addr(this_addr, s);
+    }
+
+    public void lua_pushcclosure(LuaFunction callback, int n) {
+        internal_native_x_lua_pushcclosure(native_address, callback.native_address, n);
+    }
+
+    public static void internal_native_x_lua_pushcclosure(long this_addr, long callback_addr, int n) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_pushcclosure(this_addr, callback_addr, n);
+    }
+
+    public void lua_pushcfunction(LuaFunction callback) {
+        internal_native_x_lua_pushcfunction(native_address, callback.native_address);
+    }
+
+    public static void internal_native_x_lua_pushcfunction(long this_addr, long callback_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_pushcfunction(this_addr, callback_addr);
+    }
+
+    public void lua_pushboolean(int value) {
+        internal_native_x_lua_pushboolean(native_address, value);
+    }
+
+    public static void internal_native_x_lua_pushboolean(long this_addr, int value) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_pushboolean(this_addr, value);
+    }
+
+    public void lua_pushlightuserdata(NativeObject pointer) {
+        internal_native_x_lua_pushlightuserdata(native_address, pointer.native_void_address);
+    }
+
+    public static void internal_native_x_lua_pushlightuserdata(long this_addr, long pointer_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_pushlightuserdata(this_addr, pointer_addr);
     }
 
     public int lua_pushthread() {
@@ -456,20 +544,36 @@ public final class LuaState extends NativeObject {
         return lua.natives.JNI_LuaState.internal_native_x_lua_pushthread(this_addr);
     }
 
-    public void lua_pushvalue(int index) {
-        internal_native_x_lua_pushvalue(native_address, index);
+    public int lua_getglobal(String name) {
+        return internal_native_x_lua_getglobal(native_address, name);
     }
 
-    public static void internal_native_x_lua_pushvalue(long this_addr, int index) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_pushvalue(this_addr, index);
+    public static int internal_native_x_lua_getglobal(long this_addr, String name) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_getglobal(this_addr, name);
     }
 
-    public int lua_rawequal(int index1, int index2) {
-        return internal_native_x_lua_rawequal(native_address, index1, index2);
+    public int lua_gettable(int index) {
+        return internal_native_x_lua_gettable(native_address, index);
     }
 
-    public static int internal_native_x_lua_rawequal(long this_addr, int index1, int index2) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_rawequal(this_addr, index1, index2);
+    public static int internal_native_x_lua_gettable(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_gettable(this_addr, index);
+    }
+
+    public int lua_getfield(int index, String key) {
+        return internal_native_x_lua_getfield(native_address, index, key);
+    }
+
+    public static int internal_native_x_lua_getfield(long this_addr, int index, String key) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_getfield(this_addr, index, key);
+    }
+
+    public int lua_geti(int index, long n) {
+        return internal_native_x_lua_geti(native_address, index, n);
+    }
+
+    public static int internal_native_x_lua_geti(long this_addr, int index, long n) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_geti(this_addr, index, n);
     }
 
     public int lua_rawget(int index) {
@@ -488,60 +592,58 @@ public final class LuaState extends NativeObject {
         return lua.natives.JNI_LuaState.internal_native_x_lua_rawgeti(this_addr, index, n);
     }
 
-    public void lua_rawset(int index) {
-        internal_native_x_lua_rawset(native_address, index);
+    public int lua_rawgetp(int index, NativeObject pointer) {
+        return internal_native_x_lua_rawgetp(native_address, index, pointer.native_void_address);
     }
 
-    public static void internal_native_x_lua_rawset(long this_addr, int index) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_rawset(this_addr, index);
+    public static int internal_native_x_lua_rawgetp(long this_addr, int index, long pointer_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_rawgetp(this_addr, index, pointer_addr);
     }
 
-    public void lua_rawseti(int index, long i) {
-        internal_native_x_lua_rawseti(native_address, index, i);
+    public void lua_createtable(int narr, int nrec) {
+        internal_native_x_lua_createtable(native_address, narr, nrec);
     }
 
-    public static void internal_native_x_lua_rawseti(long this_addr, int index, long i) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_rawseti(this_addr, index, i);
+    public static void internal_native_x_lua_createtable(long this_addr, int narr, int nrec) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_createtable(this_addr, narr, nrec);
     }
 
-    public void lua_remove(int index) {
-        internal_native_x_lua_remove(native_address, index);
+    public void lua_newtable() {
+        internal_native_x_lua_newtable(native_address);
     }
 
-    public static void internal_native_x_lua_remove(long this_addr, int index) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_remove(this_addr, index);
+    public static void internal_native_x_lua_newtable(long this_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_newtable(this_addr);
     }
 
-    public void lua_replace(int index) {
-        internal_native_x_lua_replace(native_address, index);
+    public NativeObject lua_newuserdatauv(long size, int nuvalue) {
+        long addr = internal_native_x_lua_newuserdatauv_addr(native_address, size, nuvalue);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_3 == null)
+            NativeObject_TEMP_GEN_3 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_3.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_3;
     }
 
-    public static void internal_native_x_lua_replace(long this_addr, int index) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_replace(this_addr, index);
+    public static long internal_native_x_lua_newuserdatauv_addr(long this_addr, long size, int nuvalue) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_newuserdatauv_addr(this_addr, size, nuvalue);
     }
 
-    public int lua_closethread(LuaState from) {
-        return internal_native_x_lua_closethread(native_address, from.native_address);
+    public int lua_getmetatable(int index) {
+        return internal_native_x_lua_getmetatable(native_address, index);
     }
 
-    public static int internal_native_x_lua_closethread(long this_addr, long from_addr) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_closethread(this_addr, from_addr);
+    public static int internal_native_x_lua_getmetatable(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_getmetatable(this_addr, index);
     }
 
-    public void lua_rotate(int index, int n) {
-        internal_native_x_lua_rotate(native_address, index, n);
+    public int lua_getiuservalue(int index, int n) {
+        return internal_native_x_lua_getiuservalue(native_address, index, n);
     }
 
-    public static void internal_native_x_lua_rotate(long this_addr, int index, int n) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_rotate(this_addr, index, n);
-    }
-
-    public void lua_setfield(int index, String k) {
-        internal_native_x_lua_setfield(native_address, index, k);
-    }
-
-    public static void internal_native_x_lua_setfield(long this_addr, int index, String k) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_setfield(this_addr, index, k);
+    public static int internal_native_x_lua_getiuservalue(long this_addr, int index, int n) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_getiuservalue(this_addr, index, n);
     }
 
     public void lua_setglobal(String name) {
@@ -552,6 +654,22 @@ public final class LuaState extends NativeObject {
         lua.natives.JNI_LuaState.internal_native_x_lua_setglobal(this_addr, name);
     }
 
+    public void lua_settable(int index) {
+        internal_native_x_lua_settable(native_address, index);
+    }
+
+    public static void internal_native_x_lua_settable(long this_addr, int index) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_settable(this_addr, index);
+    }
+
+    public void lua_setfield(int index, String key) {
+        internal_native_x_lua_setfield(native_address, index, key);
+    }
+
+    public static void internal_native_x_lua_setfield(long this_addr, int index, String key) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_setfield(this_addr, index, key);
+    }
+
     public void lua_seti(int index, long n) {
         internal_native_x_lua_seti(native_address, index, n);
     }
@@ -560,12 +678,28 @@ public final class LuaState extends NativeObject {
         lua.natives.JNI_LuaState.internal_native_x_lua_seti(this_addr, index, n);
     }
 
-    public int lua_setiuservalue(int index, int n) {
-        return internal_native_x_lua_setiuservalue(native_address, index, n);
+    public void lua_rawset(int index) {
+        internal_native_x_lua_rawset(native_address, index);
     }
 
-    public static int internal_native_x_lua_setiuservalue(long this_addr, int index, int n) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_setiuservalue(this_addr, index, n);
+    public static void internal_native_x_lua_rawset(long this_addr, int index) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_rawset(this_addr, index);
+    }
+
+    public void lua_rawseti(int index, long n) {
+        internal_native_x_lua_rawseti(native_address, index, n);
+    }
+
+    public static void internal_native_x_lua_rawseti(long this_addr, int index, long n) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_rawseti(this_addr, index, n);
+    }
+
+    public void lua_rawsetp(int index, NativeObject pointer) {
+        internal_native_x_lua_rawsetp(native_address, index, pointer.native_void_address);
+    }
+
+    public static void internal_native_x_lua_rawsetp(long this_addr, int index, long pointer_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_rawsetp(this_addr, index, pointer_addr);
     }
 
     public int lua_setmetatable(int index) {
@@ -576,20 +710,36 @@ public final class LuaState extends NativeObject {
         return lua.natives.JNI_LuaState.internal_native_x_lua_setmetatable(this_addr, index);
     }
 
-    public void lua_settable(int index) {
-        internal_native_x_lua_settable(native_address, index);
+    public int lua_setiuservalue(int index, int n) {
+        return internal_native_x_lua_setiuservalue(native_address, index, n);
     }
 
-    public static void internal_native_x_lua_settable(long this_addr, int index) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_settable(this_addr, index);
+    public static int internal_native_x_lua_setiuservalue(long this_addr, int index, int n) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_setiuservalue(this_addr, index, n);
     }
 
-    public void lua_settop(int index) {
-        internal_native_x_lua_settop(native_address, index);
+    public void lua_call(int nargs, int nresults) {
+        internal_native_x_lua_call(native_address, nargs, nresults);
     }
 
-    public static void internal_native_x_lua_settop(long this_addr, int index) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_settop(this_addr, index);
+    public static void internal_native_x_lua_call(long this_addr, int nargs, int nresults) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_call(this_addr, nargs, nresults);
+    }
+
+    public int lua_pcall(int nargs, int nresults, int msgh) {
+        return internal_native_x_lua_pcall(native_address, nargs, nresults, msgh);
+    }
+
+    public static int internal_native_x_lua_pcall(long this_addr, int nargs, int nresults, int msgh) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_pcall(this_addr, nargs, nresults, msgh);
+    }
+
+    public int lua_resume(LuaState from, int nargs) {
+        return internal_native_x_lua_resume(native_address, from.native_address, nargs);
+    }
+
+    public static int internal_native_x_lua_resume(long this_addr, long from_addr, int nargs) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_resume(this_addr, from_addr, nargs);
     }
 
     public int lua_status() {
@@ -600,20 +750,98 @@ public final class LuaState extends NativeObject {
         return lua.natives.JNI_LuaState.internal_native_x_lua_status(this_addr);
     }
 
-    public long lua_stringtonumber(String s) {
-        return internal_native_x_lua_stringtonumber(native_address, s);
+    public int lua_isyieldable() {
+        return internal_native_x_lua_isyieldable(native_address);
     }
 
-    public static long internal_native_x_lua_stringtonumber(long this_addr, String s) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_stringtonumber(this_addr, s);
+    public static int internal_native_x_lua_isyieldable(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_isyieldable(this_addr);
     }
 
-    public int lua_toboolean(int index) {
-        return internal_native_x_lua_toboolean(native_address, index);
+    public int lua_yield(int nresults) {
+        return internal_native_x_lua_yield(native_address, nresults);
     }
 
-    public static int internal_native_x_lua_toboolean(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_toboolean(this_addr, index);
+    public static int internal_native_x_lua_yield(long this_addr, int nresults) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_yield(this_addr, nresults);
+    }
+
+    public void lua_warning(String message, int tocont) {
+        internal_native_x_lua_warning(native_address, message, tocont);
+    }
+
+    public static void internal_native_x_lua_warning(long this_addr, String message, int tocont) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_warning(this_addr, message, tocont);
+    }
+
+    public int lua_gc(int what, long data, int param, int value) {
+        return internal_native_x_lua_gc(native_address, what, data, param, value);
+    }
+
+    public static int internal_native_x_lua_gc(long this_addr, int what, long data, int param, int value) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_gc(this_addr, what, data, param, value);
+    }
+
+    public void lua_error() {
+        internal_native_x_lua_error(native_address);
+    }
+
+    public static void internal_native_x_lua_error(long this_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_error(this_addr);
+    }
+
+    public int lua_next(int index) {
+        return internal_native_x_lua_next(native_address, index);
+    }
+
+    public static int internal_native_x_lua_next(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_next(this_addr, index);
+    }
+
+    public void lua_concat(int n) {
+        internal_native_x_lua_concat(native_address, n);
+    }
+
+    public static void internal_native_x_lua_concat(long this_addr, int n) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_concat(this_addr, n);
+    }
+
+    public void lua_len(int index) {
+        internal_native_x_lua_len(native_address, index);
+    }
+
+    public static void internal_native_x_lua_len(long this_addr, int index) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_len(this_addr, index);
+    }
+
+    public NativeString lua_numbertocstring(int index) {
+        long addr = internal_native_x_lua_numbertocstring_addr(native_address, index);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_4 == null)
+            NativeString_TEMP_GEN_4 = NativeString.native_new();
+        NativeString_TEMP_GEN_4.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_4;
+    }
+
+    public static long internal_native_x_lua_numbertocstring_addr(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_numbertocstring_addr(this_addr, index);
+    }
+
+    public int lua_numbertointeger(double number) {
+        return internal_native_x_lua_numbertointeger(native_address, number);
+    }
+
+    public static int internal_native_x_lua_numbertointeger(long this_addr, double number) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_numbertointeger(this_addr, number);
+    }
+
+    public long lua_stringtonumber(String string) {
+        return internal_native_x_lua_stringtonumber(native_address, string);
+    }
+
+    public static long internal_native_x_lua_stringtonumber(long this_addr, String string) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_stringtonumber(this_addr, string);
     }
 
     public void lua_toclose(int index) {
@@ -622,6 +850,14 @@ public final class LuaState extends NativeObject {
 
     public static void internal_native_x_lua_toclose(long this_addr, int index) {
         lua.natives.JNI_LuaState.internal_native_x_lua_toclose(this_addr, index);
+    }
+
+    public void lua_closeslot(int index) {
+        internal_native_x_lua_closeslot(native_address, index);
+    }
+
+    public static void internal_native_x_lua_closeslot(long this_addr, int index) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_closeslot(this_addr, index);
     }
 
     public long lua_tointeger(int index) {
@@ -640,68 +876,66 @@ public final class LuaState extends NativeObject {
         return lua.natives.JNI_LuaState.internal_native_x_lua_tonumber(this_addr, index);
     }
 
-    public NativeObject lua_topointer(int index) {
-        long addr = internal_native_x_lua_topointer_addr(native_address, index);
-        if (addr == 0)
-            return NativeObject.NULL;
-        if (NativeObject_TEMP_GEN_1 == null)
-            NativeObject_TEMP_GEN_1 = NativeObject.native_new();
-        NativeObject_TEMP_GEN_1.internal_reset(addr, false);
-        return NativeObject_TEMP_GEN_1;
-    }
-
-    public static long internal_native_x_lua_topointer_addr(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_topointer_addr(this_addr, index);
-    }
-
     public NativeString lua_tostring(int index) {
         long addr = internal_native_x_lua_tostring_addr(native_address, index);
         if (addr == 0)
             return NativeString.NULL;
-        if (NativeString_TEMP_GEN_2 == null)
-            NativeString_TEMP_GEN_2 = NativeString.native_new();
-        NativeString_TEMP_GEN_2.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_2;
+        if (NativeString_TEMP_GEN_5 == null)
+            NativeString_TEMP_GEN_5 = NativeString.native_new();
+        NativeString_TEMP_GEN_5.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_5;
     }
 
     public static long internal_native_x_lua_tostring_addr(long this_addr, int index) {
         return lua.natives.JNI_LuaState.internal_native_x_lua_tostring_addr(this_addr, index);
     }
 
-    public NativeObject lua_touserdata(int index) {
-        long addr = internal_native_x_lua_touserdata_addr(native_address, index);
-        if (addr == 0)
-            return NativeObject.NULL;
-        if (NativeObject_TEMP_GEN_2 == null)
-            NativeObject_TEMP_GEN_2 = NativeObject.native_new();
-        NativeObject_TEMP_GEN_2.internal_reset(addr, false);
-        return NativeObject_TEMP_GEN_2;
+    public void lua_pop(int n) {
+        internal_native_x_lua_pop(native_address, n);
     }
 
-    public static long internal_native_x_lua_touserdata_addr(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_touserdata_addr(this_addr, index);
+    public static void internal_native_x_lua_pop(long this_addr, int n) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_pop(this_addr, n);
     }
 
-    public int lua_type(int index) {
-        return internal_native_x_lua_type(native_address, index);
+    public void lua_insert(int index) {
+        internal_native_x_lua_insert(native_address, index);
     }
 
-    public static int internal_native_x_lua_type(long this_addr, int index) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_type(this_addr, index);
+    public static void internal_native_x_lua_insert(long this_addr, int index) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_insert(this_addr, index);
     }
 
-    public NativeString lua_typename(int tp) {
-        long addr = internal_native_x_lua_typename_addr(native_address, tp);
-        if (addr == 0)
-            return NativeString.NULL;
-        if (NativeString_TEMP_GEN_3 == null)
-            NativeString_TEMP_GEN_3 = NativeString.native_new();
-        NativeString_TEMP_GEN_3.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_3;
+    public void lua_remove(int index) {
+        internal_native_x_lua_remove(native_address, index);
     }
 
-    public static long internal_native_x_lua_typename_addr(long this_addr, int tp) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_typename_addr(this_addr, tp);
+    public static void internal_native_x_lua_remove(long this_addr, int index) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_remove(this_addr, index);
+    }
+
+    public void lua_replace(int index) {
+        internal_native_x_lua_replace(native_address, index);
+    }
+
+    public static void internal_native_x_lua_replace(long this_addr, int index) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_replace(this_addr, index);
+    }
+
+    public void lua_pushglobaltable() {
+        internal_native_x_lua_pushglobaltable(native_address);
+    }
+
+    public static void internal_native_x_lua_pushglobaltable(long this_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_pushglobaltable(this_addr);
+    }
+
+    public void lua_register(String name, LuaFunction callback) {
+        internal_native_x_lua_register(native_address, name, callback.native_address);
+    }
+
+    public static void internal_native_x_lua_register(long this_addr, String name, long callback_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_register(this_addr, name, callback_addr);
     }
 
     public int lua_upvalueindex(int i) {
@@ -720,84 +954,417 @@ public final class LuaState extends NativeObject {
         return lua.natives.JNI_LuaState.internal_native_x_lua_version(this_addr);
     }
 
-    public void lua_warning(String msg, int tocont) {
-        internal_native_x_lua_warning(native_address, msg, tocont);
+    public NativeObject lua_getextraspace() {
+        long addr = internal_native_x_lua_getextraspace_addr(native_address);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_4 == null)
+            NativeObject_TEMP_GEN_4 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_4.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_4;
     }
 
-    public static void internal_native_x_lua_warning(long this_addr, String msg, int tocont) {
-        lua.natives.JNI_LuaState.internal_native_x_lua_warning(this_addr, msg, tocont);
+    public static long internal_native_x_lua_getextraspace_addr(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_getextraspace_addr(this_addr);
     }
 
-    public int lua_yield(int nresults) {
-        return internal_native_x_lua_yield(native_address, nresults);
+    public int lua_getstack(int level, LuaDebug debug) {
+        return internal_native_x_lua_getstack(native_address, level, debug.native_address);
     }
 
-    public static int internal_native_x_lua_yield(long this_addr, int nresults) {
-        return lua.natives.JNI_LuaState.internal_native_x_lua_yield(this_addr, nresults);
+    public static int internal_native_x_lua_getstack(long this_addr, int level, long debug_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_getstack(this_addr, level, debug_addr);
     }
 
-    public int luaL_loadstring(String s) {
-        return internal_native_x_luaL_loadstring(native_address, s);
+    public int lua_getinfo(String what, LuaDebug debug) {
+        return internal_native_x_lua_getinfo(native_address, what, debug.native_address);
     }
 
-    public static int internal_native_x_luaL_loadstring(long this_addr, String s) {
-        return lua.natives.JNI_LuaState.internal_native_x_luaL_loadstring(this_addr, s);
+    public static int internal_native_x_lua_getinfo(long this_addr, String what, long debug_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_getinfo(this_addr, what, debug_addr);
     }
 
-    public void luaL_error(String fmt) {
-        internal_native_x_luaL_error(native_address, fmt);
+    public NativeString lua_getlocal(LuaDebug debug, int n) {
+        long addr = internal_native_x_lua_getlocal_addr(native_address, debug.native_address, n);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_6 == null)
+            NativeString_TEMP_GEN_6 = NativeString.native_new();
+        NativeString_TEMP_GEN_6.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_6;
     }
 
-    public static void internal_native_x_luaL_error(long this_addr, String fmt) {
-        lua.natives.JNI_LuaState.internal_native_x_luaL_error(this_addr, fmt);
+    public static long internal_native_x_lua_getlocal_addr(long this_addr, long debug_addr, int n) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_getlocal_addr(this_addr, debug_addr, n);
     }
 
-    public void luaL_argerror(int arg, String extramsg) {
-        internal_native_x_luaL_argerror(native_address, arg, extramsg);
+    public NativeString lua_setlocal(LuaDebug debug, int n) {
+        long addr = internal_native_x_lua_setlocal_addr(native_address, debug.native_address, n);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_7 == null)
+            NativeString_TEMP_GEN_7 = NativeString.native_new();
+        NativeString_TEMP_GEN_7.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_7;
     }
 
-    public static void internal_native_x_luaL_argerror(long this_addr, int arg, String extramsg) {
-        lua.natives.JNI_LuaState.internal_native_x_luaL_argerror(this_addr, arg, extramsg);
+    public static long internal_native_x_lua_setlocal_addr(long this_addr, long debug_addr, int n) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_setlocal_addr(this_addr, debug_addr, n);
     }
 
-    public void luaL_checkversion() {
-        internal_native_x_luaL_checkversion(native_address);
+    public NativeString lua_getupvalue(int functionIndex, int n) {
+        long addr = internal_native_x_lua_getupvalue_addr(native_address, functionIndex, n);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_8 == null)
+            NativeString_TEMP_GEN_8 = NativeString.native_new();
+        NativeString_TEMP_GEN_8.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_8;
     }
 
-    public static void internal_native_x_luaL_checkversion(long this_addr) {
-        lua.natives.JNI_LuaState.internal_native_x_luaL_checkversion(this_addr);
+    public static long internal_native_x_lua_getupvalue_addr(long this_addr, int functionIndex, int n) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_getupvalue_addr(this_addr, functionIndex, n);
     }
 
-    public int luaL_newmetatable(String tname) {
-        return internal_native_x_luaL_newmetatable(native_address, tname);
+    public NativeString lua_setupvalue(int functionIndex, int n) {
+        long addr = internal_native_x_lua_setupvalue_addr(native_address, functionIndex, n);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_9 == null)
+            NativeString_TEMP_GEN_9 = NativeString.native_new();
+        NativeString_TEMP_GEN_9.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_9;
     }
 
-    public static int internal_native_x_luaL_newmetatable(long this_addr, String tname) {
-        return lua.natives.JNI_LuaState.internal_native_x_luaL_newmetatable(this_addr, tname);
+    public static long internal_native_x_lua_setupvalue_addr(long this_addr, int functionIndex, int n) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_setupvalue_addr(this_addr, functionIndex, n);
     }
 
-    public int luaL_getmetafield(int obj, String fieldName) {
-        return internal_native_x_luaL_getmetafield(native_address, obj, fieldName);
+    public NativeObject lua_upvalueid(int functionIndex, int n) {
+        long addr = internal_native_x_lua_upvalueid_addr(native_address, functionIndex, n);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_5 == null)
+            NativeObject_TEMP_GEN_5 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_5.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_5;
     }
 
-    public static int internal_native_x_luaL_getmetafield(long this_addr, int obj, String fieldName) {
-        return lua.natives.JNI_LuaState.internal_native_x_luaL_getmetafield(this_addr, obj, fieldName);
+    public static long internal_native_x_lua_upvalueid_addr(long this_addr, int functionIndex, int n) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_upvalueid_addr(this_addr, functionIndex, n);
     }
 
-    public int luaL_getmetatable(String tname) {
-        return internal_native_x_luaL_getmetatable(native_address, tname);
+    public void lua_upvaluejoin(int functionIndex1, int n1, int functionIndex2, int n2) {
+        internal_native_x_lua_upvaluejoin(native_address, functionIndex1, n1, functionIndex2, n2);
     }
 
-    public static int internal_native_x_luaL_getmetatable(long this_addr, String tname) {
-        return lua.natives.JNI_LuaState.internal_native_x_luaL_getmetatable(this_addr, tname);
+    public static void internal_native_x_lua_upvaluejoin(long this_addr, int functionIndex1, int n1, int functionIndex2, int n2) {
+        lua.natives.JNI_LuaState.internal_native_x_lua_upvaluejoin(this_addr, functionIndex1, n1, functionIndex2, n2);
     }
 
-    public int luaL_getsubtable(int idx, String fname) {
-        return internal_native_x_luaL_getsubtable(native_address, idx, fname);
+    public int lua_gethookmask() {
+        return internal_native_x_lua_gethookmask(native_address);
     }
 
-    public static int internal_native_x_luaL_getsubtable(long this_addr, int idx, String fname) {
-        return lua.natives.JNI_LuaState.internal_native_x_luaL_getsubtable(this_addr, idx, fname);
+    public static int internal_native_x_lua_gethookmask(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_gethookmask(this_addr);
+    }
+
+    public int lua_gethookcount() {
+        return internal_native_x_lua_gethookcount(native_address);
+    }
+
+    public static int internal_native_x_lua_gethookcount(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_lua_gethookcount(this_addr);
+    }
+
+    public int luaL_callmeta(int objectIndex, String eventName) {
+        return internal_native_x_luaL_callmeta(native_address, objectIndex, eventName);
+    }
+
+    public static int internal_native_x_luaL_callmeta(long this_addr, int objectIndex, String eventName) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_callmeta(this_addr, objectIndex, eventName);
+    }
+
+    public NativeObject luaL_tolstring(int index) {
+        long addr = internal_native_x_luaL_tolstring_addr(native_address, index);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_6 == null)
+            NativeObject_TEMP_GEN_6 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_6.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_6;
+    }
+
+    public static long internal_native_x_luaL_tolstring_addr(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_tolstring_addr(this_addr, index);
+    }
+
+    public void luaL_argerror(int arg, String extraMessage) {
+        internal_native_x_luaL_argerror(native_address, arg, extraMessage);
+    }
+
+    public static void internal_native_x_luaL_argerror(long this_addr, int arg, String extraMessage) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_argerror(this_addr, arg, extraMessage);
+    }
+
+    public int luaL_typeerror(int arg, String typeName) {
+        return internal_native_x_luaL_typeerror(native_address, arg, typeName);
+    }
+
+    public static int internal_native_x_luaL_typeerror(long this_addr, int arg, String typeName) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_typeerror(this_addr, arg, typeName);
+    }
+
+    public NativeObject luaL_checklstring(int arg) {
+        long addr = internal_native_x_luaL_checklstring_addr(native_address, arg);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_7 == null)
+            NativeObject_TEMP_GEN_7 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_7.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_7;
+    }
+
+    public static long internal_native_x_luaL_checklstring_addr(long this_addr, int arg) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_checklstring_addr(this_addr, arg);
+    }
+
+    public NativeObject luaL_optlstring(int arg, String defaultValue) {
+        long addr = internal_native_x_luaL_optlstring_addr(native_address, arg, defaultValue);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_8 == null)
+            NativeObject_TEMP_GEN_8 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_8.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_8;
+    }
+
+    public static long internal_native_x_luaL_optlstring_addr(long this_addr, int arg, String defaultValue) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_optlstring_addr(this_addr, arg, defaultValue);
+    }
+
+    public double luaL_checknumber(int arg) {
+        return internal_native_x_luaL_checknumber(native_address, arg);
+    }
+
+    public static double internal_native_x_luaL_checknumber(long this_addr, int arg) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_checknumber(this_addr, arg);
+    }
+
+    public double luaL_optnumber(int arg, double defaultValue) {
+        return internal_native_x_luaL_optnumber(native_address, arg, defaultValue);
+    }
+
+    public static double internal_native_x_luaL_optnumber(long this_addr, int arg, double defaultValue) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_optnumber(this_addr, arg, defaultValue);
+    }
+
+    public long luaL_checkinteger(int arg) {
+        return internal_native_x_luaL_checkinteger(native_address, arg);
+    }
+
+    public static long internal_native_x_luaL_checkinteger(long this_addr, int arg) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_checkinteger(this_addr, arg);
+    }
+
+    public long luaL_optinteger(int arg, long defaultValue) {
+        return internal_native_x_luaL_optinteger(native_address, arg, defaultValue);
+    }
+
+    public static long internal_native_x_luaL_optinteger(long this_addr, int arg, long defaultValue) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_optinteger(this_addr, arg, defaultValue);
+    }
+
+    public void luaL_checkstack(int size, String message) {
+        internal_native_x_luaL_checkstack(native_address, size, message);
+    }
+
+    public static void internal_native_x_luaL_checkstack(long this_addr, int size, String message) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_checkstack(this_addr, size, message);
+    }
+
+    public void luaL_checktype(int arg, int type) {
+        internal_native_x_luaL_checktype(native_address, arg, type);
+    }
+
+    public static void internal_native_x_luaL_checktype(long this_addr, int arg, int type) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_checktype(this_addr, arg, type);
+    }
+
+    public void luaL_checkany(int arg) {
+        internal_native_x_luaL_checkany(native_address, arg);
+    }
+
+    public static void internal_native_x_luaL_checkany(long this_addr, int arg) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_checkany(this_addr, arg);
+    }
+
+    public int luaL_newmetatable(String typeName) {
+        return internal_native_x_luaL_newmetatable(native_address, typeName);
+    }
+
+    public static int internal_native_x_luaL_newmetatable(long this_addr, String typeName) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_newmetatable(this_addr, typeName);
+    }
+
+    public void luaL_setmetatable(String typeName) {
+        internal_native_x_luaL_setmetatable(native_address, typeName);
+    }
+
+    public static void internal_native_x_luaL_setmetatable(long this_addr, String typeName) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_setmetatable(this_addr, typeName);
+    }
+
+    public NativeObject luaL_testudata(int index, String typeName) {
+        long addr = internal_native_x_luaL_testudata_addr(native_address, index, typeName);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_9 == null)
+            NativeObject_TEMP_GEN_9 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_9.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_9;
+    }
+
+    public static long internal_native_x_luaL_testudata_addr(long this_addr, int index, String typeName) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_testudata_addr(this_addr, index, typeName);
+    }
+
+    public NativeObject luaL_checkudata(int index, String typeName) {
+        long addr = internal_native_x_luaL_checkudata_addr(native_address, index, typeName);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_10 == null)
+            NativeObject_TEMP_GEN_10 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_10.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_10;
+    }
+
+    public static long internal_native_x_luaL_checkudata_addr(long this_addr, int index, String typeName) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_checkudata_addr(this_addr, index, typeName);
+    }
+
+    public void luaL_where(int level) {
+        internal_native_x_luaL_where(native_address, level);
+    }
+
+    public static void internal_native_x_luaL_where(long this_addr, int level) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_where(this_addr, level);
+    }
+
+    public void luaL_error(String message) {
+        internal_native_x_luaL_error(native_address, message);
+    }
+
+    public static void internal_native_x_luaL_error(long this_addr, String message) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_error(this_addr, message);
+    }
+
+    public int luaL_fileresult(int status, String filename) {
+        return internal_native_x_luaL_fileresult(native_address, status, filename);
+    }
+
+    public static int internal_native_x_luaL_fileresult(long this_addr, int status, String filename) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_fileresult(this_addr, status, filename);
+    }
+
+    public int luaL_execresult(int status) {
+        return internal_native_x_luaL_execresult(native_address, status);
+    }
+
+    public static int internal_native_x_luaL_execresult(long this_addr, int status) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_execresult(this_addr, status);
+    }
+
+    public int luaL_ref(int tableIndex) {
+        return internal_native_x_luaL_ref(native_address, tableIndex);
+    }
+
+    public static int internal_native_x_luaL_ref(long this_addr, int tableIndex) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_ref(this_addr, tableIndex);
+    }
+
+    public void luaL_unref(int tableIndex, int reference) {
+        internal_native_x_luaL_unref(native_address, tableIndex, reference);
+    }
+
+    public static void internal_native_x_luaL_unref(long this_addr, int tableIndex, int reference) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_unref(this_addr, tableIndex, reference);
+    }
+
+    public int luaL_loadfilex(String filename, String mode) {
+        return internal_native_x_luaL_loadfilex(native_address, filename, mode);
+    }
+
+    public static int internal_native_x_luaL_loadfilex(long this_addr, String filename, String mode) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_loadfilex(this_addr, filename, mode);
+    }
+
+    public int luaL_loadfile(String filename) {
+        return internal_native_x_luaL_loadfile(native_address, filename);
+    }
+
+    public static int internal_native_x_luaL_loadfile(long this_addr, String filename) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_loadfile(this_addr, filename);
+    }
+
+    public int luaL_loadbufferx(String buffer, long size, String name, String mode) {
+        return internal_native_x_luaL_loadbufferx(native_address, buffer, size, name, mode);
+    }
+
+    public static int internal_native_x_luaL_loadbufferx(long this_addr, String buffer, long size, String name, String mode) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_loadbufferx(this_addr, buffer, size, name, mode);
+    }
+
+    public int luaL_loadbuffer(String buffer, long size, String name) {
+        return internal_native_x_luaL_loadbuffer(native_address, buffer, size, name);
+    }
+
+    public static int internal_native_x_luaL_loadbuffer(long this_addr, String buffer, long size, String name) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_loadbuffer(this_addr, buffer, size, name);
+    }
+
+    public int luaL_loadstring(String string) {
+        return internal_native_x_luaL_loadstring(native_address, string);
+    }
+
+    public static int internal_native_x_luaL_loadstring(long this_addr, String string) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_loadstring(this_addr, string);
+    }
+
+    public static NativeObject luaL_alloc(NativeObject userData, NativeObject pointer, long oldSize, long newSize) {
+        long addr = internal_native_x_luaL_alloc_addr(userData.native_void_address, pointer.native_void_address, oldSize, newSize);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_STATIC_GEN_0 == null)
+            NativeObject_TEMP_STATIC_GEN_0 = NativeObject.native_new();
+        NativeObject_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return NativeObject_TEMP_STATIC_GEN_0;
+    }
+
+    public static long internal_native_x_luaL_alloc_addr(long userData_addr, long pointer_addr, long oldSize, long newSize) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_alloc_addr(userData_addr, pointer_addr, oldSize, newSize);
+    }
+
+    public static LuaState luaL_newstate() {
+        long addr = internal_native_x_luaL_newstate_addr();
+        if (addr == 0)
+            return LuaState.NULL;
+        LuaState LuaState_NEW = LuaState.native_new();
+        LuaState_NEW.internal_reset(addr, true);
+        return LuaState_NEW;
+    }
+
+    public static long internal_native_x_luaL_newstate_addr() {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_newstate_addr();
+    }
+
+    public int luaL_makeseed() {
+        return internal_native_x_luaL_makeseed(native_address);
+    }
+
+    public static int internal_native_x_luaL_makeseed(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_makeseed(this_addr);
     }
 
     public long luaL_len(int index) {
@@ -808,6 +1375,142 @@ public final class LuaState extends NativeObject {
         return lua.natives.JNI_LuaState.internal_native_x_luaL_len(this_addr, index);
     }
 
+    public NativeString luaL_gsub(String string, String pattern, String replacement) {
+        long addr = internal_native_x_luaL_gsub_addr(native_address, string, pattern, replacement);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_10 == null)
+            NativeString_TEMP_GEN_10 = NativeString.native_new();
+        NativeString_TEMP_GEN_10.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_10;
+    }
+
+    public static long internal_native_x_luaL_gsub_addr(long this_addr, String string, String pattern, String replacement) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_gsub_addr(this_addr, string, pattern, replacement);
+    }
+
+    public int luaL_getmetafield(int objectIndex, String eventName) {
+        return internal_native_x_luaL_getmetafield(native_address, objectIndex, eventName);
+    }
+
+    public static int internal_native_x_luaL_getmetafield(long this_addr, int objectIndex, String eventName) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_getmetafield(this_addr, objectIndex, eventName);
+    }
+
+    public int luaL_getmetatable(String typeName) {
+        return internal_native_x_luaL_getmetatable(native_address, typeName);
+    }
+
+    public static int internal_native_x_luaL_getmetatable(long this_addr, String typeName) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_getmetatable(this_addr, typeName);
+    }
+
+    public int luaL_getsubtable(int index, String fieldName) {
+        return internal_native_x_luaL_getsubtable(native_address, index, fieldName);
+    }
+
+    public static int internal_native_x_luaL_getsubtable(long this_addr, int index, String fieldName) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_getsubtable(this_addr, index, fieldName);
+    }
+
+    public void luaL_requiref(String moduleName, LuaFunction openFunction, int global) {
+        internal_native_x_luaL_requiref(native_address, moduleName, openFunction.native_address, global);
+    }
+
+    public static void internal_native_x_luaL_requiref(long this_addr, String moduleName, long openFunction_addr, int global) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_requiref(this_addr, moduleName, openFunction_addr, global);
+    }
+
+    public void luaL_traceback(LuaState from, String message, int level) {
+        internal_native_x_luaL_traceback(native_address, from.native_address, message, level);
+    }
+
+    public static void internal_native_x_luaL_traceback(long this_addr, long from_addr, String message, int level) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_traceback(this_addr, from_addr, message, level);
+    }
+
+    public void luaL_checkversion() {
+        internal_native_x_luaL_checkversion(native_address);
+    }
+
+    public static void internal_native_x_luaL_checkversion(long this_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_checkversion(this_addr);
+    }
+
+    public void luaL_argcheck(int condition, int arg, String extraMessage) {
+        internal_native_x_luaL_argcheck(native_address, condition, arg, extraMessage);
+    }
+
+    public static void internal_native_x_luaL_argcheck(long this_addr, int condition, int arg, String extraMessage) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_argcheck(this_addr, condition, arg, extraMessage);
+    }
+
+    public void luaL_argexpected(int condition, int arg, String typeName) {
+        internal_native_x_luaL_argexpected(native_address, condition, arg, typeName);
+    }
+
+    public static void internal_native_x_luaL_argexpected(long this_addr, int condition, int arg, String typeName) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_argexpected(this_addr, condition, arg, typeName);
+    }
+
+    public NativeString luaL_checkstring(int arg) {
+        long addr = internal_native_x_luaL_checkstring_addr(native_address, arg);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_11 == null)
+            NativeString_TEMP_GEN_11 = NativeString.native_new();
+        NativeString_TEMP_GEN_11.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_11;
+    }
+
+    public static long internal_native_x_luaL_checkstring_addr(long this_addr, int arg) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_checkstring_addr(this_addr, arg);
+    }
+
+    public NativeString luaL_optstring(int arg, String defaultValue) {
+        long addr = internal_native_x_luaL_optstring_addr(native_address, arg, defaultValue);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_12 == null)
+            NativeString_TEMP_GEN_12 = NativeString.native_new();
+        NativeString_TEMP_GEN_12.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_12;
+    }
+
+    public static long internal_native_x_luaL_optstring_addr(long this_addr, int arg, String defaultValue) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_optstring_addr(this_addr, arg, defaultValue);
+    }
+
+    public NativeString luaL_typename(int index) {
+        long addr = internal_native_x_luaL_typename_addr(native_address, index);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_13 == null)
+            NativeString_TEMP_GEN_13 = NativeString.native_new();
+        NativeString_TEMP_GEN_13.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_13;
+    }
+
+    public static long internal_native_x_luaL_typename_addr(long this_addr, int index) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_typename_addr(this_addr, index);
+    }
+
+    public int luaL_dofile(String filename) {
+        return internal_native_x_luaL_dofile(native_address, filename);
+    }
+
+    public static int internal_native_x_luaL_dofile(long this_addr, String filename) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_dofile(this_addr, filename);
+    }
+
+    public int luaL_dostring(String string) {
+        return internal_native_x_luaL_dostring(native_address, string);
+    }
+
+    public static int internal_native_x_luaL_dostring(long this_addr, String string) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_dostring(this_addr, string);
+    }
+
     public void luaL_pushfail() {
         internal_native_x_luaL_pushfail(native_address);
     }
@@ -816,28 +1519,244 @@ public final class LuaState extends NativeObject {
         lua.natives.JNI_LuaState.internal_native_x_luaL_pushfail(this_addr);
     }
 
-    public int luaL_ref(int t) {
-        return internal_native_x_luaL_ref(native_address, t);
+    public void luaL_openlibs() {
+        internal_native_x_luaL_openlibs(native_address);
     }
 
-    public static int internal_native_x_luaL_ref(long this_addr, int t) {
-        return lua.natives.JNI_LuaState.internal_native_x_luaL_ref(this_addr, t);
+    public static void internal_native_x_luaL_openlibs(long this_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_openlibs(this_addr);
     }
 
-    public void luaL_unref(int t, int ref) {
-        internal_native_x_luaL_unref(native_address, t, ref);
+    public void luaL_openselectedlibs(int load, int preload) {
+        internal_native_x_luaL_openselectedlibs(native_address, load, preload);
     }
 
-    public static void internal_native_x_luaL_unref(long this_addr, int t, int ref) {
-        lua.natives.JNI_LuaState.internal_native_x_luaL_unref(this_addr, t, ref);
+    public static void internal_native_x_luaL_openselectedlibs(long this_addr, int load, int preload) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_openselectedlibs(this_addr, load, preload);
     }
 
-    public int luaL_typeerror(int arg, String tname) {
-        return internal_native_x_luaL_typeerror(native_address, arg, tname);
+    public long luaL_bufflen(LuaBuffer buffer) {
+        return internal_native_x_luaL_bufflen(native_address, buffer.native_address);
     }
 
-    public static int internal_native_x_luaL_typeerror(long this_addr, int arg, String tname) {
-        return lua.natives.JNI_LuaState.internal_native_x_luaL_typeerror(this_addr, arg, tname);
+    public static long internal_native_x_luaL_bufflen(long this_addr, long buffer_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_bufflen(this_addr, buffer_addr);
+    }
+
+    public NativeObject luaL_buffaddr(LuaBuffer buffer) {
+        long addr = internal_native_x_luaL_buffaddr_addr(native_address, buffer.native_address);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_11 == null)
+            NativeObject_TEMP_GEN_11 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_11.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_11;
+    }
+
+    public static long internal_native_x_luaL_buffaddr_addr(long this_addr, long buffer_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_buffaddr_addr(this_addr, buffer_addr);
+    }
+
+    public void luaL_addchar(LuaBuffer buffer, int value) {
+        internal_native_x_luaL_addchar(native_address, buffer.native_address, value);
+    }
+
+    public static void internal_native_x_luaL_addchar(long this_addr, long buffer_addr, int value) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_addchar(this_addr, buffer_addr, value);
+    }
+
+    public void luaL_addsize(LuaBuffer buffer, long size) {
+        internal_native_x_luaL_addsize(native_address, buffer.native_address, size);
+    }
+
+    public static void internal_native_x_luaL_addsize(long this_addr, long buffer_addr, long size) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_addsize(this_addr, buffer_addr, size);
+    }
+
+    public void luaL_buffsub(LuaBuffer buffer, long size) {
+        internal_native_x_luaL_buffsub(native_address, buffer.native_address, size);
+    }
+
+    public static void internal_native_x_luaL_buffsub(long this_addr, long buffer_addr, long size) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_buffsub(this_addr, buffer_addr, size);
+    }
+
+    public void luaL_buffinit(LuaBuffer buffer) {
+        internal_native_x_luaL_buffinit(native_address, buffer.native_address);
+    }
+
+    public static void internal_native_x_luaL_buffinit(long this_addr, long buffer_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_buffinit(this_addr, buffer_addr);
+    }
+
+    public NativeObject luaL_prepbuffsize(LuaBuffer buffer, long size) {
+        long addr = internal_native_x_luaL_prepbuffsize_addr(native_address, buffer.native_address, size);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_12 == null)
+            NativeObject_TEMP_GEN_12 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_12.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_12;
+    }
+
+    public static long internal_native_x_luaL_prepbuffsize_addr(long this_addr, long buffer_addr, long size) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_prepbuffsize_addr(this_addr, buffer_addr, size);
+    }
+
+    public NativeObject luaL_prepbuffer(LuaBuffer buffer) {
+        long addr = internal_native_x_luaL_prepbuffer_addr(native_address, buffer.native_address);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_13 == null)
+            NativeObject_TEMP_GEN_13 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_13.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_13;
+    }
+
+    public static long internal_native_x_luaL_prepbuffer_addr(long this_addr, long buffer_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_prepbuffer_addr(this_addr, buffer_addr);
+    }
+
+    public void luaL_addlstring(LuaBuffer buffer, String string, long length) {
+        internal_native_x_luaL_addlstring(native_address, buffer.native_address, string, length);
+    }
+
+    public static void internal_native_x_luaL_addlstring(long this_addr, long buffer_addr, String string, long length) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_addlstring(this_addr, buffer_addr, string, length);
+    }
+
+    public void luaL_addstring(LuaBuffer buffer, String string) {
+        internal_native_x_luaL_addstring(native_address, buffer.native_address, string);
+    }
+
+    public static void internal_native_x_luaL_addstring(long this_addr, long buffer_addr, String string) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_addstring(this_addr, buffer_addr, string);
+    }
+
+    public void luaL_addvalue(LuaBuffer buffer) {
+        internal_native_x_luaL_addvalue(native_address, buffer.native_address);
+    }
+
+    public static void internal_native_x_luaL_addvalue(long this_addr, long buffer_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_addvalue(this_addr, buffer_addr);
+    }
+
+    public void luaL_addgsub(LuaBuffer buffer, String string, String pattern, String replacement) {
+        internal_native_x_luaL_addgsub(native_address, buffer.native_address, string, pattern, replacement);
+    }
+
+    public static void internal_native_x_luaL_addgsub(long this_addr, long buffer_addr, String string, String pattern, String replacement) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_addgsub(this_addr, buffer_addr, string, pattern, replacement);
+    }
+
+    public void luaL_pushresult(LuaBuffer buffer) {
+        internal_native_x_luaL_pushresult(native_address, buffer.native_address);
+    }
+
+    public static void internal_native_x_luaL_pushresult(long this_addr, long buffer_addr) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_pushresult(this_addr, buffer_addr);
+    }
+
+    public void luaL_pushresultsize(LuaBuffer buffer, long size) {
+        internal_native_x_luaL_pushresultsize(native_address, buffer.native_address, size);
+    }
+
+    public static void internal_native_x_luaL_pushresultsize(long this_addr, long buffer_addr, long size) {
+        lua.natives.JNI_LuaState.internal_native_x_luaL_pushresultsize(this_addr, buffer_addr, size);
+    }
+
+    public NativeObject luaL_buffinitsize(LuaBuffer buffer, long size) {
+        long addr = internal_native_x_luaL_buffinitsize_addr(native_address, buffer.native_address, size);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_14 == null)
+            NativeObject_TEMP_GEN_14 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_14.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_14;
+    }
+
+    public static long internal_native_x_luaL_buffinitsize_addr(long this_addr, long buffer_addr, long size) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaL_buffinitsize_addr(this_addr, buffer_addr, size);
+    }
+
+    public int luaopen_base() {
+        return internal_native_x_luaopen_base(native_address);
+    }
+
+    public static int internal_native_x_luaopen_base(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaopen_base(this_addr);
+    }
+
+    public int luaopen_package() {
+        return internal_native_x_luaopen_package(native_address);
+    }
+
+    public static int internal_native_x_luaopen_package(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaopen_package(this_addr);
+    }
+
+    public int luaopen_coroutine() {
+        return internal_native_x_luaopen_coroutine(native_address);
+    }
+
+    public static int internal_native_x_luaopen_coroutine(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaopen_coroutine(this_addr);
+    }
+
+    public int luaopen_debug() {
+        return internal_native_x_luaopen_debug(native_address);
+    }
+
+    public static int internal_native_x_luaopen_debug(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaopen_debug(this_addr);
+    }
+
+    public int luaopen_io() {
+        return internal_native_x_luaopen_io(native_address);
+    }
+
+    public static int internal_native_x_luaopen_io(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaopen_io(this_addr);
+    }
+
+    public int luaopen_math() {
+        return internal_native_x_luaopen_math(native_address);
+    }
+
+    public static int internal_native_x_luaopen_math(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaopen_math(this_addr);
+    }
+
+    public int luaopen_os() {
+        return internal_native_x_luaopen_os(native_address);
+    }
+
+    public static int internal_native_x_luaopen_os(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaopen_os(this_addr);
+    }
+
+    public int luaopen_string() {
+        return internal_native_x_luaopen_string(native_address);
+    }
+
+    public static int internal_native_x_luaopen_string(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaopen_string(this_addr);
+    }
+
+    public int luaopen_table() {
+        return internal_native_x_luaopen_table(native_address);
+    }
+
+    public static int internal_native_x_luaopen_table(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaopen_table(this_addr);
+    }
+
+    public int luaopen_utf8() {
+        return internal_native_x_luaopen_utf8(native_address);
+    }
+
+    public static int internal_native_x_luaopen_utf8(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_x_luaopen_utf8(this_addr);
     }
 
     public void createContext() {
@@ -856,14 +1775,54 @@ public final class LuaState extends NativeObject {
         lua.natives.JNI_LuaState.internal_native_destroyContext(this_addr);
     }
 
+    public boolean isValid() {
+        return internal_native_isValid(native_address);
+    }
+
+    public static boolean internal_native_isValid(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_isValid(this_addr);
+    }
+
+    public int getLastResumeResults() {
+        return internal_native_getLastResumeResults(native_address);
+    }
+
+    public static int internal_native_getLastResumeResults(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_getLastResumeResults(this_addr);
+    }
+
+    public int getLastConversionSuccess() {
+        return internal_native_getLastConversionSuccess(native_address);
+    }
+
+    public static int internal_native_getLastConversionSuccess(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_getLastConversionSuccess(this_addr);
+    }
+
+    public long getLastIntegerConversion() {
+        return internal_native_getLastIntegerConversion(native_address);
+    }
+
+    public static long internal_native_getLastIntegerConversion(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_getLastIntegerConversion(this_addr);
+    }
+
+    public long getLastStringLength() {
+        return internal_native_getLastStringLength(native_address);
+    }
+
+    public static long internal_native_getLastStringLength(long this_addr) {
+        return lua.natives.JNI_LuaState.internal_native_getLastStringLength(this_addr);
+    }
+
     public NativeString dumpStack() {
         long addr = internal_native_dumpStack_addr(native_address);
         if (addr == 0)
             return NativeString.NULL;
-        if (NativeString_TEMP_GEN_4 == null)
-            NativeString_TEMP_GEN_4 = NativeString.native_new();
-        NativeString_TEMP_GEN_4.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_4;
+        if (NativeString_TEMP_GEN_14 == null)
+            NativeString_TEMP_GEN_14 = NativeString.native_new();
+        NativeString_TEMP_GEN_14.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_14;
     }
 
     public static long internal_native_dumpStack_addr(long this_addr) {
@@ -874,10 +1833,10 @@ public final class LuaState extends NativeObject {
         long addr = internal_native_dumpTable_addr(native_address);
         if (addr == 0)
             return NativeString.NULL;
-        if (NativeString_TEMP_GEN_5 == null)
-            NativeString_TEMP_GEN_5 = NativeString.native_new();
-        NativeString_TEMP_GEN_5.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_5;
+        if (NativeString_TEMP_GEN_15 == null)
+            NativeString_TEMP_GEN_15 = NativeString.native_new();
+        NativeString_TEMP_GEN_15.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_15;
     }
 
     public static long internal_native_dumpTable_addr(long this_addr) {
@@ -898,5 +1857,37 @@ public final class LuaState extends NativeObject {
 
     public static int internal_native_getIntFromVoid(long pointer_addr) {
         return lua.natives.JNI_LuaState.internal_native_getIntFromVoid(pointer_addr);
+    }
+
+    public static void setLongToVoid(NativeObject pointer, long value) {
+        internal_native_setLongToVoid(pointer.native_void_address, value);
+    }
+
+    public static void internal_native_setLongToVoid(long pointer_addr, long value) {
+        lua.natives.JNI_LuaState.internal_native_setLongToVoid(pointer_addr, value);
+    }
+
+    public static long getLongFromVoid(NativeObject pointer) {
+        return internal_native_getLongFromVoid(pointer.native_void_address);
+    }
+
+    public static long internal_native_getLongFromVoid(long pointer_addr) {
+        return lua.natives.JNI_LuaState.internal_native_getLongFromVoid(pointer_addr);
+    }
+
+    public static void setByteToVoid(NativeObject pointer, long offset, int value) {
+        internal_native_setByteToVoid(pointer.native_void_address, offset, value);
+    }
+
+    public static void internal_native_setByteToVoid(long pointer_addr, long offset, int value) {
+        lua.natives.JNI_LuaState.internal_native_setByteToVoid(pointer_addr, offset, value);
+    }
+
+    public static int getByteFromVoid(NativeObject pointer, long offset) {
+        return internal_native_getByteFromVoid(pointer.native_void_address, offset);
+    }
+
+    public static int internal_native_getByteFromVoid(long pointer_addr, long offset) {
+        return lua.natives.JNI_LuaState.internal_native_getByteFromVoid(pointer_addr, offset);
     }
 }

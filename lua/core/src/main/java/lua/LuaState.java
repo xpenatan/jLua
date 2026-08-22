@@ -30,47 +30,18 @@ public final class LuaState extends NativeObject {
         return new LuaState((byte) 0, (char) 0);
     }
 
+    public void lua_close() {
+    }
+
+    public LuaState lua_newthread() {
+        return null;
+    }
+
+    public int lua_closethread(LuaState from) {
+        return 0;
+    }
+
     public int lua_absindex(int idx) {
-        return 0;
-    }
-
-    public void lua_arith(int op) {
-    }
-
-    public int lua_checkstack(int n) {
-        return 0;
-    }
-
-    public int lua_compare(int index1, int index2, int op) {
-        return 0;
-    }
-
-    public void lua_concat(int n) {
-    }
-
-    public void lua_copy(int fromidx, int toidx) {
-    }
-
-    public void lua_createtable(int narr, int nrec) {
-    }
-
-    public int lua_getfield(int index, String k) {
-        return 0;
-    }
-
-    public int lua_getglobal(String name) {
-        return 0;
-    }
-
-    public int lua_geti(int index, long i) {
-        return 0;
-    }
-
-    public int lua_getmetatable(int index) {
-        return 0;
-    }
-
-    public int lua_gettable(int index) {
         return 0;
     }
 
@@ -78,14 +49,30 @@ public final class LuaState extends NativeObject {
         return 0;
     }
 
-    public int lua_getiuservalue(int index, int n) {
+    public void lua_settop(int index) {
+    }
+
+    public void lua_pushvalue(int index) {
+    }
+
+    public void lua_rotate(int index, int n) {
+    }
+
+    public void lua_copy(int fromidx, int toidx) {
+    }
+
+    public int lua_checkstack(int n) {
         return 0;
     }
 
-    public void lua_insert(int index) {
+    public void lua_xmove(LuaState to, int n) {
     }
 
-    public int lua_isboolean(int index) {
+    public int lua_isnumber(int index) {
+        return 0;
+    }
+
+    public int lua_isstring(int index) {
         return 0;
     }
 
@@ -93,11 +80,59 @@ public final class LuaState extends NativeObject {
         return 0;
     }
 
-    public int lua_isfunction(int index) {
+    public int lua_isinteger(int index) {
         return 0;
     }
 
-    public int lua_isinteger(int index) {
+    public int lua_isuserdata(int index) {
+        return 0;
+    }
+
+    public int lua_type(int index) {
+        return 0;
+    }
+
+    public NativeString lua_typename(int type) {
+        return null;
+    }
+
+    public double lua_tonumberx(int index) {
+        return 0;
+    }
+
+    public long lua_tointegerx(int index) {
+        return 0;
+    }
+
+    public int lua_toboolean(int index) {
+        return 0;
+    }
+
+    public NativeObject lua_tolstring(int index) {
+        return null;
+    }
+
+    public long lua_rawlen(int index) {
+        return 0;
+    }
+
+    public NativeObject lua_touserdata(int index) {
+        return null;
+    }
+
+    public LuaState lua_tothread(int index) {
+        return null;
+    }
+
+    public NativeObject lua_topointer(int index) {
+        return null;
+    }
+
+    public int lua_isboolean(int index) {
+        return 0;
+    }
+
+    public int lua_isfunction(int index) {
         return 0;
     }
 
@@ -117,14 +152,6 @@ public final class LuaState extends NativeObject {
         return 0;
     }
 
-    public int lua_isnumber(int index) {
-        return 0;
-    }
-
-    public int lua_isstring(int index) {
-        return 0;
-    }
-
     public int lua_istable(int index) {
         return 0;
     }
@@ -133,58 +160,15 @@ public final class LuaState extends NativeObject {
         return 0;
     }
 
-    public int lua_isuserdata(int index) {
+    public void lua_arith(int op) {
+    }
+
+    public int lua_rawequal(int index1, int index2) {
         return 0;
     }
 
-    public int lua_isyieldable() {
+    public int lua_compare(int index1, int index2, int op) {
         return 0;
-    }
-
-    public void lua_len(int index) {
-    }
-
-    public void lua_newtable() {
-    }
-
-    public NativeObject lua_newuserdatauv(long size, int nuvalue) {
-        return null;
-    }
-
-    public int lua_next(int index) {
-        return 0;
-    }
-
-    public void lua_call(int nargs, int nresults) {
-    }
-
-    public int lua_pcall(int nargs, int nresults, int msgh) {
-        return 0;
-    }
-
-    public void lua_pop(int n) {
-    }
-
-    public void lua_pushboolean(int b) {
-    }
-
-    public void lua_pushcclosure(LuaFunction callback, int n) {
-    }
-
-    public void lua_pushcfunction(LuaFunction callback) {
-    }
-
-    public void lua_pushglobaltable() {
-    }
-
-    public void lua_pushinteger(long n) {
-    }
-
-    public void lua_pushlightuserdata(NativeObject n) {
-    }
-
-    public NativeString lua_pushlstring(String s, long len) {
-        return null;
     }
 
     public void lua_pushnil() {
@@ -193,18 +177,50 @@ public final class LuaState extends NativeObject {
     public void lua_pushnumber(double n) {
     }
 
+    public void lua_pushinteger(long n) {
+    }
+
+    public NativeString lua_pushlstring(String s, long len) {
+        return null;
+    }
+
     public NativeString lua_pushstring(String s) {
         return null;
+    }
+
+    public NativeString lua_pushliteral(String s) {
+        return null;
+    }
+
+    public void lua_pushcclosure(LuaFunction callback, int n) {
+    }
+
+    public void lua_pushcfunction(LuaFunction callback) {
+    }
+
+    public void lua_pushboolean(int value) {
+    }
+
+    public void lua_pushlightuserdata(NativeObject pointer) {
     }
 
     public int lua_pushthread() {
         return 0;
     }
 
-    public void lua_pushvalue(int index) {
+    public int lua_getglobal(String name) {
+        return 0;
     }
 
-    public int lua_rawequal(int index1, int index2) {
+    public int lua_gettable(int index) {
+        return 0;
+    }
+
+    public int lua_getfield(int index, String key) {
+        return 0;
+    }
+
+    public int lua_geti(int index, long n) {
         return 0;
     }
 
@@ -216,61 +232,116 @@ public final class LuaState extends NativeObject {
         return 0;
     }
 
-    public void lua_rawset(int index) {
-    }
-
-    public void lua_rawseti(int index, long i) {
-    }
-
-    public void lua_remove(int index) {
-    }
-
-    public void lua_replace(int index) {
-    }
-
-    public int lua_closethread(LuaState from) {
+    public int lua_rawgetp(int index, NativeObject pointer) {
         return 0;
     }
 
-    public void lua_rotate(int index, int n) {
+    public void lua_createtable(int narr, int nrec) {
     }
 
-    public void lua_setfield(int index, String k) {
+    public void lua_newtable() {
+    }
+
+    public NativeObject lua_newuserdatauv(long size, int nuvalue) {
+        return null;
+    }
+
+    public int lua_getmetatable(int index) {
+        return 0;
+    }
+
+    public int lua_getiuservalue(int index, int n) {
+        return 0;
     }
 
     public void lua_setglobal(String name) {
     }
 
+    public void lua_settable(int index) {
+    }
+
+    public void lua_setfield(int index, String key) {
+    }
+
     public void lua_seti(int index, long n) {
     }
 
-    public int lua_setiuservalue(int index, int n) {
-        return 0;
+    public void lua_rawset(int index) {
+    }
+
+    public void lua_rawseti(int index, long n) {
+    }
+
+    public void lua_rawsetp(int index, NativeObject pointer) {
     }
 
     public int lua_setmetatable(int index) {
         return 0;
     }
 
-    public void lua_settable(int index) {
+    public int lua_setiuservalue(int index, int n) {
+        return 0;
     }
 
-    public void lua_settop(int index) {
+    public void lua_call(int nargs, int nresults) {
+    }
+
+    public int lua_pcall(int nargs, int nresults, int msgh) {
+        return 0;
+    }
+
+    public int lua_resume(LuaState from, int nargs) {
+        return 0;
     }
 
     public int lua_status() {
         return 0;
     }
 
-    public long lua_stringtonumber(String s) {
+    public int lua_isyieldable() {
         return 0;
     }
 
-    public int lua_toboolean(int index) {
+    public int lua_yield(int nresults) {
+        return 0;
+    }
+
+    public void lua_warning(String message, int tocont) {
+    }
+
+    public int lua_gc(int what, long data, int param, int value) {
+        return 0;
+    }
+
+    public void lua_error() {
+    }
+
+    public int lua_next(int index) {
+        return 0;
+    }
+
+    public void lua_concat(int n) {
+    }
+
+    public void lua_len(int index) {
+    }
+
+    public NativeString lua_numbertocstring(int index) {
+        return null;
+    }
+
+    public int lua_numbertointeger(double number) {
+        return 0;
+    }
+
+    public long lua_stringtonumber(String string) {
         return 0;
     }
 
     public void lua_toclose(int index) {
+    }
+
+    public void lua_closeslot(int index) {
     }
 
     public long lua_tointeger(int index) {
@@ -281,24 +352,26 @@ public final class LuaState extends NativeObject {
         return 0;
     }
 
-    public NativeObject lua_topointer(int index) {
-        return null;
-    }
-
     public NativeString lua_tostring(int index) {
         return null;
     }
 
-    public NativeObject lua_touserdata(int index) {
-        return null;
+    public void lua_pop(int n) {
     }
 
-    public int lua_type(int index) {
-        return 0;
+    public void lua_insert(int index) {
     }
 
-    public NativeString lua_typename(int tp) {
-        return null;
+    public void lua_remove(int index) {
+    }
+
+    public void lua_replace(int index) {
+    }
+
+    public void lua_pushglobaltable() {
+    }
+
+    public void lua_register(String name, LuaFunction callback) {
     }
 
     public int lua_upvalueindex(int i) {
@@ -309,39 +382,162 @@ public final class LuaState extends NativeObject {
         return 0;
     }
 
-    public void lua_warning(String msg, int tocont) {
+    public NativeObject lua_getextraspace() {
+        return null;
     }
 
-    public int lua_yield(int nresults) {
+    public int lua_getstack(int level, LuaDebug debug) {
         return 0;
     }
 
-    public int luaL_loadstring(String s) {
+    public int lua_getinfo(String what, LuaDebug debug) {
         return 0;
     }
 
-    public void luaL_error(String fmt) {
+    public NativeString lua_getlocal(LuaDebug debug, int n) {
+        return null;
     }
 
-    public void luaL_argerror(int arg, String extramsg) {
+    public NativeString lua_setlocal(LuaDebug debug, int n) {
+        return null;
     }
 
-    public void luaL_checkversion() {
+    public NativeString lua_getupvalue(int functionIndex, int n) {
+        return null;
     }
 
-    public int luaL_newmetatable(String tname) {
+    public NativeString lua_setupvalue(int functionIndex, int n) {
+        return null;
+    }
+
+    public NativeObject lua_upvalueid(int functionIndex, int n) {
+        return null;
+    }
+
+    public void lua_upvaluejoin(int functionIndex1, int n1, int functionIndex2, int n2) {
+    }
+
+    public int lua_gethookmask() {
         return 0;
     }
 
-    public int luaL_getmetafield(int obj, String fieldName) {
+    public int lua_gethookcount() {
         return 0;
     }
 
-    public int luaL_getmetatable(String tname) {
+    public int luaL_callmeta(int objectIndex, String eventName) {
         return 0;
     }
 
-    public int luaL_getsubtable(int idx, String fname) {
+    public NativeObject luaL_tolstring(int index) {
+        return null;
+    }
+
+    public void luaL_argerror(int arg, String extraMessage) {
+    }
+
+    public int luaL_typeerror(int arg, String typeName) {
+        return 0;
+    }
+
+    public NativeObject luaL_checklstring(int arg) {
+        return null;
+    }
+
+    public NativeObject luaL_optlstring(int arg, String defaultValue) {
+        return null;
+    }
+
+    public double luaL_checknumber(int arg) {
+        return 0;
+    }
+
+    public double luaL_optnumber(int arg, double defaultValue) {
+        return 0;
+    }
+
+    public long luaL_checkinteger(int arg) {
+        return 0;
+    }
+
+    public long luaL_optinteger(int arg, long defaultValue) {
+        return 0;
+    }
+
+    public void luaL_checkstack(int size, String message) {
+    }
+
+    public void luaL_checktype(int arg, int type) {
+    }
+
+    public void luaL_checkany(int arg) {
+    }
+
+    public int luaL_newmetatable(String typeName) {
+        return 0;
+    }
+
+    public void luaL_setmetatable(String typeName) {
+    }
+
+    public NativeObject luaL_testudata(int index, String typeName) {
+        return null;
+    }
+
+    public NativeObject luaL_checkudata(int index, String typeName) {
+        return null;
+    }
+
+    public void luaL_where(int level) {
+    }
+
+    public void luaL_error(String message) {
+    }
+
+    public int luaL_fileresult(int status, String filename) {
+        return 0;
+    }
+
+    public int luaL_execresult(int status) {
+        return 0;
+    }
+
+    public int luaL_ref(int tableIndex) {
+        return 0;
+    }
+
+    public void luaL_unref(int tableIndex, int reference) {
+    }
+
+    public int luaL_loadfilex(String filename, String mode) {
+        return 0;
+    }
+
+    public int luaL_loadfile(String filename) {
+        return 0;
+    }
+
+    public int luaL_loadbufferx(String buffer, long size, String name, String mode) {
+        return 0;
+    }
+
+    public int luaL_loadbuffer(String buffer, long size, String name) {
+        return 0;
+    }
+
+    public int luaL_loadstring(String string) {
+        return 0;
+    }
+
+    public static NativeObject luaL_alloc(NativeObject userData, NativeObject pointer, long oldSize, long newSize) {
+        return null;
+    }
+
+    public static LuaState luaL_newstate() {
+        return null;
+    }
+
+    public int luaL_makeseed() {
         return 0;
     }
 
@@ -349,17 +545,153 @@ public final class LuaState extends NativeObject {
         return 0;
     }
 
-    public void luaL_pushfail() {
+    public NativeString luaL_gsub(String string, String pattern, String replacement) {
+        return null;
     }
 
-    public int luaL_ref(int t) {
+    public int luaL_getmetafield(int objectIndex, String eventName) {
         return 0;
     }
 
-    public void luaL_unref(int t, int ref) {
+    public int luaL_getmetatable(String typeName) {
+        return 0;
     }
 
-    public int luaL_typeerror(int arg, String tname) {
+    public int luaL_getsubtable(int index, String fieldName) {
+        return 0;
+    }
+
+    public void luaL_requiref(String moduleName, LuaFunction openFunction, int global) {
+    }
+
+    public void luaL_traceback(LuaState from, String message, int level) {
+    }
+
+    public void luaL_checkversion() {
+    }
+
+    public void luaL_argcheck(int condition, int arg, String extraMessage) {
+    }
+
+    public void luaL_argexpected(int condition, int arg, String typeName) {
+    }
+
+    public NativeString luaL_checkstring(int arg) {
+        return null;
+    }
+
+    public NativeString luaL_optstring(int arg, String defaultValue) {
+        return null;
+    }
+
+    public NativeString luaL_typename(int index) {
+        return null;
+    }
+
+    public int luaL_dofile(String filename) {
+        return 0;
+    }
+
+    public int luaL_dostring(String string) {
+        return 0;
+    }
+
+    public void luaL_pushfail() {
+    }
+
+    public void luaL_openlibs() {
+    }
+
+    public void luaL_openselectedlibs(int load, int preload) {
+    }
+
+    public long luaL_bufflen(LuaBuffer buffer) {
+        return 0;
+    }
+
+    public NativeObject luaL_buffaddr(LuaBuffer buffer) {
+        return null;
+    }
+
+    public void luaL_addchar(LuaBuffer buffer, int value) {
+    }
+
+    public void luaL_addsize(LuaBuffer buffer, long size) {
+    }
+
+    public void luaL_buffsub(LuaBuffer buffer, long size) {
+    }
+
+    public void luaL_buffinit(LuaBuffer buffer) {
+    }
+
+    public NativeObject luaL_prepbuffsize(LuaBuffer buffer, long size) {
+        return null;
+    }
+
+    public NativeObject luaL_prepbuffer(LuaBuffer buffer) {
+        return null;
+    }
+
+    public void luaL_addlstring(LuaBuffer buffer, String string, long length) {
+    }
+
+    public void luaL_addstring(LuaBuffer buffer, String string) {
+    }
+
+    public void luaL_addvalue(LuaBuffer buffer) {
+    }
+
+    public void luaL_addgsub(LuaBuffer buffer, String string, String pattern, String replacement) {
+    }
+
+    public void luaL_pushresult(LuaBuffer buffer) {
+    }
+
+    public void luaL_pushresultsize(LuaBuffer buffer, long size) {
+    }
+
+    public NativeObject luaL_buffinitsize(LuaBuffer buffer, long size) {
+        return null;
+    }
+
+    public int luaopen_base() {
+        return 0;
+    }
+
+    public int luaopen_package() {
+        return 0;
+    }
+
+    public int luaopen_coroutine() {
+        return 0;
+    }
+
+    public int luaopen_debug() {
+        return 0;
+    }
+
+    public int luaopen_io() {
+        return 0;
+    }
+
+    public int luaopen_math() {
+        return 0;
+    }
+
+    public int luaopen_os() {
+        return 0;
+    }
+
+    public int luaopen_string() {
+        return 0;
+    }
+
+    public int luaopen_table() {
+        return 0;
+    }
+
+    public int luaopen_utf8() {
         return 0;
     }
 
@@ -367,6 +699,26 @@ public final class LuaState extends NativeObject {
     }
 
     public void destroyContext() {
+    }
+
+    public boolean isValid() {
+        return false;
+    }
+
+    public int getLastResumeResults() {
+        return 0;
+    }
+
+    public int getLastConversionSuccess() {
+        return 0;
+    }
+
+    public long getLastIntegerConversion() {
+        return 0;
+    }
+
+    public long getLastStringLength() {
+        return 0;
     }
 
     public NativeString dumpStack() {
@@ -381,6 +733,20 @@ public final class LuaState extends NativeObject {
     }
 
     public static int getIntFromVoid(NativeObject pointer) {
+        return 0;
+    }
+
+    public static void setLongToVoid(NativeObject pointer, long value) {
+    }
+
+    public static long getLongFromVoid(NativeObject pointer) {
+        return 0;
+    }
+
+    public static void setByteToVoid(NativeObject pointer, long offset, int value) {
+    }
+
+    public static int getByteFromVoid(NativeObject pointer, long offset) {
         return 0;
     }
 }

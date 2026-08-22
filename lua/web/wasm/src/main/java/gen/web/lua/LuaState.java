@@ -11,23 +11,69 @@ import gen.web.com.github.xpenatan.jparser.runtime.helper.NativeString;
 
 public final class LuaState extends NativeObject {
 
-    private NativeObject NativeObject_TEMP_GEN_0;
-
     private NativeString NativeString_TEMP_GEN_0;
 
-    private NativeString NativeString_TEMP_GEN_1;
+    private NativeObject NativeObject_TEMP_GEN_0;
 
     private NativeObject NativeObject_TEMP_GEN_1;
 
-    private NativeString NativeString_TEMP_GEN_2;
-
     private NativeObject NativeObject_TEMP_GEN_2;
 
+    private NativeString NativeString_TEMP_GEN_1;
+
+    private NativeString NativeString_TEMP_GEN_2;
+
     private NativeString NativeString_TEMP_GEN_3;
+
+    private NativeObject NativeObject_TEMP_GEN_3;
 
     private NativeString NativeString_TEMP_GEN_4;
 
     private NativeString NativeString_TEMP_GEN_5;
+
+    private NativeObject NativeObject_TEMP_GEN_4;
+
+    private NativeString NativeString_TEMP_GEN_6;
+
+    private NativeString NativeString_TEMP_GEN_7;
+
+    private NativeString NativeString_TEMP_GEN_8;
+
+    private NativeString NativeString_TEMP_GEN_9;
+
+    private NativeObject NativeObject_TEMP_GEN_5;
+
+    private NativeObject NativeObject_TEMP_GEN_6;
+
+    private NativeObject NativeObject_TEMP_GEN_7;
+
+    private NativeObject NativeObject_TEMP_GEN_8;
+
+    private NativeObject NativeObject_TEMP_GEN_9;
+
+    private NativeObject NativeObject_TEMP_GEN_10;
+
+    static private NativeObject NativeObject_TEMP_STATIC_GEN_0;
+
+    private NativeString NativeString_TEMP_GEN_10;
+
+    private NativeString NativeString_TEMP_GEN_11;
+
+    private NativeString NativeString_TEMP_GEN_12;
+
+    private NativeString NativeString_TEMP_GEN_13;
+
+    private NativeObject NativeObject_TEMP_GEN_11;
+
+    private NativeObject NativeObject_TEMP_GEN_12;
+
+    private NativeObject NativeObject_TEMP_GEN_13;
+
+    private NativeObject NativeObject_TEMP_GEN_14;
+
+    private NativeString NativeString_TEMP_GEN_14;
+
+    private NativeString NativeString_TEMP_GEN_15;
 
     static public final LuaState NULL = LuaState.native_new();
 
@@ -60,89 +106,38 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);lua.destroy(jsObj);")
     public static native void internal_native_deleteNative(int this_addr);
 
+    public void lua_close() {
+        internal_native_x_lua_close(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_close();")
+    public static native void internal_native_x_lua_close(int this_addr);
+
+    public LuaState lua_newthread() {
+        int addr = internal_native_x_lua_newthread_addr(native_address);
+        if (addr == 0)
+            return LuaState.NULL;
+        LuaState LuaState_NEW = LuaState.native_new();
+        LuaState_NEW.internal_reset(addr, true);
+        return LuaState_NEW;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_newthread();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_lua_newthread_addr(int this_addr);
+
+    public int lua_closethread(LuaState from) {
+        return internal_native_x_lua_closethread(native_address, from.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "from_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_closethread(from_addr);return returnedJSObj;")
+    public static native int internal_native_x_lua_closethread(int this_addr, int from_addr);
+
     public int lua_absindex(int idx) {
         return internal_native_x_lua_absindex(native_address, idx);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "idx"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_absindex(idx);return returnedJSObj;")
     public static native int internal_native_x_lua_absindex(int this_addr, int idx);
-
-    public void lua_arith(int op) {
-        internal_native_x_lua_arith(native_address, op);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "op"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_arith(op);")
-    public static native void internal_native_x_lua_arith(int this_addr, int op);
-
-    public int lua_checkstack(int n) {
-        return internal_native_x_lua_checkstack(native_address, n);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_checkstack(n);return returnedJSObj;")
-    public static native int internal_native_x_lua_checkstack(int this_addr, int n);
-
-    public int lua_compare(int index1, int index2, int op) {
-        return internal_native_x_lua_compare(native_address, index1, index2, op);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "index1", "index2", "op"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_compare(index1, index2, op);return returnedJSObj;")
-    public static native int internal_native_x_lua_compare(int this_addr, int index1, int index2, int op);
-
-    public void lua_concat(int n) {
-        internal_native_x_lua_concat(native_address, n);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_concat(n);")
-    public static native void internal_native_x_lua_concat(int this_addr, int n);
-
-    public void lua_copy(int fromidx, int toidx) {
-        internal_native_x_lua_copy(native_address, fromidx, toidx);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "fromidx", "toidx"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_copy(fromidx, toidx);")
-    public static native void internal_native_x_lua_copy(int this_addr, int fromidx, int toidx);
-
-    public void lua_createtable(int narr, int nrec) {
-        internal_native_x_lua_createtable(native_address, narr, nrec);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "narr", "nrec"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_createtable(narr, nrec);")
-    public static native void internal_native_x_lua_createtable(int this_addr, int narr, int nrec);
-
-    public int lua_getfield(int index, String k) {
-        return internal_native_x_lua_getfield(native_address, index, k);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "index", "k"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getfield(index, k);return returnedJSObj;")
-    public static native int internal_native_x_lua_getfield(int this_addr, int index, String k);
-
-    public int lua_getglobal(String name) {
-        return internal_native_x_lua_getglobal(native_address, name);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "name"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getglobal(name);return returnedJSObj;")
-    public static native int internal_native_x_lua_getglobal(int this_addr, String name);
-
-    public int lua_geti(int index, long i) {
-        return internal_native_x_lua_geti(native_address, index, i);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "index", "i"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_geti(index, i);return returnedJSObj;")
-    public static native int internal_native_x_lua_geti(int this_addr, int index, long i);
-
-    public int lua_getmetatable(int index) {
-        return internal_native_x_lua_getmetatable(native_address, index);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getmetatable(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_getmetatable(int this_addr, int index);
-
-    public int lua_gettable(int index) {
-        return internal_native_x_lua_gettable(native_address, index);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_gettable(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_gettable(int this_addr, int index);
 
     public int lua_gettop() {
         return internal_native_x_lua_gettop(native_address);
@@ -151,26 +146,61 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_gettop();return returnedJSObj;")
     public static native int internal_native_x_lua_gettop(int this_addr);
 
-    public int lua_getiuservalue(int index, int n) {
-        return internal_native_x_lua_getiuservalue(native_address, index, n);
+    public void lua_settop(int index) {
+        internal_native_x_lua_settop(native_address, index);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getiuservalue(index, n);return returnedJSObj;")
-    public static native int internal_native_x_lua_getiuservalue(int this_addr, int index, int n);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_settop(index);")
+    public static native void internal_native_x_lua_settop(int this_addr, int index);
 
-    public void lua_insert(int index) {
-        internal_native_x_lua_insert(native_address, index);
+    public void lua_pushvalue(int index) {
+        internal_native_x_lua_pushvalue(native_address, index);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_insert(index);")
-    public static native void internal_native_x_lua_insert(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushvalue(index);")
+    public static native void internal_native_x_lua_pushvalue(int this_addr, int index);
 
-    public int lua_isboolean(int index) {
-        return internal_native_x_lua_isboolean(native_address, index);
+    public void lua_rotate(int index, int n) {
+        internal_native_x_lua_rotate(native_address, index, n);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isboolean(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_isboolean(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_rotate(index, n);")
+    public static native void internal_native_x_lua_rotate(int this_addr, int index, int n);
+
+    public void lua_copy(int fromidx, int toidx) {
+        internal_native_x_lua_copy(native_address, fromidx, toidx);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "fromidx", "toidx"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_copy(fromidx, toidx);")
+    public static native void internal_native_x_lua_copy(int this_addr, int fromidx, int toidx);
+
+    public int lua_checkstack(int n) {
+        return internal_native_x_lua_checkstack(native_address, n);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_checkstack(n);return returnedJSObj;")
+    public static native int internal_native_x_lua_checkstack(int this_addr, int n);
+
+    public void lua_xmove(LuaState to, int n) {
+        internal_native_x_lua_xmove(native_address, to.native_address, n);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "to_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_xmove(to_addr, n);")
+    public static native void internal_native_x_lua_xmove(int this_addr, int to_addr, int n);
+
+    public int lua_isnumber(int index) {
+        return internal_native_x_lua_isnumber(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isnumber(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_isnumber(int this_addr, int index);
+
+    public int lua_isstring(int index) {
+        return internal_native_x_lua_isstring(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isstring(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_isstring(int this_addr, int index);
 
     public int lua_iscfunction(int index) {
         return internal_native_x_lua_iscfunction(native_address, index);
@@ -179,19 +209,132 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_iscfunction(index);return returnedJSObj;")
     public static native int internal_native_x_lua_iscfunction(int this_addr, int index);
 
-    public int lua_isfunction(int index) {
-        return internal_native_x_lua_isfunction(native_address, index);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isfunction(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_isfunction(int this_addr, int index);
-
     public int lua_isinteger(int index) {
         return internal_native_x_lua_isinteger(native_address, index);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isinteger(index);return returnedJSObj;")
     public static native int internal_native_x_lua_isinteger(int this_addr, int index);
+
+    public int lua_isuserdata(int index) {
+        return internal_native_x_lua_isuserdata(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isuserdata(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_isuserdata(int this_addr, int index);
+
+    public int lua_type(int index) {
+        return internal_native_x_lua_type(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_type(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_type(int this_addr, int index);
+
+    public NativeString lua_typename(int type) {
+        int addr = internal_native_x_lua_typename_addr(native_address, type);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_0 == null)
+            NativeString_TEMP_GEN_0 = NativeString.native_new();
+        NativeString_TEMP_GEN_0.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "type"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_typename(type);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_lua_typename_addr(int this_addr, int type);
+
+    public double lua_tonumberx(int index) {
+        return internal_native_x_lua_tonumberx(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_tonumberx(index);return returnedJSObj;")
+    public static native double internal_native_x_lua_tonumberx(int this_addr, int index);
+
+    public long lua_tointegerx(int index) {
+        return internal_native_x_lua_tointegerx(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_tointegerx(index);return returnedJSObj;")
+    public static native long internal_native_x_lua_tointegerx(int this_addr, int index);
+
+    public int lua_toboolean(int index) {
+        return internal_native_x_lua_toboolean(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_toboolean(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_toboolean(int this_addr, int index);
+
+    public NativeObject lua_tolstring(int index) {
+        int addr = internal_native_x_lua_tolstring_addr(native_address, index);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_0 == null)
+            NativeObject_TEMP_GEN_0 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_0.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_tolstring(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_tolstring_addr(int this_addr, int index);
+
+    public long lua_rawlen(int index) {
+        return internal_native_x_lua_rawlen(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_rawlen(index);return returnedJSObj;")
+    public static native long internal_native_x_lua_rawlen(int this_addr, int index);
+
+    public NativeObject lua_touserdata(int index) {
+        int addr = internal_native_x_lua_touserdata_addr(native_address, index);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_1 == null)
+            NativeObject_TEMP_GEN_1 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_1.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_1;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_touserdata(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_touserdata_addr(int this_addr, int index);
+
+    public LuaState lua_tothread(int index) {
+        int addr = internal_native_x_lua_tothread_addr(native_address, index);
+        if (addr == 0)
+            return LuaState.NULL;
+        LuaState LuaState_NEW = LuaState.native_new();
+        LuaState_NEW.internal_reset(addr, true);
+        return LuaState_NEW;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_tothread(index);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_lua_tothread_addr(int this_addr, int index);
+
+    public NativeObject lua_topointer(int index) {
+        int addr = internal_native_x_lua_topointer_addr(native_address, index);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_2 == null)
+            NativeObject_TEMP_GEN_2 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_2.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_2;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_topointer(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_topointer_addr(int this_addr, int index);
+
+    public int lua_isboolean(int index) {
+        return internal_native_x_lua_isboolean(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isboolean(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_isboolean(int this_addr, int index);
+
+    public int lua_isfunction(int index) {
+        return internal_native_x_lua_isfunction(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isfunction(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_isfunction(int this_addr, int index);
 
     public int lua_islightuserdata(int index) {
         return internal_native_x_lua_islightuserdata(native_address, index);
@@ -221,20 +364,6 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isnoneornil(index);return returnedJSObj;")
     public static native int internal_native_x_lua_isnoneornil(int this_addr, int index);
 
-    public int lua_isnumber(int index) {
-        return internal_native_x_lua_isnumber(native_address, index);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isnumber(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_isnumber(int this_addr, int index);
-
-    public int lua_isstring(int index) {
-        return internal_native_x_lua_isstring(native_address, index);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isstring(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_isstring(int this_addr, int index);
-
     public int lua_istable(int index) {
         return internal_native_x_lua_istable(native_address, index);
     }
@@ -249,129 +378,26 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isthread(index);return returnedJSObj;")
     public static native int internal_native_x_lua_isthread(int this_addr, int index);
 
-    public int lua_isuserdata(int index) {
-        return internal_native_x_lua_isuserdata(native_address, index);
+    public void lua_arith(int op) {
+        internal_native_x_lua_arith(native_address, op);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isuserdata(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_isuserdata(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr", "op"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_arith(op);")
+    public static native void internal_native_x_lua_arith(int this_addr, int op);
 
-    public int lua_isyieldable() {
-        return internal_native_x_lua_isyieldable(native_address);
+    public int lua_rawequal(int index1, int index2) {
+        return internal_native_x_lua_rawequal(native_address, index1, index2);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isyieldable();return returnedJSObj;")
-    public static native int internal_native_x_lua_isyieldable(int this_addr);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index1", "index2"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_rawequal(index1, index2);return returnedJSObj;")
+    public static native int internal_native_x_lua_rawequal(int this_addr, int index1, int index2);
 
-    public void lua_len(int index) {
-        internal_native_x_lua_len(native_address, index);
+    public int lua_compare(int index1, int index2, int op) {
+        return internal_native_x_lua_compare(native_address, index1, index2, op);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_len(index);")
-    public static native void internal_native_x_lua_len(int this_addr, int index);
-
-    public void lua_newtable() {
-        internal_native_x_lua_newtable(native_address);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_newtable();")
-    public static native void internal_native_x_lua_newtable(int this_addr);
-
-    public NativeObject lua_newuserdatauv(long size, int nuvalue) {
-        int addr = internal_native_x_lua_newuserdatauv_addr(native_address, size, nuvalue);
-        if (addr == 0)
-            return NativeObject.NULL;
-        if (NativeObject_TEMP_GEN_0 == null)
-            NativeObject_TEMP_GEN_0 = NativeObject.native_new();
-        NativeObject_TEMP_GEN_0.internal_reset(addr, false);
-        return NativeObject_TEMP_GEN_0;
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "size", "nuvalue"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_newuserdatauv(size, nuvalue);return returnedJSObj;")
-    public static native int internal_native_x_lua_newuserdatauv_addr(int this_addr, long size, int nuvalue);
-
-    public int lua_next(int index) {
-        return internal_native_x_lua_next(native_address, index);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_next(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_next(int this_addr, int index);
-
-    public void lua_call(int nargs, int nresults) {
-        internal_native_x_lua_call(native_address, nargs, nresults);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "nargs", "nresults"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_call(nargs, nresults);")
-    public static native void internal_native_x_lua_call(int this_addr, int nargs, int nresults);
-
-    public int lua_pcall(int nargs, int nresults, int msgh) {
-        return internal_native_x_lua_pcall(native_address, nargs, nresults, msgh);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "nargs", "nresults", "msgh"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_pcall(nargs, nresults, msgh);return returnedJSObj;")
-    public static native int internal_native_x_lua_pcall(int this_addr, int nargs, int nresults, int msgh);
-
-    public void lua_pop(int n) {
-        internal_native_x_lua_pop(native_address, n);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pop(n);")
-    public static native void internal_native_x_lua_pop(int this_addr, int n);
-
-    public void lua_pushboolean(int b) {
-        internal_native_x_lua_pushboolean(native_address, b);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "b"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushboolean(b);")
-    public static native void internal_native_x_lua_pushboolean(int this_addr, int b);
-
-    public void lua_pushcclosure(LuaFunction callback, int n) {
-        internal_native_x_lua_pushcclosure(native_address, callback.native_address, n);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "callback_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushcclosure(callback_addr, n);")
-    public static native void internal_native_x_lua_pushcclosure(int this_addr, int callback_addr, int n);
-
-    public void lua_pushcfunction(LuaFunction callback) {
-        internal_native_x_lua_pushcfunction(native_address, callback.native_address);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "callback_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushcfunction(callback_addr);")
-    public static native void internal_native_x_lua_pushcfunction(int this_addr, int callback_addr);
-
-    public void lua_pushglobaltable() {
-        internal_native_x_lua_pushglobaltable(native_address);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushglobaltable();")
-    public static native void internal_native_x_lua_pushglobaltable(int this_addr);
-
-    public void lua_pushinteger(long n) {
-        internal_native_x_lua_pushinteger(native_address, n);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushinteger(n);")
-    public static native void internal_native_x_lua_pushinteger(int this_addr, long n);
-
-    public void lua_pushlightuserdata(NativeObject n) {
-        internal_native_x_lua_pushlightuserdata(native_address, n.native_void_address);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "n_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushlightuserdata(n_addr);")
-    public static native void internal_native_x_lua_pushlightuserdata(int this_addr, int n_addr);
-
-    public NativeString lua_pushlstring(String s, long len) {
-        int addr = internal_native_x_lua_pushlstring_addr(native_address, s, len);
-        if (addr == 0)
-            return NativeString.NULL;
-        if (NativeString_TEMP_GEN_0 == null)
-            NativeString_TEMP_GEN_0 = NativeString.native_new();
-        NativeString_TEMP_GEN_0.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_0;
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "s", "len"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_pushlstring(s, len);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
-    public static native int internal_native_x_lua_pushlstring_addr(int this_addr, String s, long len);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index1", "index2", "op"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_compare(index1, index2, op);return returnedJSObj;")
+    public static native int internal_native_x_lua_compare(int this_addr, int index1, int index2, int op);
 
     public void lua_pushnil() {
         internal_native_x_lua_pushnil(native_address);
@@ -387,8 +413,15 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushnumber(n);")
     public static native void internal_native_x_lua_pushnumber(int this_addr, double n);
 
-    public NativeString lua_pushstring(String s) {
-        int addr = internal_native_x_lua_pushstring_addr(native_address, s);
+    public void lua_pushinteger(long n) {
+        internal_native_x_lua_pushinteger(native_address, n);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushinteger(n);")
+    public static native void internal_native_x_lua_pushinteger(int this_addr, long n);
+
+    public NativeString lua_pushlstring(String s, long len) {
+        int addr = internal_native_x_lua_pushlstring_addr(native_address, s, len);
         if (addr == 0)
             return NativeString.NULL;
         if (NativeString_TEMP_GEN_1 == null)
@@ -397,8 +430,62 @@ public final class LuaState extends NativeObject {
         return NativeString_TEMP_GEN_1;
     }
 
+    @org.teavm.jso.JSBody(params = {"this_addr", "s", "len"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_pushlstring(s, len);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_lua_pushlstring_addr(int this_addr, String s, long len);
+
+    public NativeString lua_pushstring(String s) {
+        int addr = internal_native_x_lua_pushstring_addr(native_address, s);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_2 == null)
+            NativeString_TEMP_GEN_2 = NativeString.native_new();
+        NativeString_TEMP_GEN_2.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_2;
+    }
+
     @org.teavm.jso.JSBody(params = {"this_addr", "s"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_pushstring(s);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
     public static native int internal_native_x_lua_pushstring_addr(int this_addr, String s);
+
+    public NativeString lua_pushliteral(String s) {
+        int addr = internal_native_x_lua_pushliteral_addr(native_address, s);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_3 == null)
+            NativeString_TEMP_GEN_3 = NativeString.native_new();
+        NativeString_TEMP_GEN_3.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_3;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "s"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_pushliteral(s);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_lua_pushliteral_addr(int this_addr, String s);
+
+    public void lua_pushcclosure(LuaFunction callback, int n) {
+        internal_native_x_lua_pushcclosure(native_address, callback.native_address, n);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "callback_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushcclosure(callback_addr, n);")
+    public static native void internal_native_x_lua_pushcclosure(int this_addr, int callback_addr, int n);
+
+    public void lua_pushcfunction(LuaFunction callback) {
+        internal_native_x_lua_pushcfunction(native_address, callback.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "callback_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushcfunction(callback_addr);")
+    public static native void internal_native_x_lua_pushcfunction(int this_addr, int callback_addr);
+
+    public void lua_pushboolean(int value) {
+        internal_native_x_lua_pushboolean(native_address, value);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "value"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushboolean(value);")
+    public static native void internal_native_x_lua_pushboolean(int this_addr, int value);
+
+    public void lua_pushlightuserdata(NativeObject pointer) {
+        internal_native_x_lua_pushlightuserdata(native_address, pointer.native_void_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "pointer_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushlightuserdata(pointer_addr);")
+    public static native void internal_native_x_lua_pushlightuserdata(int this_addr, int pointer_addr);
 
     public int lua_pushthread() {
         return internal_native_x_lua_pushthread(native_address);
@@ -407,19 +494,33 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_pushthread();return returnedJSObj;")
     public static native int internal_native_x_lua_pushthread(int this_addr);
 
-    public void lua_pushvalue(int index) {
-        internal_native_x_lua_pushvalue(native_address, index);
+    public int lua_getglobal(String name) {
+        return internal_native_x_lua_getglobal(native_address, name);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushvalue(index);")
-    public static native void internal_native_x_lua_pushvalue(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr", "name"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getglobal(name);return returnedJSObj;")
+    public static native int internal_native_x_lua_getglobal(int this_addr, String name);
 
-    public int lua_rawequal(int index1, int index2) {
-        return internal_native_x_lua_rawequal(native_address, index1, index2);
+    public int lua_gettable(int index) {
+        return internal_native_x_lua_gettable(native_address, index);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index1", "index2"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_rawequal(index1, index2);return returnedJSObj;")
-    public static native int internal_native_x_lua_rawequal(int this_addr, int index1, int index2);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_gettable(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_gettable(int this_addr, int index);
+
+    public int lua_getfield(int index, String key) {
+        return internal_native_x_lua_getfield(native_address, index, key);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "key"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getfield(index, key);return returnedJSObj;")
+    public static native int internal_native_x_lua_getfield(int this_addr, int index, String key);
+
+    public int lua_geti(int index, long n) {
+        return internal_native_x_lua_geti(native_address, index, n);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_geti(index, n);return returnedJSObj;")
+    public static native int internal_native_x_lua_geti(int this_addr, int index, long n);
 
     public int lua_rawget(int index) {
         return internal_native_x_lua_rawget(native_address, index);
@@ -435,54 +536,53 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "index", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_rawgeti(index, n);return returnedJSObj;")
     public static native int internal_native_x_lua_rawgeti(int this_addr, int index, long n);
 
-    public void lua_rawset(int index) {
-        internal_native_x_lua_rawset(native_address, index);
+    public int lua_rawgetp(int index, NativeObject pointer) {
+        return internal_native_x_lua_rawgetp(native_address, index, pointer.native_void_address);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_rawset(index);")
-    public static native void internal_native_x_lua_rawset(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "pointer_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_rawgetp(index, pointer_addr);return returnedJSObj;")
+    public static native int internal_native_x_lua_rawgetp(int this_addr, int index, int pointer_addr);
 
-    public void lua_rawseti(int index, long i) {
-        internal_native_x_lua_rawseti(native_address, index, i);
+    public void lua_createtable(int narr, int nrec) {
+        internal_native_x_lua_createtable(native_address, narr, nrec);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index", "i"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_rawseti(index, i);")
-    public static native void internal_native_x_lua_rawseti(int this_addr, int index, long i);
+    @org.teavm.jso.JSBody(params = {"this_addr", "narr", "nrec"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_createtable(narr, nrec);")
+    public static native void internal_native_x_lua_createtable(int this_addr, int narr, int nrec);
 
-    public void lua_remove(int index) {
-        internal_native_x_lua_remove(native_address, index);
+    public void lua_newtable() {
+        internal_native_x_lua_newtable(native_address);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_remove(index);")
-    public static native void internal_native_x_lua_remove(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_newtable();")
+    public static native void internal_native_x_lua_newtable(int this_addr);
 
-    public void lua_replace(int index) {
-        internal_native_x_lua_replace(native_address, index);
+    public NativeObject lua_newuserdatauv(long size, int nuvalue) {
+        int addr = internal_native_x_lua_newuserdatauv_addr(native_address, size, nuvalue);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_3 == null)
+            NativeObject_TEMP_GEN_3 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_3.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_3;
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_replace(index);")
-    public static native void internal_native_x_lua_replace(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr", "size", "nuvalue"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_newuserdatauv(size, nuvalue);return returnedJSObj;")
+    public static native int internal_native_x_lua_newuserdatauv_addr(int this_addr, long size, int nuvalue);
 
-    public int lua_closethread(LuaState from) {
-        return internal_native_x_lua_closethread(native_address, from.native_address);
+    public int lua_getmetatable(int index) {
+        return internal_native_x_lua_getmetatable(native_address, index);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "from_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_closethread(from_addr);return returnedJSObj;")
-    public static native int internal_native_x_lua_closethread(int this_addr, int from_addr);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getmetatable(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_getmetatable(int this_addr, int index);
 
-    public void lua_rotate(int index, int n) {
-        internal_native_x_lua_rotate(native_address, index, n);
+    public int lua_getiuservalue(int index, int n) {
+        return internal_native_x_lua_getiuservalue(native_address, index, n);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_rotate(index, n);")
-    public static native void internal_native_x_lua_rotate(int this_addr, int index, int n);
-
-    public void lua_setfield(int index, String k) {
-        internal_native_x_lua_setfield(native_address, index, k);
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "index", "k"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_setfield(index, k);")
-    public static native void internal_native_x_lua_setfield(int this_addr, int index, String k);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getiuservalue(index, n);return returnedJSObj;")
+    public static native int internal_native_x_lua_getiuservalue(int this_addr, int index, int n);
 
     public void lua_setglobal(String name) {
         internal_native_x_lua_setglobal(native_address, name);
@@ -491,6 +591,20 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "name"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_setglobal(name);")
     public static native void internal_native_x_lua_setglobal(int this_addr, String name);
 
+    public void lua_settable(int index) {
+        internal_native_x_lua_settable(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_settable(index);")
+    public static native void internal_native_x_lua_settable(int this_addr, int index);
+
+    public void lua_setfield(int index, String key) {
+        internal_native_x_lua_setfield(native_address, index, key);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "key"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_setfield(index, key);")
+    public static native void internal_native_x_lua_setfield(int this_addr, int index, String key);
+
     public void lua_seti(int index, long n) {
         internal_native_x_lua_seti(native_address, index, n);
     }
@@ -498,12 +612,26 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "index", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_seti(index, n);")
     public static native void internal_native_x_lua_seti(int this_addr, int index, long n);
 
-    public int lua_setiuservalue(int index, int n) {
-        return internal_native_x_lua_setiuservalue(native_address, index, n);
+    public void lua_rawset(int index) {
+        internal_native_x_lua_rawset(native_address, index);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_setiuservalue(index, n);return returnedJSObj;")
-    public static native int internal_native_x_lua_setiuservalue(int this_addr, int index, int n);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_rawset(index);")
+    public static native void internal_native_x_lua_rawset(int this_addr, int index);
+
+    public void lua_rawseti(int index, long n) {
+        internal_native_x_lua_rawseti(native_address, index, n);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_rawseti(index, n);")
+    public static native void internal_native_x_lua_rawseti(int this_addr, int index, long n);
+
+    public void lua_rawsetp(int index, NativeObject pointer) {
+        internal_native_x_lua_rawsetp(native_address, index, pointer.native_void_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "pointer_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_rawsetp(index, pointer_addr);")
+    public static native void internal_native_x_lua_rawsetp(int this_addr, int index, int pointer_addr);
 
     public int lua_setmetatable(int index) {
         return internal_native_x_lua_setmetatable(native_address, index);
@@ -512,19 +640,33 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_setmetatable(index);return returnedJSObj;")
     public static native int internal_native_x_lua_setmetatable(int this_addr, int index);
 
-    public void lua_settable(int index) {
-        internal_native_x_lua_settable(native_address, index);
+    public int lua_setiuservalue(int index, int n) {
+        return internal_native_x_lua_setiuservalue(native_address, index, n);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_settable(index);")
-    public static native void internal_native_x_lua_settable(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_setiuservalue(index, n);return returnedJSObj;")
+    public static native int internal_native_x_lua_setiuservalue(int this_addr, int index, int n);
 
-    public void lua_settop(int index) {
-        internal_native_x_lua_settop(native_address, index);
+    public void lua_call(int nargs, int nresults) {
+        internal_native_x_lua_call(native_address, nargs, nresults);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_settop(index);")
-    public static native void internal_native_x_lua_settop(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr", "nargs", "nresults"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_call(nargs, nresults);")
+    public static native void internal_native_x_lua_call(int this_addr, int nargs, int nresults);
+
+    public int lua_pcall(int nargs, int nresults, int msgh) {
+        return internal_native_x_lua_pcall(native_address, nargs, nresults, msgh);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "nargs", "nresults", "msgh"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_pcall(nargs, nresults, msgh);return returnedJSObj;")
+    public static native int internal_native_x_lua_pcall(int this_addr, int nargs, int nresults, int msgh);
+
+    public int lua_resume(LuaState from, int nargs) {
+        return internal_native_x_lua_resume(native_address, from.native_address, nargs);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "from_addr", "nargs"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_resume(from_addr, nargs);return returnedJSObj;")
+    public static native int internal_native_x_lua_resume(int this_addr, int from_addr, int nargs);
 
     public int lua_status() {
         return internal_native_x_lua_status(native_address);
@@ -533,19 +675,88 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_status();return returnedJSObj;")
     public static native int internal_native_x_lua_status(int this_addr);
 
-    public long lua_stringtonumber(String s) {
-        return internal_native_x_lua_stringtonumber(native_address, s);
+    public int lua_isyieldable() {
+        return internal_native_x_lua_isyieldable(native_address);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "s"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_stringtonumber(s);return returnedJSObj;")
-    public static native long internal_native_x_lua_stringtonumber(int this_addr, String s);
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_isyieldable();return returnedJSObj;")
+    public static native int internal_native_x_lua_isyieldable(int this_addr);
 
-    public int lua_toboolean(int index) {
-        return internal_native_x_lua_toboolean(native_address, index);
+    public int lua_yield(int nresults) {
+        return internal_native_x_lua_yield(native_address, nresults);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_toboolean(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_toboolean(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr", "nresults"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_yield(nresults);return returnedJSObj;")
+    public static native int internal_native_x_lua_yield(int this_addr, int nresults);
+
+    public void lua_warning(String message, int tocont) {
+        internal_native_x_lua_warning(native_address, message, tocont);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "message", "tocont"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_warning(message, tocont);")
+    public static native void internal_native_x_lua_warning(int this_addr, String message, int tocont);
+
+    public int lua_gc(int what, long data, int param, int value) {
+        return internal_native_x_lua_gc(native_address, what, data, param, value);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "what", "data", "param", "value"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_gc(what, data, param, value);return returnedJSObj;")
+    public static native int internal_native_x_lua_gc(int this_addr, int what, long data, int param, int value);
+
+    public void lua_error() {
+        internal_native_x_lua_error(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_error();")
+    public static native void internal_native_x_lua_error(int this_addr);
+
+    public int lua_next(int index) {
+        return internal_native_x_lua_next(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_next(index);return returnedJSObj;")
+    public static native int internal_native_x_lua_next(int this_addr, int index);
+
+    public void lua_concat(int n) {
+        internal_native_x_lua_concat(native_address, n);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_concat(n);")
+    public static native void internal_native_x_lua_concat(int this_addr, int n);
+
+    public void lua_len(int index) {
+        internal_native_x_lua_len(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_len(index);")
+    public static native void internal_native_x_lua_len(int this_addr, int index);
+
+    public NativeString lua_numbertocstring(int index) {
+        int addr = internal_native_x_lua_numbertocstring_addr(native_address, index);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_4 == null)
+            NativeString_TEMP_GEN_4 = NativeString.native_new();
+        NativeString_TEMP_GEN_4.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_4;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_numbertocstring(index);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_lua_numbertocstring_addr(int this_addr, int index);
+
+    public int lua_numbertointeger(double number) {
+        return internal_native_x_lua_numbertointeger(native_address, number);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "number"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_numbertointeger(number);return returnedJSObj;")
+    public static native int internal_native_x_lua_numbertointeger(int this_addr, double number);
+
+    public long lua_stringtonumber(String string) {
+        return internal_native_x_lua_stringtonumber(native_address, string);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "string"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_stringtonumber(string);return returnedJSObj;")
+    public static native long internal_native_x_lua_stringtonumber(int this_addr, String string);
 
     public void lua_toclose(int index) {
         internal_native_x_lua_toclose(native_address, index);
@@ -553,6 +764,13 @@ public final class LuaState extends NativeObject {
 
     @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_toclose(index);")
     public static native void internal_native_x_lua_toclose(int this_addr, int index);
+
+    public void lua_closeslot(int index) {
+        internal_native_x_lua_closeslot(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_closeslot(index);")
+    public static native void internal_native_x_lua_closeslot(int this_addr, int index);
 
     public long lua_tointeger(int index) {
         return internal_native_x_lua_tointeger(native_address, index);
@@ -568,64 +786,60 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_tonumber(index);return returnedJSObj;")
     public static native double internal_native_x_lua_tonumber(int this_addr, int index);
 
-    public NativeObject lua_topointer(int index) {
-        int addr = internal_native_x_lua_topointer_addr(native_address, index);
-        if (addr == 0)
-            return NativeObject.NULL;
-        if (NativeObject_TEMP_GEN_1 == null)
-            NativeObject_TEMP_GEN_1 = NativeObject.native_new();
-        NativeObject_TEMP_GEN_1.internal_reset(addr, false);
-        return NativeObject_TEMP_GEN_1;
-    }
-
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_topointer(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_topointer_addr(int this_addr, int index);
-
     public NativeString lua_tostring(int index) {
         int addr = internal_native_x_lua_tostring_addr(native_address, index);
         if (addr == 0)
             return NativeString.NULL;
-        if (NativeString_TEMP_GEN_2 == null)
-            NativeString_TEMP_GEN_2 = NativeString.native_new();
-        NativeString_TEMP_GEN_2.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_2;
+        if (NativeString_TEMP_GEN_5 == null)
+            NativeString_TEMP_GEN_5 = NativeString.native_new();
+        NativeString_TEMP_GEN_5.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_5;
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_tostring(index);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
     public static native int internal_native_x_lua_tostring_addr(int this_addr, int index);
 
-    public NativeObject lua_touserdata(int index) {
-        int addr = internal_native_x_lua_touserdata_addr(native_address, index);
-        if (addr == 0)
-            return NativeObject.NULL;
-        if (NativeObject_TEMP_GEN_2 == null)
-            NativeObject_TEMP_GEN_2 = NativeObject.native_new();
-        NativeObject_TEMP_GEN_2.internal_reset(addr, false);
-        return NativeObject_TEMP_GEN_2;
+    public void lua_pop(int n) {
+        internal_native_x_lua_pop(native_address, n);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_touserdata(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_touserdata_addr(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pop(n);")
+    public static native void internal_native_x_lua_pop(int this_addr, int n);
 
-    public int lua_type(int index) {
-        return internal_native_x_lua_type(native_address, index);
+    public void lua_insert(int index) {
+        internal_native_x_lua_insert(native_address, index);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_type(index);return returnedJSObj;")
-    public static native int internal_native_x_lua_type(int this_addr, int index);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_insert(index);")
+    public static native void internal_native_x_lua_insert(int this_addr, int index);
 
-    public NativeString lua_typename(int tp) {
-        int addr = internal_native_x_lua_typename_addr(native_address, tp);
-        if (addr == 0)
-            return NativeString.NULL;
-        if (NativeString_TEMP_GEN_3 == null)
-            NativeString_TEMP_GEN_3 = NativeString.native_new();
-        NativeString_TEMP_GEN_3.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_3;
+    public void lua_remove(int index) {
+        internal_native_x_lua_remove(native_address, index);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "tp"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_typename(tp);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
-    public static native int internal_native_x_lua_typename_addr(int this_addr, int tp);
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_remove(index);")
+    public static native void internal_native_x_lua_remove(int this_addr, int index);
+
+    public void lua_replace(int index) {
+        internal_native_x_lua_replace(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_replace(index);")
+    public static native void internal_native_x_lua_replace(int this_addr, int index);
+
+    public void lua_pushglobaltable() {
+        internal_native_x_lua_pushglobaltable(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_pushglobaltable();")
+    public static native void internal_native_x_lua_pushglobaltable(int this_addr);
+
+    public void lua_register(String name, LuaFunction callback) {
+        internal_native_x_lua_register(native_address, name, callback.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "name", "callback_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_register(name, callback_addr);")
+    public static native void internal_native_x_lua_register(int this_addr, String name, int callback_addr);
 
     public int lua_upvalueindex(int i) {
         return internal_native_x_lua_upvalueindex(native_address, i);
@@ -641,75 +855,376 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_version();return returnedJSObj;")
     public static native double internal_native_x_lua_version(int this_addr);
 
-    public void lua_warning(String msg, int tocont) {
-        internal_native_x_lua_warning(native_address, msg, tocont);
+    public NativeObject lua_getextraspace() {
+        int addr = internal_native_x_lua_getextraspace_addr(native_address);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_4 == null)
+            NativeObject_TEMP_GEN_4 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_4.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_4;
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "msg", "tocont"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_warning(msg, tocont);")
-    public static native void internal_native_x_lua_warning(int this_addr, String msg, int tocont);
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getextraspace();return returnedJSObj;")
+    public static native int internal_native_x_lua_getextraspace_addr(int this_addr);
 
-    public int lua_yield(int nresults) {
-        return internal_native_x_lua_yield(native_address, nresults);
+    public int lua_getstack(int level, LuaDebug debug) {
+        return internal_native_x_lua_getstack(native_address, level, debug.native_address);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "nresults"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_yield(nresults);return returnedJSObj;")
-    public static native int internal_native_x_lua_yield(int this_addr, int nresults);
+    @org.teavm.jso.JSBody(params = {"this_addr", "level", "debug_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getstack(level, debug_addr);return returnedJSObj;")
+    public static native int internal_native_x_lua_getstack(int this_addr, int level, int debug_addr);
 
-    public int luaL_loadstring(String s) {
-        return internal_native_x_luaL_loadstring(native_address, s);
+    public int lua_getinfo(String what, LuaDebug debug) {
+        return internal_native_x_lua_getinfo(native_address, what, debug.native_address);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "s"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_loadstring(s);return returnedJSObj;")
-    public static native int internal_native_x_luaL_loadstring(int this_addr, String s);
+    @org.teavm.jso.JSBody(params = {"this_addr", "what", "debug_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getinfo(what, debug_addr);return returnedJSObj;")
+    public static native int internal_native_x_lua_getinfo(int this_addr, String what, int debug_addr);
 
-    public void luaL_error(String fmt) {
-        internal_native_x_luaL_error(native_address, fmt);
+    public NativeString lua_getlocal(LuaDebug debug, int n) {
+        int addr = internal_native_x_lua_getlocal_addr(native_address, debug.native_address, n);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_6 == null)
+            NativeString_TEMP_GEN_6 = NativeString.native_new();
+        NativeString_TEMP_GEN_6.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_6;
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "fmt"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_error(fmt);")
-    public static native void internal_native_x_luaL_error(int this_addr, String fmt);
+    @org.teavm.jso.JSBody(params = {"this_addr", "debug_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getlocal(debug_addr, n);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_lua_getlocal_addr(int this_addr, int debug_addr, int n);
 
-    public void luaL_argerror(int arg, String extramsg) {
-        internal_native_x_luaL_argerror(native_address, arg, extramsg);
+    public NativeString lua_setlocal(LuaDebug debug, int n) {
+        int addr = internal_native_x_lua_setlocal_addr(native_address, debug.native_address, n);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_7 == null)
+            NativeString_TEMP_GEN_7 = NativeString.native_new();
+        NativeString_TEMP_GEN_7.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_7;
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "arg", "extramsg"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_argerror(arg, extramsg);")
-    public static native void internal_native_x_luaL_argerror(int this_addr, int arg, String extramsg);
+    @org.teavm.jso.JSBody(params = {"this_addr", "debug_addr", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_setlocal(debug_addr, n);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_lua_setlocal_addr(int this_addr, int debug_addr, int n);
 
-    public void luaL_checkversion() {
-        internal_native_x_luaL_checkversion(native_address);
+    public NativeString lua_getupvalue(int functionIndex, int n) {
+        int addr = internal_native_x_lua_getupvalue_addr(native_address, functionIndex, n);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_8 == null)
+            NativeString_TEMP_GEN_8 = NativeString.native_new();
+        NativeString_TEMP_GEN_8.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_8;
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_checkversion();")
-    public static native void internal_native_x_luaL_checkversion(int this_addr);
+    @org.teavm.jso.JSBody(params = {"this_addr", "functionIndex", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_getupvalue(functionIndex, n);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_lua_getupvalue_addr(int this_addr, int functionIndex, int n);
 
-    public int luaL_newmetatable(String tname) {
-        return internal_native_x_luaL_newmetatable(native_address, tname);
+    public NativeString lua_setupvalue(int functionIndex, int n) {
+        int addr = internal_native_x_lua_setupvalue_addr(native_address, functionIndex, n);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_9 == null)
+            NativeString_TEMP_GEN_9 = NativeString.native_new();
+        NativeString_TEMP_GEN_9.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_9;
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "tname"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_newmetatable(tname);return returnedJSObj;")
-    public static native int internal_native_x_luaL_newmetatable(int this_addr, String tname);
+    @org.teavm.jso.JSBody(params = {"this_addr", "functionIndex", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_setupvalue(functionIndex, n);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_lua_setupvalue_addr(int this_addr, int functionIndex, int n);
 
-    public int luaL_getmetafield(int obj, String fieldName) {
-        return internal_native_x_luaL_getmetafield(native_address, obj, fieldName);
+    public NativeObject lua_upvalueid(int functionIndex, int n) {
+        int addr = internal_native_x_lua_upvalueid_addr(native_address, functionIndex, n);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_5 == null)
+            NativeObject_TEMP_GEN_5 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_5.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_5;
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "obj", "fieldName"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_getmetafield(obj, fieldName);return returnedJSObj;")
-    public static native int internal_native_x_luaL_getmetafield(int this_addr, int obj, String fieldName);
+    @org.teavm.jso.JSBody(params = {"this_addr", "functionIndex", "n"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_upvalueid(functionIndex, n);return returnedJSObj;")
+    public static native int internal_native_x_lua_upvalueid_addr(int this_addr, int functionIndex, int n);
 
-    public int luaL_getmetatable(String tname) {
-        return internal_native_x_luaL_getmetatable(native_address, tname);
+    public void lua_upvaluejoin(int functionIndex1, int n1, int functionIndex2, int n2) {
+        internal_native_x_lua_upvaluejoin(native_address, functionIndex1, n1, functionIndex2, n2);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "tname"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_getmetatable(tname);return returnedJSObj;")
-    public static native int internal_native_x_luaL_getmetatable(int this_addr, String tname);
+    @org.teavm.jso.JSBody(params = {"this_addr", "functionIndex1", "n1", "functionIndex2", "n2"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_lua_upvaluejoin(functionIndex1, n1, functionIndex2, n2);")
+    public static native void internal_native_x_lua_upvaluejoin(int this_addr, int functionIndex1, int n1, int functionIndex2, int n2);
 
-    public int luaL_getsubtable(int idx, String fname) {
-        return internal_native_x_luaL_getsubtable(native_address, idx, fname);
+    public int lua_gethookmask() {
+        return internal_native_x_lua_gethookmask(native_address);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "idx", "fname"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_getsubtable(idx, fname);return returnedJSObj;")
-    public static native int internal_native_x_luaL_getsubtable(int this_addr, int idx, String fname);
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_gethookmask();return returnedJSObj;")
+    public static native int internal_native_x_lua_gethookmask(int this_addr);
+
+    public int lua_gethookcount() {
+        return internal_native_x_lua_gethookcount(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_lua_gethookcount();return returnedJSObj;")
+    public static native int internal_native_x_lua_gethookcount(int this_addr);
+
+    public int luaL_callmeta(int objectIndex, String eventName) {
+        return internal_native_x_luaL_callmeta(native_address, objectIndex, eventName);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "objectIndex", "eventName"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_callmeta(objectIndex, eventName);return returnedJSObj;")
+    public static native int internal_native_x_luaL_callmeta(int this_addr, int objectIndex, String eventName);
+
+    public NativeObject luaL_tolstring(int index) {
+        int addr = internal_native_x_luaL_tolstring_addr(native_address, index);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_6 == null)
+            NativeObject_TEMP_GEN_6 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_6.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_6;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_tolstring(index);return returnedJSObj;")
+    public static native int internal_native_x_luaL_tolstring_addr(int this_addr, int index);
+
+    public void luaL_argerror(int arg, String extraMessage) {
+        internal_native_x_luaL_argerror(native_address, arg, extraMessage);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg", "extraMessage"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_argerror(arg, extraMessage);")
+    public static native void internal_native_x_luaL_argerror(int this_addr, int arg, String extraMessage);
+
+    public int luaL_typeerror(int arg, String typeName) {
+        return internal_native_x_luaL_typeerror(native_address, arg, typeName);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg", "typeName"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_typeerror(arg, typeName);return returnedJSObj;")
+    public static native int internal_native_x_luaL_typeerror(int this_addr, int arg, String typeName);
+
+    public NativeObject luaL_checklstring(int arg) {
+        int addr = internal_native_x_luaL_checklstring_addr(native_address, arg);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_7 == null)
+            NativeObject_TEMP_GEN_7 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_7.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_7;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_checklstring(arg);return returnedJSObj;")
+    public static native int internal_native_x_luaL_checklstring_addr(int this_addr, int arg);
+
+    public NativeObject luaL_optlstring(int arg, String defaultValue) {
+        int addr = internal_native_x_luaL_optlstring_addr(native_address, arg, defaultValue);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_8 == null)
+            NativeObject_TEMP_GEN_8 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_8.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_8;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg", "defaultValue"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_optlstring(arg, defaultValue);return returnedJSObj;")
+    public static native int internal_native_x_luaL_optlstring_addr(int this_addr, int arg, String defaultValue);
+
+    public double luaL_checknumber(int arg) {
+        return internal_native_x_luaL_checknumber(native_address, arg);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_checknumber(arg);return returnedJSObj;")
+    public static native double internal_native_x_luaL_checknumber(int this_addr, int arg);
+
+    public double luaL_optnumber(int arg, double defaultValue) {
+        return internal_native_x_luaL_optnumber(native_address, arg, defaultValue);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg", "defaultValue"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_optnumber(arg, defaultValue);return returnedJSObj;")
+    public static native double internal_native_x_luaL_optnumber(int this_addr, int arg, double defaultValue);
+
+    public long luaL_checkinteger(int arg) {
+        return internal_native_x_luaL_checkinteger(native_address, arg);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_checkinteger(arg);return returnedJSObj;")
+    public static native long internal_native_x_luaL_checkinteger(int this_addr, int arg);
+
+    public long luaL_optinteger(int arg, long defaultValue) {
+        return internal_native_x_luaL_optinteger(native_address, arg, defaultValue);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg", "defaultValue"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_optinteger(arg, defaultValue);return returnedJSObj;")
+    public static native long internal_native_x_luaL_optinteger(int this_addr, int arg, long defaultValue);
+
+    public void luaL_checkstack(int size, String message) {
+        internal_native_x_luaL_checkstack(native_address, size, message);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "size", "message"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_checkstack(size, message);")
+    public static native void internal_native_x_luaL_checkstack(int this_addr, int size, String message);
+
+    public void luaL_checktype(int arg, int type) {
+        internal_native_x_luaL_checktype(native_address, arg, type);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg", "type"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_checktype(arg, type);")
+    public static native void internal_native_x_luaL_checktype(int this_addr, int arg, int type);
+
+    public void luaL_checkany(int arg) {
+        internal_native_x_luaL_checkany(native_address, arg);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_checkany(arg);")
+    public static native void internal_native_x_luaL_checkany(int this_addr, int arg);
+
+    public int luaL_newmetatable(String typeName) {
+        return internal_native_x_luaL_newmetatable(native_address, typeName);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "typeName"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_newmetatable(typeName);return returnedJSObj;")
+    public static native int internal_native_x_luaL_newmetatable(int this_addr, String typeName);
+
+    public void luaL_setmetatable(String typeName) {
+        internal_native_x_luaL_setmetatable(native_address, typeName);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "typeName"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_setmetatable(typeName);")
+    public static native void internal_native_x_luaL_setmetatable(int this_addr, String typeName);
+
+    public NativeObject luaL_testudata(int index, String typeName) {
+        int addr = internal_native_x_luaL_testudata_addr(native_address, index, typeName);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_9 == null)
+            NativeObject_TEMP_GEN_9 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_9.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_9;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "typeName"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_testudata(index, typeName);return returnedJSObj;")
+    public static native int internal_native_x_luaL_testudata_addr(int this_addr, int index, String typeName);
+
+    public NativeObject luaL_checkudata(int index, String typeName) {
+        int addr = internal_native_x_luaL_checkudata_addr(native_address, index, typeName);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_10 == null)
+            NativeObject_TEMP_GEN_10 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_10.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_10;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "typeName"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_checkudata(index, typeName);return returnedJSObj;")
+    public static native int internal_native_x_luaL_checkudata_addr(int this_addr, int index, String typeName);
+
+    public void luaL_where(int level) {
+        internal_native_x_luaL_where(native_address, level);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "level"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_where(level);")
+    public static native void internal_native_x_luaL_where(int this_addr, int level);
+
+    public void luaL_error(String message) {
+        internal_native_x_luaL_error(native_address, message);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "message"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_error(message);")
+    public static native void internal_native_x_luaL_error(int this_addr, String message);
+
+    public int luaL_fileresult(int status, String filename) {
+        return internal_native_x_luaL_fileresult(native_address, status, filename);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "status", "filename"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_fileresult(status, filename);return returnedJSObj;")
+    public static native int internal_native_x_luaL_fileresult(int this_addr, int status, String filename);
+
+    public int luaL_execresult(int status) {
+        return internal_native_x_luaL_execresult(native_address, status);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "status"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_execresult(status);return returnedJSObj;")
+    public static native int internal_native_x_luaL_execresult(int this_addr, int status);
+
+    public int luaL_ref(int tableIndex) {
+        return internal_native_x_luaL_ref(native_address, tableIndex);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "tableIndex"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_ref(tableIndex);return returnedJSObj;")
+    public static native int internal_native_x_luaL_ref(int this_addr, int tableIndex);
+
+    public void luaL_unref(int tableIndex, int reference) {
+        internal_native_x_luaL_unref(native_address, tableIndex, reference);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "tableIndex", "reference"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_unref(tableIndex, reference);")
+    public static native void internal_native_x_luaL_unref(int this_addr, int tableIndex, int reference);
+
+    public int luaL_loadfilex(String filename, String mode) {
+        return internal_native_x_luaL_loadfilex(native_address, filename, mode);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "filename", "mode"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_loadfilex(filename, mode);return returnedJSObj;")
+    public static native int internal_native_x_luaL_loadfilex(int this_addr, String filename, String mode);
+
+    public int luaL_loadfile(String filename) {
+        return internal_native_x_luaL_loadfile(native_address, filename);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "filename"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_loadfile(filename);return returnedJSObj;")
+    public static native int internal_native_x_luaL_loadfile(int this_addr, String filename);
+
+    public int luaL_loadbufferx(String buffer, long size, String name, String mode) {
+        return internal_native_x_luaL_loadbufferx(native_address, buffer, size, name, mode);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer", "size", "name", "mode"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_loadbufferx(buffer, size, name, mode);return returnedJSObj;")
+    public static native int internal_native_x_luaL_loadbufferx(int this_addr, String buffer, long size, String name, String mode);
+
+    public int luaL_loadbuffer(String buffer, long size, String name) {
+        return internal_native_x_luaL_loadbuffer(native_address, buffer, size, name);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer", "size", "name"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_loadbuffer(buffer, size, name);return returnedJSObj;")
+    public static native int internal_native_x_luaL_loadbuffer(int this_addr, String buffer, long size, String name);
+
+    public int luaL_loadstring(String string) {
+        return internal_native_x_luaL_loadstring(native_address, string);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "string"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_loadstring(string);return returnedJSObj;")
+    public static native int internal_native_x_luaL_loadstring(int this_addr, String string);
+
+    public static NativeObject luaL_alloc(NativeObject userData, NativeObject pointer, long oldSize, long newSize) {
+        int addr = internal_native_x_luaL_alloc_addr(userData.native_void_address, pointer.native_void_address, oldSize, newSize);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_STATIC_GEN_0 == null)
+            NativeObject_TEMP_STATIC_GEN_0 = NativeObject.native_new();
+        NativeObject_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return NativeObject_TEMP_STATIC_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"userData_addr", "pointer_addr", "oldSize", "newSize"}, script = "var returnedJSObj = lua.LuaState.prototype.x_luaL_alloc(userData_addr, pointer_addr, oldSize, newSize);return returnedJSObj;")
+    public static native int internal_native_x_luaL_alloc_addr(int userData_addr, int pointer_addr, long oldSize, long newSize);
+
+    public static LuaState luaL_newstate() {
+        int addr = internal_native_x_luaL_newstate_addr();
+        if (addr == 0)
+            return LuaState.NULL;
+        LuaState LuaState_NEW = LuaState.native_new();
+        LuaState_NEW.internal_reset(addr, true);
+        return LuaState_NEW;
+    }
+
+    @org.teavm.jso.JSBody(script = "var returnedJSObj = lua.LuaState.prototype.x_luaL_newstate();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_luaL_newstate_addr();
+
+    public int luaL_makeseed() {
+        return internal_native_x_luaL_makeseed(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_makeseed();return returnedJSObj;")
+    public static native int internal_native_x_luaL_makeseed(int this_addr);
 
     public long luaL_len(int index) {
         return internal_native_x_luaL_len(native_address, index);
@@ -718,6 +1233,128 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_len(index);return returnedJSObj;")
     public static native long internal_native_x_luaL_len(int this_addr, int index);
 
+    public NativeString luaL_gsub(String string, String pattern, String replacement) {
+        int addr = internal_native_x_luaL_gsub_addr(native_address, string, pattern, replacement);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_10 == null)
+            NativeString_TEMP_GEN_10 = NativeString.native_new();
+        NativeString_TEMP_GEN_10.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_10;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "string", "pattern", "replacement"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_gsub(string, pattern, replacement);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_luaL_gsub_addr(int this_addr, String string, String pattern, String replacement);
+
+    public int luaL_getmetafield(int objectIndex, String eventName) {
+        return internal_native_x_luaL_getmetafield(native_address, objectIndex, eventName);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "objectIndex", "eventName"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_getmetafield(objectIndex, eventName);return returnedJSObj;")
+    public static native int internal_native_x_luaL_getmetafield(int this_addr, int objectIndex, String eventName);
+
+    public int luaL_getmetatable(String typeName) {
+        return internal_native_x_luaL_getmetatable(native_address, typeName);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "typeName"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_getmetatable(typeName);return returnedJSObj;")
+    public static native int internal_native_x_luaL_getmetatable(int this_addr, String typeName);
+
+    public int luaL_getsubtable(int index, String fieldName) {
+        return internal_native_x_luaL_getsubtable(native_address, index, fieldName);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index", "fieldName"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_getsubtable(index, fieldName);return returnedJSObj;")
+    public static native int internal_native_x_luaL_getsubtable(int this_addr, int index, String fieldName);
+
+    public void luaL_requiref(String moduleName, LuaFunction openFunction, int global) {
+        internal_native_x_luaL_requiref(native_address, moduleName, openFunction.native_address, global);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "moduleName", "openFunction_addr", "global"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_requiref(moduleName, openFunction_addr, global);")
+    public static native void internal_native_x_luaL_requiref(int this_addr, String moduleName, int openFunction_addr, int global);
+
+    public void luaL_traceback(LuaState from, String message, int level) {
+        internal_native_x_luaL_traceback(native_address, from.native_address, message, level);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "from_addr", "message", "level"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_traceback(from_addr, message, level);")
+    public static native void internal_native_x_luaL_traceback(int this_addr, int from_addr, String message, int level);
+
+    public void luaL_checkversion() {
+        internal_native_x_luaL_checkversion(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_checkversion();")
+    public static native void internal_native_x_luaL_checkversion(int this_addr);
+
+    public void luaL_argcheck(int condition, int arg, String extraMessage) {
+        internal_native_x_luaL_argcheck(native_address, condition, arg, extraMessage);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "condition", "arg", "extraMessage"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_argcheck(condition, arg, extraMessage);")
+    public static native void internal_native_x_luaL_argcheck(int this_addr, int condition, int arg, String extraMessage);
+
+    public void luaL_argexpected(int condition, int arg, String typeName) {
+        internal_native_x_luaL_argexpected(native_address, condition, arg, typeName);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "condition", "arg", "typeName"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_argexpected(condition, arg, typeName);")
+    public static native void internal_native_x_luaL_argexpected(int this_addr, int condition, int arg, String typeName);
+
+    public NativeString luaL_checkstring(int arg) {
+        int addr = internal_native_x_luaL_checkstring_addr(native_address, arg);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_11 == null)
+            NativeString_TEMP_GEN_11 = NativeString.native_new();
+        NativeString_TEMP_GEN_11.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_11;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_checkstring(arg);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_luaL_checkstring_addr(int this_addr, int arg);
+
+    public NativeString luaL_optstring(int arg, String defaultValue) {
+        int addr = internal_native_x_luaL_optstring_addr(native_address, arg, defaultValue);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_12 == null)
+            NativeString_TEMP_GEN_12 = NativeString.native_new();
+        NativeString_TEMP_GEN_12.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_12;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "arg", "defaultValue"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_optstring(arg, defaultValue);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_luaL_optstring_addr(int this_addr, int arg, String defaultValue);
+
+    public NativeString luaL_typename(int index) {
+        int addr = internal_native_x_luaL_typename_addr(native_address, index);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_13 == null)
+            NativeString_TEMP_GEN_13 = NativeString.native_new();
+        NativeString_TEMP_GEN_13.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_13;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_typename(index);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
+    public static native int internal_native_x_luaL_typename_addr(int this_addr, int index);
+
+    public int luaL_dofile(String filename) {
+        return internal_native_x_luaL_dofile(native_address, filename);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "filename"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_dofile(filename);return returnedJSObj;")
+    public static native int internal_native_x_luaL_dofile(int this_addr, String filename);
+
+    public int luaL_dostring(String string) {
+        return internal_native_x_luaL_dostring(native_address, string);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "string"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_dostring(string);return returnedJSObj;")
+    public static native int internal_native_x_luaL_dostring(int this_addr, String string);
+
     public void luaL_pushfail() {
         internal_native_x_luaL_pushfail(native_address);
     }
@@ -725,26 +1362,218 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_pushfail();")
     public static native void internal_native_x_luaL_pushfail(int this_addr);
 
-    public int luaL_ref(int t) {
-        return internal_native_x_luaL_ref(native_address, t);
+    public void luaL_openlibs() {
+        internal_native_x_luaL_openlibs(native_address);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "t"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_ref(t);return returnedJSObj;")
-    public static native int internal_native_x_luaL_ref(int this_addr, int t);
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_openlibs();")
+    public static native void internal_native_x_luaL_openlibs(int this_addr);
 
-    public void luaL_unref(int t, int ref) {
-        internal_native_x_luaL_unref(native_address, t, ref);
+    public void luaL_openselectedlibs(int load, int preload) {
+        internal_native_x_luaL_openselectedlibs(native_address, load, preload);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "t", "ref"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_unref(t, ref);")
-    public static native void internal_native_x_luaL_unref(int this_addr, int t, int ref);
+    @org.teavm.jso.JSBody(params = {"this_addr", "load", "preload"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_openselectedlibs(load, preload);")
+    public static native void internal_native_x_luaL_openselectedlibs(int this_addr, int load, int preload);
 
-    public int luaL_typeerror(int arg, String tname) {
-        return internal_native_x_luaL_typeerror(native_address, arg, tname);
+    public long luaL_bufflen(LuaBuffer buffer) {
+        return internal_native_x_luaL_bufflen(native_address, buffer.native_address);
     }
 
-    @org.teavm.jso.JSBody(params = {"this_addr", "arg", "tname"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_typeerror(arg, tname);return returnedJSObj;")
-    public static native int internal_native_x_luaL_typeerror(int this_addr, int arg, String tname);
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_bufflen(buffer_addr);return returnedJSObj;")
+    public static native long internal_native_x_luaL_bufflen(int this_addr, int buffer_addr);
+
+    public NativeObject luaL_buffaddr(LuaBuffer buffer) {
+        int addr = internal_native_x_luaL_buffaddr_addr(native_address, buffer.native_address);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_11 == null)
+            NativeObject_TEMP_GEN_11 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_11.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_11;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_buffaddr(buffer_addr);return returnedJSObj;")
+    public static native int internal_native_x_luaL_buffaddr_addr(int this_addr, int buffer_addr);
+
+    public void luaL_addchar(LuaBuffer buffer, int value) {
+        internal_native_x_luaL_addchar(native_address, buffer.native_address, value);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr", "value"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_addchar(buffer_addr, value);")
+    public static native void internal_native_x_luaL_addchar(int this_addr, int buffer_addr, int value);
+
+    public void luaL_addsize(LuaBuffer buffer, long size) {
+        internal_native_x_luaL_addsize(native_address, buffer.native_address, size);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr", "size"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_addsize(buffer_addr, size);")
+    public static native void internal_native_x_luaL_addsize(int this_addr, int buffer_addr, long size);
+
+    public void luaL_buffsub(LuaBuffer buffer, long size) {
+        internal_native_x_luaL_buffsub(native_address, buffer.native_address, size);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr", "size"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_buffsub(buffer_addr, size);")
+    public static native void internal_native_x_luaL_buffsub(int this_addr, int buffer_addr, long size);
+
+    public void luaL_buffinit(LuaBuffer buffer) {
+        internal_native_x_luaL_buffinit(native_address, buffer.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_buffinit(buffer_addr);")
+    public static native void internal_native_x_luaL_buffinit(int this_addr, int buffer_addr);
+
+    public NativeObject luaL_prepbuffsize(LuaBuffer buffer, long size) {
+        int addr = internal_native_x_luaL_prepbuffsize_addr(native_address, buffer.native_address, size);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_12 == null)
+            NativeObject_TEMP_GEN_12 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_12.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_12;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr", "size"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_prepbuffsize(buffer_addr, size);return returnedJSObj;")
+    public static native int internal_native_x_luaL_prepbuffsize_addr(int this_addr, int buffer_addr, long size);
+
+    public NativeObject luaL_prepbuffer(LuaBuffer buffer) {
+        int addr = internal_native_x_luaL_prepbuffer_addr(native_address, buffer.native_address);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_13 == null)
+            NativeObject_TEMP_GEN_13 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_13.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_13;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_prepbuffer(buffer_addr);return returnedJSObj;")
+    public static native int internal_native_x_luaL_prepbuffer_addr(int this_addr, int buffer_addr);
+
+    public void luaL_addlstring(LuaBuffer buffer, String string, long length) {
+        internal_native_x_luaL_addlstring(native_address, buffer.native_address, string, length);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr", "string", "length"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_addlstring(buffer_addr, string, length);")
+    public static native void internal_native_x_luaL_addlstring(int this_addr, int buffer_addr, String string, long length);
+
+    public void luaL_addstring(LuaBuffer buffer, String string) {
+        internal_native_x_luaL_addstring(native_address, buffer.native_address, string);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr", "string"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_addstring(buffer_addr, string);")
+    public static native void internal_native_x_luaL_addstring(int this_addr, int buffer_addr, String string);
+
+    public void luaL_addvalue(LuaBuffer buffer) {
+        internal_native_x_luaL_addvalue(native_address, buffer.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_addvalue(buffer_addr);")
+    public static native void internal_native_x_luaL_addvalue(int this_addr, int buffer_addr);
+
+    public void luaL_addgsub(LuaBuffer buffer, String string, String pattern, String replacement) {
+        internal_native_x_luaL_addgsub(native_address, buffer.native_address, string, pattern, replacement);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr", "string", "pattern", "replacement"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_addgsub(buffer_addr, string, pattern, replacement);")
+    public static native void internal_native_x_luaL_addgsub(int this_addr, int buffer_addr, String string, String pattern, String replacement);
+
+    public void luaL_pushresult(LuaBuffer buffer) {
+        internal_native_x_luaL_pushresult(native_address, buffer.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_pushresult(buffer_addr);")
+    public static native void internal_native_x_luaL_pushresult(int this_addr, int buffer_addr);
+
+    public void luaL_pushresultsize(LuaBuffer buffer, long size) {
+        internal_native_x_luaL_pushresultsize(native_address, buffer.native_address, size);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr", "size"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.x_luaL_pushresultsize(buffer_addr, size);")
+    public static native void internal_native_x_luaL_pushresultsize(int this_addr, int buffer_addr, long size);
+
+    public NativeObject luaL_buffinitsize(LuaBuffer buffer, long size) {
+        int addr = internal_native_x_luaL_buffinitsize_addr(native_address, buffer.native_address, size);
+        if (addr == 0)
+            return NativeObject.NULL;
+        if (NativeObject_TEMP_GEN_14 == null)
+            NativeObject_TEMP_GEN_14 = NativeObject.native_new();
+        NativeObject_TEMP_GEN_14.internal_reset(addr, false);
+        return NativeObject_TEMP_GEN_14;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "buffer_addr", "size"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaL_buffinitsize(buffer_addr, size);return returnedJSObj;")
+    public static native int internal_native_x_luaL_buffinitsize_addr(int this_addr, int buffer_addr, long size);
+
+    public int luaopen_base() {
+        return internal_native_x_luaopen_base(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaopen_base();return returnedJSObj;")
+    public static native int internal_native_x_luaopen_base(int this_addr);
+
+    public int luaopen_package() {
+        return internal_native_x_luaopen_package(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaopen_package();return returnedJSObj;")
+    public static native int internal_native_x_luaopen_package(int this_addr);
+
+    public int luaopen_coroutine() {
+        return internal_native_x_luaopen_coroutine(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaopen_coroutine();return returnedJSObj;")
+    public static native int internal_native_x_luaopen_coroutine(int this_addr);
+
+    public int luaopen_debug() {
+        return internal_native_x_luaopen_debug(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaopen_debug();return returnedJSObj;")
+    public static native int internal_native_x_luaopen_debug(int this_addr);
+
+    public int luaopen_io() {
+        return internal_native_x_luaopen_io(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaopen_io();return returnedJSObj;")
+    public static native int internal_native_x_luaopen_io(int this_addr);
+
+    public int luaopen_math() {
+        return internal_native_x_luaopen_math(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaopen_math();return returnedJSObj;")
+    public static native int internal_native_x_luaopen_math(int this_addr);
+
+    public int luaopen_os() {
+        return internal_native_x_luaopen_os(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaopen_os();return returnedJSObj;")
+    public static native int internal_native_x_luaopen_os(int this_addr);
+
+    public int luaopen_string() {
+        return internal_native_x_luaopen_string(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaopen_string();return returnedJSObj;")
+    public static native int internal_native_x_luaopen_string(int this_addr);
+
+    public int luaopen_table() {
+        return internal_native_x_luaopen_table(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaopen_table();return returnedJSObj;")
+    public static native int internal_native_x_luaopen_table(int this_addr);
+
+    public int luaopen_utf8() {
+        return internal_native_x_luaopen_utf8(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.x_luaopen_utf8();return returnedJSObj;")
+    public static native int internal_native_x_luaopen_utf8(int this_addr);
 
     public void createContext() {
         internal_native_createContext(native_address);
@@ -760,14 +1589,49 @@ public final class LuaState extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);jsObj.destroyContext();")
     public static native void internal_native_destroyContext(int this_addr);
 
+    public boolean isValid() {
+        return internal_native_isValid(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.isValid();return returnedJSObj;")
+    public static native boolean internal_native_isValid(int this_addr);
+
+    public int getLastResumeResults() {
+        return internal_native_getLastResumeResults(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.getLastResumeResults();return returnedJSObj;")
+    public static native int internal_native_getLastResumeResults(int this_addr);
+
+    public int getLastConversionSuccess() {
+        return internal_native_getLastConversionSuccess(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.getLastConversionSuccess();return returnedJSObj;")
+    public static native int internal_native_getLastConversionSuccess(int this_addr);
+
+    public long getLastIntegerConversion() {
+        return internal_native_getLastIntegerConversion(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.getLastIntegerConversion();return returnedJSObj;")
+    public static native long internal_native_getLastIntegerConversion(int this_addr);
+
+    public long getLastStringLength() {
+        return internal_native_getLastStringLength(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.getLastStringLength();return returnedJSObj;")
+    public static native long internal_native_getLastStringLength(int this_addr);
+
     public NativeString dumpStack() {
         int addr = internal_native_dumpStack_addr(native_address);
         if (addr == 0)
             return NativeString.NULL;
-        if (NativeString_TEMP_GEN_4 == null)
-            NativeString_TEMP_GEN_4 = NativeString.native_new();
-        NativeString_TEMP_GEN_4.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_4;
+        if (NativeString_TEMP_GEN_14 == null)
+            NativeString_TEMP_GEN_14 = NativeString.native_new();
+        NativeString_TEMP_GEN_14.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_14;
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.dumpStack();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
@@ -777,10 +1641,10 @@ public final class LuaState extends NativeObject {
         int addr = internal_native_dumpTable_addr(native_address);
         if (addr == 0)
             return NativeString.NULL;
-        if (NativeString_TEMP_GEN_5 == null)
-            NativeString_TEMP_GEN_5 = NativeString.native_new();
-        NativeString_TEMP_GEN_5.internal_reset(addr, false);
-        return NativeString_TEMP_GEN_5;
+        if (NativeString_TEMP_GEN_15 == null)
+            NativeString_TEMP_GEN_15 = NativeString.native_new();
+        NativeString_TEMP_GEN_15.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_15;
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = lua.wrapPointer(this_addr, lua.LuaState);var returnedJSObj = jsObj.dumpTable();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return lua.getPointer(returnedJSObj);")
@@ -799,4 +1663,32 @@ public final class LuaState extends NativeObject {
 
     @org.teavm.jso.JSBody(params = {"pointer_addr"}, script = "var returnedJSObj = lua.LuaState.prototype.getIntFromVoid(pointer_addr);return returnedJSObj;")
     public static native int internal_native_getIntFromVoid(int pointer_addr);
+
+    public static void setLongToVoid(NativeObject pointer, long value) {
+        internal_native_setLongToVoid(pointer.native_void_address, value);
+    }
+
+    @org.teavm.jso.JSBody(params = {"pointer_addr", "value"}, script = "lua.LuaState.prototype.setLongToVoid(pointer_addr, value);")
+    public static native void internal_native_setLongToVoid(int pointer_addr, long value);
+
+    public static long getLongFromVoid(NativeObject pointer) {
+        return internal_native_getLongFromVoid(pointer.native_void_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"pointer_addr"}, script = "var returnedJSObj = lua.LuaState.prototype.getLongFromVoid(pointer_addr);return returnedJSObj;")
+    public static native long internal_native_getLongFromVoid(int pointer_addr);
+
+    public static void setByteToVoid(NativeObject pointer, long offset, int value) {
+        internal_native_setByteToVoid(pointer.native_void_address, offset, value);
+    }
+
+    @org.teavm.jso.JSBody(params = {"pointer_addr", "offset", "value"}, script = "lua.LuaState.prototype.setByteToVoid(pointer_addr, offset, value);")
+    public static native void internal_native_setByteToVoid(int pointer_addr, long offset, int value);
+
+    public static int getByteFromVoid(NativeObject pointer, long offset) {
+        return internal_native_getByteFromVoid(pointer.native_void_address, offset);
+    }
+
+    @org.teavm.jso.JSBody(params = {"pointer_addr", "offset"}, script = "var returnedJSObj = lua.LuaState.prototype.getByteFromVoid(pointer_addr, offset);return returnedJSObj;")
+    public static native int internal_native_getByteFromVoid(int pointer_addr, long offset);
 }
