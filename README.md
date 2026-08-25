@@ -29,13 +29,23 @@ TeaVM C bindings and native libraries can be generated for each supported deskto
 
 The basic sample lives under `samples/basic`, with its shared Lua implementation and separate `fdx` and `gdx` backend branches kept inside that folder. Both integrations use OpenGL/OpenGL ES/WebGL; no WebGPU sample is included.
 
-Samples use the local jLua projects by default. To run them with published
-artifacts, set this global flag in `gradle/libs.versions.toml`:
+The default sample dependency mode is configured in `gradle/libs.versions.toml`:
 
 ```toml
-jLuaSamplesUseMavenArtifacts = "true"
+examplesUseMavenArtifacts = "true"
 jLuaSamplesMavenVersion = "-SNAPSHOT"
 ```
+
+To override the mode for one checkout without changing the version catalog,
+add the matching property to the root `local.properties` file:
+
+```properties
+examplesUseMavenArtifacts=false
+```
+
+When `local.properties` contains `examplesUseMavenArtifacts`, that value
+takes precedence. If the property or file is absent, the value from
+`gradle/libs.versions.toml` is used.
 
 Maven mode applies `jLuaSamplesMavenVersion` directly to every published
 dependency. Set it to `-SNAPSHOT`, a release, or any exact Maven version. It does

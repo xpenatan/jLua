@@ -6,7 +6,7 @@ plugins {
 }
 
 val luaRuntimeProject = ":lua:desktop:ffm"
-val jLuaSamplesUseMavenArtifacts = rootProject.extra["jLuaSamplesUseMavenArtifacts"] as Boolean
+val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
 val luaRuntimeClasspath by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
@@ -30,7 +30,7 @@ tasks.register("lua_gdx_desktop_ffm_build") {
     group = "samples"
     description = "Builds the jLua libGDX OpenGL desktop FFM sample."
     dependsOn("classes")
-    if(!jLuaSamplesUseMavenArtifacts) {
+    if(!examplesUseMavenArtifacts) {
         dependsOn("$luaRuntimeProject:jar")
     }
     inputs.files(luaRuntimeClasspath)

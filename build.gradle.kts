@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("java")
     alias(libs.plugins.easyPublishing)
@@ -27,19 +29,17 @@ allprojects  {
     }
 }
 
-val jLuaSamplesUseMavenArtifactsSetting = libs.versions.jLuaSamplesUseMavenArtifacts.get()
-val jLuaSamplesUseMavenArtifacts = jLuaSamplesUseMavenArtifactsSetting.toBooleanStrictOrNull()
-    ?: throw GradleException(
-        "jLuaSamplesUseMavenArtifacts must be either 'true' or 'false', " +
-            "but was '$jLuaSamplesUseMavenArtifactsSetting'."
-    )
+val examplesUseMavenArtifacts = Properties()
+    .apply { rootProject.file("local.properties").takeIf { it.isFile }?.inputStream()?.use(::load) }
+    .getProperty("examplesUseMavenArtifacts", libs.versions.examplesUseMavenArtifacts.get())
+    .toBooleanStrict()
 
 val jLuaGroup = libs.versions.jLuaGroup.get()
 val jLuaSamplesMavenVersion = libs.versions.jLuaSamplesMavenVersion.get()
 
-extra["jLuaSamplesUseMavenArtifacts"] = jLuaSamplesUseMavenArtifacts
+extra["examplesUseMavenArtifacts"] = examplesUseMavenArtifacts
 
-if(jLuaSamplesUseMavenArtifacts) {
+if(examplesUseMavenArtifacts) {
     val jLuaPublishedModules = mapOf(
         ":extensions:lua-ext" to "lua-ext",
         ":lua:core" to "lua-core",

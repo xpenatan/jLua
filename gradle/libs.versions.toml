@@ -3,7 +3,7 @@ jLuaGroup = "com.github.xpenatan.jLua"
 jLuaName = "jLua"
 jLuaRelease = "5.5.1.0"
 jLuaSnapshot = "-SNAPSHOT"
-jLuaSamplesUseMavenArtifacts = "true"
+examplesUseMavenArtifacts = "true"
 jLuaSamplesMavenVersion = "-SNAPSHOT"
 luaSource = "5.5.1"
 

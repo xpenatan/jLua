@@ -22,7 +22,7 @@ fun currentDesktopPlatformName(): String {
 }
 
 val currentDesktopPlatform = currentDesktopPlatformName()
-val jLuaSamplesUseMavenArtifacts = rootProject.extra["jLuaSamplesUseMavenArtifacts"] as Boolean
+val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
 val jParserDesktopCRuntimes = mapOf(
     "windows_x64" to libs.jParserRuntimeDesktopCWindowsX64,
     "linux_x64" to libs.jParserRuntimeDesktopCLinuxX64,
@@ -33,7 +33,7 @@ val jParserDesktopCRuntimes = mapOf(
 dependencies {
     implementation(project(":samples:basic:fdx:core"))
     implementation(project(":lua:shared:c"))
-    if(jLuaSamplesUseMavenArtifacts) {
+    if(examplesUseMavenArtifacts) {
         runtimeOnly(
             "${libs.versions.jLuaGroup.get()}:lua-desktop-c_$currentDesktopPlatform:" +
                 libs.versions.jLuaSamplesMavenVersion.get()
@@ -74,7 +74,7 @@ libfdx {
     }
 }
 
-if(!jLuaSamplesUseMavenArtifacts) {
+if(!examplesUseMavenArtifacts) {
     tasks.matching { it.name.startsWith("libfdx_desktop_c_") }.configureEach {
         dependsOn(":lua:shared:c:jar")
         dependsOn(":lua:desktop:c:nativeJar_$currentDesktopPlatform")

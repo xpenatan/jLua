@@ -36,7 +36,7 @@ libfdx {
 
 val jsWebappDir = layout.buildDirectory.dir("dist/web-js/webapp")
 val wasmWebappDir = layout.buildDirectory.dir("dist/web-wasm/webapp")
-val jLuaSamplesUseMavenArtifacts = rootProject.extra["jLuaSamplesUseMavenArtifacts"] as Boolean
+val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
 
 fun registerLuaRuntimeScriptCopy(
     taskName: String,
@@ -46,7 +46,7 @@ fun registerLuaRuntimeScriptCopy(
     val runtimeClasspath = configurations.named("runtimeClasspath")
     return tasks.register(taskName) {
         dependsOn(prepareTaskName)
-        if(!jLuaSamplesUseMavenArtifacts) {
+        if(!examplesUseMavenArtifacts) {
             dependsOn(":lua:web:wasm:jar")
         }
         inputs.files(runtimeClasspath)
@@ -75,7 +75,7 @@ fun registerLuaRuntimeScriptCopy(
             }
             val missing = scriptNames.filterNot { File(scriptsDir, it).isFile }
             if(missing.isNotEmpty()) {
-                val runtimeSource = if(jLuaSamplesUseMavenArtifacts) {
+                val runtimeSource = if(examplesUseMavenArtifacts) {
                     "${libs.versions.jLuaGroup.get()}:lua-web:" +
                         libs.versions.jLuaSamplesMavenVersion.get()
                 }
