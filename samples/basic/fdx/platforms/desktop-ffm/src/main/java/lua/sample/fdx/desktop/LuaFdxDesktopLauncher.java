@@ -2,7 +2,7 @@ package lua.sample.fdx.desktop;
 
 import io.github.libfdx.backend.desktop.DesktopApplicationBackend;
 import io.github.libfdx.backend.desktop.DesktopApplicationConfig;
-import io.github.libfdx.backend.desktop.DesktopOpenGLProvider;
+import io.github.libfdx.backend.desktop.gl.DesktopOpenGLProvider;
 import lua.sample.fdx.LuaFdxApplication;
 
 public final class LuaFdxDesktopLauncher {

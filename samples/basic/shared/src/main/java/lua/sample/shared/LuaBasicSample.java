@@ -24,8 +24,8 @@ public final class LuaBasicSample {
     private int exitAfterFrames;
     private boolean failFast;
     private int renderedFrames;
-    private boolean ready;
-    private boolean failed;
+    private volatile boolean ready;
+    private volatile boolean failed;
     private String failureMessage;
 
     public LuaBasicSample(LuaBasicSampleHost host) {
@@ -82,7 +82,7 @@ public final class LuaBasicSample {
         }
 
         renderedFrames++;
-        if(exitAfterFrames > 0 && renderedFrames >= exitAfterFrames) {
+        if(exitAfterFrames > 0 && renderedFrames == exitAfterFrames) {
             host.log("jLua sample completed " + renderedFrames + " frames");
             host.requestExit();
         }
@@ -99,7 +99,7 @@ public final class LuaBasicSample {
     private void registerHostFunctions() {
         lua.registerGlobalFunction("host_clear", new LuaFunction() {
             @Override
-            protected int onCall(LuaState luaState) {
+            public int invoke(LuaState luaState) {
                 float red = (float)luaState.lua_tonumber(1);
                 float green = (float)luaState.lua_tonumber(2);
                 float blue = (float)luaState.lua_tonumber(3);
@@ -138,8 +138,8 @@ public final class LuaBasicSample {
     }
 
     private void fail(String message, Throwable error) {
-        failed = true;
         failureMessage = message;
+        failed = true;
         host.error(message, error);
     }
 

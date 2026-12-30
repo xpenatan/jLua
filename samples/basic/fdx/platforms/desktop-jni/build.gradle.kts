@@ -5,17 +5,21 @@ plugins {
     id("java")
 }
 
-val glRuntimeClasspath by configurations.creating {
-    isCanBeConsumed = false
-    isCanBeResolved = true
+val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
+val luaBinding = if (examplesUseMavenArtifacts) libs.jluaJni else project(":lua:bindings:jni")
+val luaNatives = if (examplesUseMavenArtifacts) {
+    dependencies.variantOf(libs.jluaJni) { classifier(rootProject.extra["desktopClassifier"] as String) }
+} else {
+    files(project(":lua:bindings:jni").tasks.named("jni_desktop_jar"))
 }
 
 dependencies {
     implementation(project(":samples:basic:fdx:core"))
-    implementation(project(":lua:desktop:jni"))
+    implementation(luaBinding)
+    runtimeOnly(luaNatives)
     implementation(libs.libfdxBackendDesktop)
     implementation(libs.libfdxDisplay)
-    glRuntimeClasspath(libs.libfdxGlDesktop)
+    runtimeOnly(libs.libfdxGlDesktop)
 }
 
 java {
@@ -29,7 +33,6 @@ tasks.register("lua_fdx_desktop_gl_jni_build") {
     group = "samples"
     description = "Builds the jLua libFDX OpenGL desktop JNI sample."
     dependsOn("classes")
-    inputs.files(glRuntimeClasspath)
 }
 
 tasks.register<JavaExec>("lua_fdx_desktop_gl_jni_run") {
@@ -37,7 +40,7 @@ tasks.register<JavaExec>("lua_fdx_desktop_gl_jni_run") {
     description = "Runs the jLua libFDX OpenGL desktop JNI sample."
     dependsOn("lua_fdx_desktop_gl_jni_build")
     mainClass.set(sampleMainClass)
-    classpath = sourceSets["main"].runtimeClasspath + glRuntimeClasspath
+    classpath = sourceSets["main"].runtimeClasspath
     javaLauncher.set(javaToolchains.launcherFor {
         languageVersion.set(JavaLanguageVersion.of(25))
     })

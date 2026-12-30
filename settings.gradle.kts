@@ -9,18 +9,30 @@ pluginManagement {
 
 rootProject.name = "jLua"
 
+val checkoutCommit = providers.exec {
+    workingDir(rootDir)
+    commandLine("git", "rev-parse", "--verify", "HEAD")
+}.standardOutput.asText
+val commit = providers.environmentVariable("GITHUB_SHA").orElse(checkoutCommit).get().trim()
+val snapshot = "${commit.take(7)}-SNAPSHOT"
+
+dependencyResolutionManagement {
+    versionCatalogs {
+        create("libs") {
+            version("jLuaSnapshot", snapshot)
+            version("jLuaSamplesMavenVersion", providers.gradleProperty("jLuaSamplesMavenVersion").getOrElse(snapshot))
+        }
+    }
+}
+
 // Core
 include(":lua:builder")
 include(":lua:download")
 include(":lua:base")
 include(":lua:core")
-include(":lua:shared:jni")
-include(":lua:shared:c")
-include(":lua:desktop:jni")
-include(":lua:desktop:ffm")
-include(":lua:desktop:c")
-include(":lua:web:wasm")
-include(":lua:android:jni")
+include(":lua:bindings:jni")
+include(":lua:bindings:ffm")
+include(":lua:bindings:web")
 
 // Extensions
 include(":extensions:lua-ext")
@@ -30,52 +42,37 @@ include(":samples:basic:shared")
 include(":samples:basic:fdx:core")
 include(":samples:basic:fdx:platforms:desktop-jni")
 include(":samples:basic:fdx:platforms:desktop-ffm")
-include(":samples:basic:fdx:platforms:desktop-c")
 include(":samples:basic:fdx:platforms:web")
 include(":samples:basic:fdx:platforms:android")
 include(":samples:basic:gdx:gl:core")
 include(":samples:basic:gdx:gl:platforms:desktop-jni")
 include(":samples:basic:gdx:gl:platforms:desktop-ffm")
-include(":samples:basic:gdx:gl:platforms:desktop-c")
 include(":samples:basic:gdx:gl:platforms:web")
 include(":samples:basic:gdx:gl:platforms:android")
 
-// #### Use include build to use other project source directly. Just update the source path ####
+include(":samples:imgui:shared")
+include(":samples:imgui:fdx:core")
+include(":samples:imgui:fdx:platforms:desktop-jni")
+include(":samples:imgui:fdx:platforms:desktop-ffm")
+include(":samples:imgui:fdx:platforms:android")
+include(":samples:imgui:fdx:platforms:web")
+include(":samples:imgui:gdx:gl:core")
+include(":samples:imgui:gdx:gl:platforms:desktop-jni")
+include(":samples:imgui:gdx:gl:platforms:desktop-ffm")
+include(":samples:imgui:gdx:gl:platforms:android")
+include(":samples:imgui:gdx:gl:platforms:web")
 
-//includeBuild("E:\\Dev\\Projects\\java\\jParser") {
-//    dependencySubstitution {
-//        substitute(module("com.github.xpenatan.jParser:gen-build")).using(project(":jParser:gen:gen-build"))
-//        substitute(module("com.github.xpenatan.jParser:gen-build-tool")).using(project(":jParser:gen:gen-build-tool"))
-//        substitute(module("com.github.xpenatan.jParser:gen-core")).using(project(":jParser:gen:gen-core"))
-//        substitute(module("com.github.xpenatan.jParser:gen-idl")).using(project(":jParser:gen:gen-idl"))
-//        substitute(module("com.github.xpenatan.jParser:gen-c")).using(project(":jParser:gen:gen-c"))
-//        substitute(module("com.github.xpenatan.jParser:gen-ffm")).using(project(":jParser:gen:gen-ffm"))
-//        substitute(module("com.github.xpenatan.jParser:gen-jni")).using(project(":jParser:gen:gen-jni"))
-//        substitute(module("com.github.xpenatan.jParser:gen-web")).using(project(":jParser:gen:gen-web"))
-//        substitute(module("com.github.xpenatan.jParser:api-core")).using(project(":jParser:api:api-core"))
-//        substitute(module("com.github.xpenatan.jParser:api-web")).using(project(":jParser:api:api-web"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-base")).using(project(":jParser:runtime:base"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-core")).using(project(":jParser:runtime:core"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-android")).using(project(":jParser:runtime:android:runtime-android"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-ffm")).using(project(":jParser:runtime:desktop:runtime-desktop-ffm"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-ffm_windows_x64")).using(project(":jParser:runtime:desktop:runtime-desktop-ffm"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-ffm_linux_x64")).using(project(":jParser:runtime:desktop:runtime-desktop-ffm"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-ffm_mac_x64")).using(project(":jParser:runtime:desktop:runtime-desktop-ffm"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-ffm_mac_arm64")).using(project(":jParser:runtime:desktop:runtime-desktop-ffm"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-c")).using(project(":jParser:runtime:shared:runtime-c"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-c_windows_x64")).using(project(":jParser:runtime:desktop:runtime-desktop-c"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-c_linux_x64")).using(project(":jParser:runtime:desktop:runtime-desktop-c"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-c_mac_x64")).using(project(":jParser:runtime:desktop:runtime-desktop-c"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-c_mac_arm64")).using(project(":jParser:runtime:desktop:runtime-desktop-c"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-jni")).using(project(":jParser:runtime:shared:runtime-jni"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-jni_windows_x64")).using(project(":jParser:runtime:desktop:runtime-desktop-jni"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-jni_linux_x64")).using(project(":jParser:runtime:desktop:runtime-desktop-jni"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-jni_mac_x64")).using(project(":jParser:runtime:desktop:runtime-desktop-jni"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-desktop-jni_mac_arm64")).using(project(":jParser:runtime:desktop:runtime-desktop-jni"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-web")).using(project(":jParser:runtime:web:runtime-web"))
-//        substitute(module("com.github.xpenatan.jParser:runtime-web_wasm")).using(project(":jParser:runtime:web:runtime-web"))
-//        substitute(module("com.github.xpenatan.jParser:loader-core")).using(project(":jParser:loader:loader-core"))
-//        substitute(module("com.github.xpenatan.jParser:loader-c")).using(project(":jParser:loader:loader-c"))
-//        substitute(module("com.github.xpenatan.jParser:loader-web")).using(project(":jParser:loader:loader-web"))
-//    }
-//}
+if (providers.gradleProperty("useLocalJParser").orNull.toBoolean()) {
+    val jParserCheckout = file(providers.gradleProperty("jParserPath").getOrElse("../jParser"))
+    require(jParserCheckout.resolve("settings.gradle.kts").isFile) { "Missing jParser checkout at $jParserCheckout" }
+    includeBuild(jParserCheckout) {
+        dependencySubstitution {
+            val group = "com.github.xpenatan.jParser"
+            substitute(module("$group:$group.gradle.plugin")).using(project(":gradle-plugin"))
+            substitute(module("$group:api-core")).using(project(":jParser:api:api-core"))
+            substitute(module("$group:loader-core")).using(project(":jParser:loader:loader-core"))
+            substitute(module("$group:loader-web")).using(project(":jParser:loader:loader-web"))
+            substitute(module("$group:jvm")).using(project(":jParser:runtime:core"))
+        }
+    }
+}

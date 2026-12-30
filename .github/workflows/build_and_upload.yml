@@ -11,356 +11,185 @@ on:
         type: boolean
 
 env:
-  CENTRAL_PORTAL_USERNAME: ${{ secrets.CENTRAL_PORTAL_USERNAME }}
-  CENTRAL_PORTAL_PASSWORD: ${{ secrets.CENTRAL_PORTAL_PASSWORD }}
-  SIGNING_KEY: ${{ secrets.PGP_SECRET }}
-  SIGNING_PASSWORD: ${{ secrets.PGP_PASSPHRASE }}
+  ORG_GRADLE_PROJECT_easyPublishing.release: ${{ inputs.isRelease }}
 
 jobs:
-  build_windows:
-    name: Build Windows
-    runs-on: windows-latest
-
+  desktop:
+    name: Desktop ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            platform: windows_x64
+          - runner: ubuntu-22.04
+            platform: linux_x64
+          - runner: macos-26-intel
+            platform: macos_x64
+          - runner: macos-26
+            platform: macos_arm64
+    runs-on: ${{ matrix.runner }}
     steps:
-      - name: Cancel Previous Runs
-        uses: styfle/cancel-workflow-action@0.12.1
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
         with:
-          access_token: ${{ github.token }}
-
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 25
-        uses: actions/setup-java@v5
-        with:
-          distribution: "corretto"
+          distribution: zulu
           java-version: 25
-
-      - name: Set up MinGW
-        uses: msys2/setup-msys2@v2
-
-      - name: Set up Developer Command Prompt
-        uses: TheMrMilchmann/setup-msvc-dev@v3
+      - uses: TheMrMilchmann/setup-msvc-dev@v4
+        if: runner.os == 'Windows'
         with:
           arch: x64
-
-      - name: Append the directory of 'vcvarsall.bat' to PATH environment variable
-        uses: myci-actions/export-env-var-powershell@1
+      - name: Build JNI and FFM
+        run: ./gradlew :lua:builder:jni_${{ matrix.platform }}_release :lua:builder:ffm_${{ matrix.platform }}_release
+      - uses: actions/upload-artifact@v7
         with:
-          name: PATH
-          value: $env:PATH;C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build
-
-      - name: Download sources
-        run: ./gradlew :lua:download:lua_download_source
-
-      - name: Build JNI project
-        run: ./gradlew :lua:builder:jParser_build_windows64_jni
-
-      - name: Build FFM project
-        run: ./gradlew :lua:builder:jParser_build_windows64_ffm
-
-      - name: Build TeaVM C project
-        run: ./gradlew :lua:builder:jParser_build_windows64_teavm_c
-
-      - name: Upload natives
-        uses: actions/upload-artifact@v4
-        with:
-          name: windows-natives
-          path: ./lua/builder/build/c++/libs/
+          name: native-${{ matrix.platform }}
+          path: lua/bindings/*/build/classifiers/*.jar
           if-no-files-found: error
 
-  build_linux:
-    name: Build Linux
-    runs-on: ubuntu-22.04
-
-    steps:
-      - name: Cancel Previous Runs
-        uses: styfle/cancel-workflow-action@0.12.1
-        with:
-          access_token: ${{ github.token }}
-
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 25
-        uses: actions/setup-java@v5
-        with:
-          distribution: "corretto"
-          java-version: 25
-
-      - name: Set up MinGW
-        run: |
-          sudo apt install -y --force-yes mingw-w64 lib32z1
-
-      - name: Change wrapper permissions
-        run: chmod +x ./gradlew
-
-      - name: Download sources
-        run: ./gradlew :lua:download:lua_download_source
-
-      - name: Build JNI project
-        run: ./gradlew :lua:builder:jParser_build_linux64_jni
-
-      - name: Build FFM project
-        run: ./gradlew :lua:builder:jParser_build_linux64_ffm
-
-      - name: Build TeaVM C project
-        run: ./gradlew :lua:builder:jParser_build_linux64_teavm_c
-
-      - name: Upload natives
-        uses: actions/upload-artifact@v4
-        with:
-          name: linux-natives
-          path: ./lua/builder/build/c++/libs/
-          if-no-files-found: error
-
-  build_mac:
-    name: Build Mac
-    runs-on: macos-latest
-
-    steps:
-      - name: Cancel Previous Runs
-        uses: styfle/cancel-workflow-action@0.12.1
-        with:
-          access_token: ${{ github.token }}
-
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 25
-        uses: actions/setup-java@v5
-        with:
-          distribution: "corretto"
-          java-version: 25
-
-      - name: Change wrapper permissions
-        run: chmod +x ./gradlew
-
-      - name: Download sources
-        run: ./gradlew :lua:download:lua_download_source
-
-      - name: Build JNI project
-        run: ./gradlew :lua:builder:jParser_build_mac64_jni :lua:builder:jParser_build_macArm_jni
-
-      - name: Build FFM project
-        run: ./gradlew :lua:builder:jParser_build_mac64_ffm :lua:builder:jParser_build_macArm_ffm
-
-      - name: Build TeaVM C project
-        run: ./gradlew :lua:builder:jParser_build_mac64_teavm_c :lua:builder:jParser_build_macArm_teavm_c
-
-      - name: Upload natives
-        uses: actions/upload-artifact@v4
-        with:
-          name: mac-natives
-          path: ./lua/builder/build/c++/libs/
-          if-no-files-found: error
-
-  build_web:
-    name: Build Web
+  android:
+    name: Android JNI
     runs-on: ubuntu-latest
-
     steps:
-      - name: Cancel Previous Runs
-        uses: styfle/cancel-workflow-action@0.12.1
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
         with:
-          access_token: ${{ github.token }}
-
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 25
-        uses: actions/setup-java@v5
-        with:
-          distribution: "corretto"
+          distribution: zulu
           java-version: 25
-
-      - name: Set up MinGW
-        run: |
-          sudo apt install -y --force-yes mingw-w64 lib32z1
-
-      - name: Install emscripten
-        uses: mymindstorm/setup-emsdk@v14
+      - uses: nttld/setup-ndk@v1
+        id: ndk
         with:
-          version: 4.0.18
-
-      - name: Change wrapper permissions
-        run: chmod +x ./gradlew
-
-      - name: Download sources
-        run: ./gradlew :lua:download:lua_download_source
-
-      - name: Build project
-        run: ./gradlew :lua:builder:jParser_build_web_wasm
-
-      - name: Upload natives
-        uses: actions/upload-artifact@v4
-        with:
-          name: web-natives
-          path: ./lua/builder/build/c++/libs/
-          if-no-files-found: error
-
-  build_android:
-    name: Build Android
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Cancel Previous Runs
-        uses: styfle/cancel-workflow-action@0.12.1
-        with:
-          access_token: ${{ github.token }}
-
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 25
-        uses: actions/setup-java@v5
-        with:
-          distribution: "corretto"
-          java-version: 25
-
-      - name: Set up MinGW
-        run: |
-          sudo apt install -y --force-yes mingw-w64 lib32z1
-
-      - name: Install NDK
-        id: setup-ndk
-        uses: nttld/setup-ndk@v1
-        with:
-          ndk-version: r25c
+          ndk-version: r28c
           add-to-path: false
-
-      - name: Change wrapper permissions
-        run: chmod +x ./gradlew
-
-      - name: Download sources
-        run: ./gradlew :lua:download:lua_download_source
-
-      - name: Build project
-        run: ./gradlew :lua:builder:jParser_build_android_jni
+      - name: Build all Android ABIs
         env:
-          NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
-
-      - name: Upload natives
-        uses: actions/upload-artifact@v4
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+        run: ./gradlew :lua:builder:jni_android_release
+      - uses: actions/upload-artifact@v7
         with:
-          name: android-natives
-          path: ./lua/builder/build/c++/libs/
+          name: native-android
+          path: lua/bindings/*/build/classifiers/*.jar
+          if-no-files-found: error
+
+  web:
+    name: WebAssembly
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: 25
+      - uses: emscripten-core/setup-emsdk@v16
+        with:
+          version: 7.0.3
+      - run: ./gradlew :lua:builder:web_wasm_release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-web
+          path: lua/bindings/*/build/classifiers/*.jar
           if-no-files-found: error
 
   upload_natives:
-    name: Upload Natives
-    needs: [build_windows, build_linux, build_mac, build_android, build_web]
+    name: Package and publish
+    needs: [desktop, android, web]
     runs-on: ubuntu-latest
-
+    env:
+      CENTRAL_PORTAL_USERNAME: ${{ secrets.CENTRAL_PORTAL_USERNAME }}
+      CENTRAL_PORTAL_PASSWORD: ${{ secrets.CENTRAL_PORTAL_PASSWORD }}
+      SIGNING_KEY: ${{ secrets.PGP_SECRET }}
+      SIGNING_PASSWORD: ${{ secrets.PGP_PASSPHRASE }}
     steps:
-      - name: Cancel Previous Runs
-        uses: styfle/cancel-workflow-action@0.12.1
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
         with:
-          access_token: ${{ github.token }}
-
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Get release version
-        id: version
-        run: |
-          python3 - <<'PY'
-          import os
-          import tomllib
-          from pathlib import Path
-
-          catalog_path = Path("gradle/libs.versions.toml")
-          catalog = tomllib.loads(catalog_path.read_text(encoding="utf-8"))
-          version = catalog.get("versions", {}).get("jLuaRelease")
-          if not isinstance(version, str) or not version.strip():
-              raise SystemExit(
-                  f"{catalog_path}: versions.jLuaRelease must be a non-empty string"
-              )
-
-          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
-              output.write(f"value={version}\n")
-          PY
-
-      - name: Set up JDK 25
-        uses: actions/setup-java@v5
-        with:
-          distribution: "corretto"
+          distribution: zulu
           java-version: 25
-
-      - name: Change wrapper permissions
-        run: chmod +x ./gradlew
-
-      - name: Download windows natives
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
-          name: windows-natives
-          path: ./lua/builder/build/c++/libs/
+          pattern: native-*
+          merge-multiple: true
+          path: lua/bindings/
 
-      - name: Download linux natives
-        uses: actions/download-artifact@v4
-        with:
-          name: linux-natives
-          path: ./lua/builder/build/c++/libs/
-
-      - name: Download mac natives
-        uses: actions/download-artifact@v4
-        with:
-          name: mac-natives
-          path: ./lua/builder/build/c++/libs/
-
-      - name: Download android natives
-        uses: actions/download-artifact@v4
-        with:
-          name: android-natives
-          path: ./lua/builder/build/c++/libs/
-
-      - name: Download web natives
-        uses: actions/download-artifact@v4
-        with:
-          name: web-natives
-          path: ./lua/builder/build/c++/libs/
-
-      - name: Delete generated files
+      - name: Verify classifier contents and package the bindings
         run: |
-          rm -rf lua/core/src/main/java/*
-          rm -rf lua/shared/jni/src/main/java/*
-          rm -rf lua/shared/c/src/main/java/*
-          rm -rf lua/desktop/ffm/src/main/java/*
-          rm -rf lua/web/wasm/src/main/java/*
-          echo "Deleted generated files"
+          for bridge in jni ffm; do
+            root="lua/bindings/$bridge/build/classifiers"
+            jar tf "$root/windows-x86_64.jar" | grep -Fx 'lua.dll'
+            jar tf "$root/linux-x86_64.jar" | grep -Fx 'liblua.so'
+            jar tf "$root/macos-x86_64.jar" | grep -Fx 'liblua.dylib'
+            jar tf "$root/macos-aarch64.jar" | grep -Fx 'liblua.dylib'
+          done
+          for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+            jar tf "lua/bindings/jni/build/classifiers/android-$abi.jar" | grep -Fx "lib/$abi/liblua.so"
+          done
+          web=lua/bindings/web/build/classifiers/wasm-standalone.jar
+          jar tf "$web" | grep -Fx 'lua.js'
+          jar tf "$web" | grep -Fx 'lua.wasm'
+          ./gradlew :lua:builder:lua_verify_binding_surface :lua:core:jar :extensions:lua-ext:jar \
+            :lua:bindings:jni:jar \
+            :lua:bindings:ffm:jar :lua:bindings:web:jar :samples:basic:shared:compileJava \
+            :samples:imgui:fdx:core:compileJava :samples:imgui:gdx:gl:core:compileJava
 
-      - name: Generate Lua classes
-        run: ./gradlew :lua:builder:jParser_generate
-
-      - name: Configure Git
+      - name: Check publication version
+        id: version
+        shell: bash
         run: |
-          git config user.name "GitHub Actions Bot"
-          git config user.email "bot@github.com"
+          version="$(./gradlew -q :printVersion)"
+          test -n "$version"
+          if [[ "${{ inputs.isRelease }}" == "true" ]]; then
+            [[ "$version" != *-SNAPSHOT ]]
+          else
+            [[ "$version" == "${GITHUB_SHA:0:7}-SNAPSHOT" ]]
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+          echo "jLua $version" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Commit generated code
-        if: ${{ inputs.shouldUpload }}
+      - name: Prepare and verify snapshot repository
+        if: ${{ !inputs.isRelease }}
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
         run: |
-          git add .
-          git commit -m "Commit generated code" || echo "No changes to commit"
-          git push origin HEAD
+          ./gradlew -PuseStagedNatives=true prepareSnapshot
+          repo=build/snapshot-deploy/com/github/xpenatan/jLua
+          for module in lua-core lua-jni lua-ffm lua-web lua-ext; do
+            test -s "$repo/$module/$VERSION/$module-$VERSION.pom"
+            test -s "$repo/$module/$VERSION/$module-$VERSION.jar"
+          done
+          for platform in windows-x86_64 linux-x86_64 macos-x86_64 macos-aarch64; do
+            test -s "$repo/lua-jni/$VERSION/lua-jni-$VERSION-$platform.jar"
+            test -s "$repo/lua-ffm/$VERSION/lua-ffm-$VERSION-$platform.jar"
+          done
+          for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+            test -s "$repo/lua-jni/$VERSION/lua-jni-$VERSION-android-$abi.jar"
+          done
+          test -s "$repo/lua-web/$VERSION/lua-web-$VERSION-wasm-standalone.jar"
+
+      - name: Archive snapshot repository
+        if: ${{ inputs.shouldUpload && !inputs.isRelease }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapshot-deploy-${{ steps.version.outputs.value }}-${{ github.run_number }}
+          path: build/snapshot-deploy/
+          if-no-files-found: error
 
       - name: Upload Release to repository
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         if: ${{ inputs.shouldUpload && inputs.isRelease }}
         with:
           max_attempts: 3
           timeout_minutes: 10
           retry_on: error
-          command: ./gradlew publishRelease
+          command: ./gradlew -PuseStagedNatives=true publishRelease
 
       - name: Upload Snapshot to repository
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         if: ${{ inputs.shouldUpload && !inputs.isRelease }}
         with:
           max_attempts: 3
-          timeout_minutes: 10
+          timeout_minutes: 30
           retry_on: error
-          command: ./gradlew publishSnapshot
+          command: ./gradlew -PuseStagedNatives=true publishSnapshot
 
       - name: Get tag commit
         id: tag_commit

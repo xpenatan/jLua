@@ -7,9 +7,19 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
+val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
+
+val luaBinding = if (examplesUseMavenArtifacts) libs.jluaWeb else project(":lua:bindings:web")
+val luaNatives = if (examplesUseMavenArtifacts) {
+    dependencies.variantOf(libs.jluaWeb) { classifier("wasm-standalone") }
+} else {
+    files(project(":lua:bindings:web").tasks.named("web_wasm_jar"))
+}
+
 dependencies {
     implementation(project(":samples:basic:gdx:gl:core"))
-    implementation(project(":lua:web:wasm"))
+    implementation(luaBinding)
+    runtimeOnly(luaNatives)
 }
 
 gdxTeaVM {

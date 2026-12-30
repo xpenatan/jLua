@@ -3,37 +3,11 @@ plugins {
 }
 
 val moduleName = "lua-core"
-val luaGenerationTask = ":lua:builder:jParser_generate"
-
-dependencies {
-    api(libs.bundles.jParserCore)
-}
-
-tasks.named("compileJava") {
-    dependsOn(luaGenerationTask)
-}
-
-tasks.named("javadoc") {
-    dependsOn(luaGenerationTask)
-}
-
-tasks.matching { it.name == "sourcesJar" }.configureEach {
-    dependsOn(luaGenerationTask)
-}
-
-tasks.named("clean") {
-    doFirst {
-        val srcPath = "$projectDir/src/main/java"
-        project.delete(files(srcPath))
-    }
-}
+base.archivesName.set(moduleName)
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
-}
-
-java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
     withJavadocJar()
     withSourcesJar()
 }

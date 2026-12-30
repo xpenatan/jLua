@@ -1,111 +1,61 @@
-import com.github.xpenatan.jParser.builder.targets.SourceLanguage
-import com.github.xpenatan.jParser.gradle.JParserTargets
-import com.github.xpenatan.jParser.idl.IDLRenaming
+import com.github.xpenatan.jparser.gradle.NativeProjectTask
 
 plugins {
     alias(libs.plugins.jParser)
 }
 
-val luaSourceDirectory = project(":lua:download").layout.buildDirectory.dir("lua-source")
-val luaSourcePath = luaSourceDirectory.get().asFile.absolutePath.replace('\\', '/')
-val generatedRuntimeHelper = layout.buildDirectory.file("c++/src/runtime/RuntimeHelper.cpp")
-    .get().asFile.absolutePath.replace('\\', '/')
+val luaSource = project(":lua:download").layout.buildDirectory.dir("lua-source")
 
 jParser {
-    libName.set("lua")
-    modulePrefix.set("")
-    modulePath.set(file("..").absolutePath)
-    moduleBaseSuffix.set("base")
-    moduleBuildSuffix.set("builder")
-    moduleCoreSuffix.set("core")
-    moduleJNISuffix.set("shared/jni")
-    moduleFFMSuffix.set("desktop/ffm")
-    moduleCSuffix.set("shared/c")
-    moduleWebSuffix.set("web/wasm")
-    packageName.set("lua")
-    cppSourcePath.set(luaSourcePath)
-    idlName.set("lua55")
-    webModuleName.set("lua")
-
-    sourceLanguage.set(SourceLanguage.C)
-    cStandard.set("c17")
-    jniCppStandard.set("c++17")
-    ffmCppStandard.set("c++17")
-    teaVMCCppStandard.set("c++17")
-    webCppStandard.set("c++17")
-
-    // jLua is a standalone Emscripten module consumed directly by libfdx.
-    // Produce the standalone modularized main module consumed by libfdx.
-    webMainModule.set(true)
-    webForcedInclude(file("src/main/cpp/custom/LuaCustom.h"))
-
-    idlRenaming(object : IDLRenaming {
-        override fun getIDLMethodName(methodName: String): String {
-            return methodName.removePrefix("x_")
+    shared {
+        libName.set("lua")
+        packageName.set("lua")
+        facadeName.set("Lua")
+        mavenGroup.set(libs.versions.jLuaGroup)
+        apiArtifact.set("lua-core")
+        idlFile.set(file("src/main/cpp/lua55.idl"))
+        idlRenaming { name -> name.removePrefix("x_") }
+        nativeHeader.set("LuaCustom.h")
+        cppSourcePath("src/main/cpp/custom")
+        baseSourceDir.set(file("../base/src/bindings/java"))
+        cmake("-DLUA_SOURCE=${luaSource.get().asFile.invariantSeparatorsPath}")
+        cmake("-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON")
+        android {
+            architectures("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+            androidNdkToolchain()
+            cmake("-G", "Ninja", "-DANDROID_ABI=@ARCH@", "-DANDROID_PLATFORM=android-21")
         }
-    })
-
-    native {
-        dependsOn(
-            ":lua:download:lua_verify_source_version",
-            "lua_verify_binding_surface",
-        )
-
-        includeDefaultSources.set(false)
-        includeCustomSources.set(false)
-        cppInclude("$luaSourcePath/*.c")
-        cppExclude("$luaSourcePath/lua.c")
-        cppExclude("$luaSourcePath/ltests.c")
-        cppExclude("$luaSourcePath/onelua.c")
-
-        val targets = listOf(
-            JParserTargets.WEB_WASM,
-            JParserTargets.WINDOWS64_JNI,
-            JParserTargets.WINDOWS64_FFM,
-            JParserTargets.WINDOWS64_TEAVM_C,
-            JParserTargets.LINUX64_JNI,
-            JParserTargets.LINUX64_FFM,
-            JParserTargets.LINUX64_TEAVM_C,
-            JParserTargets.MAC64_JNI,
-            JParserTargets.MAC64_FFM,
-            JParserTargets.MAC64_TEAVM_C,
-            JParserTargets.MAC_ARM_JNI,
-            JParserTargets.MAC_ARM_FFM,
-            JParserTargets.MAC_ARM_TEAVM_C,
-            JParserTargets.ANDROID_JNI,
-        )
-        targets.forEach { configuredTarget ->
-            target(configuredTarget) {
-                // Keep the C-only upstream sources in the static-library phase.
-                // LuaCustom.h is compiled as part of the generated C++ glue.
-                includeDefaultSources.set(false)
-                includeCustomSources.set(false)
-                if(configuredTarget == JParserTargets.WINDOWS64_JNI ||
-                    configuredTarget == JParserTargets.WINDOWS64_FFM ||
-                    configuredTarget == JParserTargets.WINDOWS64_TEAVM_C) {
-                    compileFlag("/EHsc")
-                }
-                if(configuredTarget == JParserTargets.WINDOWS64_TEAVM_C) {
-                    compileFlag("/MT")
-                }
-                if(configuredTarget == JParserTargets.WEB_WASM) {
-                    // The standalone module owns the jParser runtime helpers used
-                    // by WebIDL glue, so compile them in the C++ link phase.
-                    linkerFlag(generatedRuntimeHelper)
-                    // jParser exports dynamic-loader runtime helpers on web main
-                    // modules. They are unused by standalone jLua, and current
-                    // Emscripten does not provide their optional C entry points.
-                    linkerFlag("-sERROR_ON_UNDEFINED_SYMBOLS=0")
-                    linkerFlag("-sWARN_ON_UNDEFINED_SYMBOLS=0")
-                }
-            }
+        web {
+            emscriptenToolchain()
+            cmake("-G", "Ninja")
         }
     }
-}
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    jni("release") {
+        primaryArtifact()
+        cmake("-DBUILD_SHARED_LIBS=ON")
+        windows {}
+        linux {}
+        macos {}
+        android {}
+    }
+
+    ffm("release") {
+        primaryArtifact()
+        cmake("-DBUILD_SHARED_LIBS=ON")
+        windows {}
+        linux {}
+        macos {}
+    }
+
+    web("release") {
+        primaryArtifact()
+        cppFlags("-fexceptions")
+        linkerFlags("-fexceptions", "--no-entry")
+        linkerFlags("-sMODULARIZE=1", "-sEXPORT_NAME=jp_lua")
+        linkerFlags("-sALLOW_MEMORY_GROWTH=1", "-sALLOW_TABLE_GROWTH=1")
+        linkerFlags("-sEXPORTED_RUNTIME_METHODS=HEAP8,UTF8ToString,addFunction,removeFunction")
+    }
 }
 
 tasks.register<JavaExec>("lua_verify_binding_surface") {
@@ -113,4 +63,25 @@ tasks.register<JavaExec>("lua_verify_binding_surface") {
     description = "Verifies that the Lua C++ wrapper matches lua55.idl"
     mainClass.set("BindingSurfaceVerifier")
     classpath = sourceSets["main"].runtimeClasspath
+}
+
+tasks.withType<NativeProjectTask>().configureEach {
+    dependsOn(":lua:download:lua_verify_source_version", "lua_verify_binding_surface")
+    inputs.dir(luaSource)
+}
+
+// The local runtime includes the host native. Publish the portable Java variant
+// so the separately attached classifier JARs appear only once.
+fun publishBinding(bridge: String) {
+    val binding = project(":lua:bindings:$bridge")
+    val java = binding.components["java"] as AdhocComponentWithVariants
+    java.withVariantsFromConfiguration(binding.configurations["runtimeElements"]) { skip() }
+    java.addVariantsFromConfiguration(binding.configurations["${bridge}RuntimeElements"]) {
+        mapToMavenScope("runtime")
+    }
+}
+
+afterEvaluate {
+    publishBinding("jni")
+    publishBinding("ffm")
 }

@@ -2,12 +2,17 @@ plugins {
     id("java-library")
 }
 
+val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
+
+val luaExt = if (examplesUseMavenArtifacts) libs.jluaExt else project(":extensions:lua-ext")
+val luaCore = if (examplesUseMavenArtifacts) libs.jluaCore else project(":lua:core")
+
 dependencies {
-    implementation(project(":extensions:lua-ext"))
-    compileOnly(project(":lua:core"))
+    implementation(luaExt)
+    compileOnly(luaCore)
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }

@@ -5,7 +5,15 @@ plugins {
     alias(libs.plugins.easyPublishing)
 }
 
-allprojects  {
+val buildVersion = if (extra["easyPublishing.releaseRequested"] == true) libs.versions.jLuaRelease.get()
+    else libs.versions.jLuaSnapshot.get()
+
+tasks.register("printVersion") {
+    doLast { println(buildVersion) }
+}
+
+allprojects {
+    version = buildVersion
 
     repositories {
         mavenLocal {
@@ -27,55 +35,34 @@ allprojects  {
         // Check for updates every sync
         resolutionStrategy.cacheChangingModulesFor(0, "seconds")
     }
-}
 
-val examplesUseMavenArtifacts = Properties()
-    .apply { rootProject.file("local.properties").takeIf { it.isFile }?.inputStream()?.use(::load) }
-    .getProperty("examplesUseMavenArtifacts", libs.versions.examplesUseMavenArtifacts.get())
-    .toBooleanStrict()
-
-val jLuaGroup = libs.versions.jLuaGroup.get()
-val jLuaSamplesMavenVersion = libs.versions.jLuaSamplesMavenVersion.get()
-
-extra["examplesUseMavenArtifacts"] = examplesUseMavenArtifacts
-
-if(examplesUseMavenArtifacts) {
-    val jLuaPublishedModules = mapOf(
-        ":extensions:lua-ext" to "lua-ext",
-        ":lua:core" to "lua-core",
-        ":lua:shared:jni" to "lua-jni",
-        ":lua:shared:c" to "lua-c",
-        ":lua:desktop:jni" to "lua-desktop-jni",
-        ":lua:desktop:ffm" to "lua-ffm",
-        ":lua:web:wasm" to "lua-web",
-        ":lua:android:jni" to "lua-android",
-    )
-
-    subprojects {
-        if(path.startsWith(":samples:")) {
-            configurations.configureEach {
-                resolutionStrategy.dependencySubstitution {
-                    jLuaPublishedModules.forEach { (projectPath, artifactId) ->
-                        substitute(project(projectPath))
-                            .using(module("$jLuaGroup:$artifactId:$jLuaSamplesMavenVersion"))
-                            .because("The jLua samples are configured to use Maven artifacts")
-                    }
-                }
-            }
+    // The web plugins also register a C generator. jLua only uses TeaVM for the browser.
+    pluginManager.withPlugin("org.teavm") {
+        tasks.named("generateC") {
+            enabled = false
         }
     }
+}
+
+val examplesUseMavenArtifacts = providers.gradleProperty("examplesUseMavenArtifacts").orNull ?: Properties()
+    .apply { rootProject.file("local.properties").takeIf { it.isFile }?.inputStream()?.use(::load) }
+    .getProperty("examplesUseMavenArtifacts", libs.versions.examplesUseMavenArtifacts.get())
+
+extra["examplesUseMavenArtifacts"] = examplesUseMavenArtifacts.toBooleanStrict()
+val hostArch = System.getProperty("os.arch")
+extra["desktopClassifier"] = when {
+    System.getProperty("os.name").startsWith("Windows") -> "windows-x86_64"
+    System.getProperty("os.name").startsWith("Mac") ->
+        if (hostArch == "aarch64" || hostArch == "arm64") "macos-aarch64" else "macos-x86_64"
+    else -> "linux-x86_64"
 }
 
 easyPublishing {
     modules(
         ":lua:core",
-        ":lua:shared:jni",
-        ":lua:shared:c",
-        ":lua:desktop:jni",
-        ":lua:desktop:ffm",
-        ":lua:desktop:c",
-        ":lua:web:wasm",
-        ":lua:android:jni",
+        ":lua:bindings:jni",
+        ":lua:bindings:ffm",
+        ":lua:bindings:web",
         ":extensions:lua-ext"
     )
 
@@ -101,3 +88,32 @@ easyPublishing {
     scmConnection.set("scm:git:https://github.com/xpenatan/jLua.git")
     scmDeveloperConnection.set("scm:git:ssh://git@github.com/xpenatan/jLua.git")
 }
+
+// The core is a compile-only API. Each runtime ships its own implementation.
+fun Project.configureLuaHelpers() {
+    pluginManager.withPlugin("java") {
+        extensions.getByType<SourceSetContainer>().named("main") {
+            java.srcDir(rootProject.file("lua/base/src/main/java"))
+        }
+        tasks.matching { it.name == "sourcesJar" || it.name == "javadoc" }.configureEach {
+            dependsOn(":lua:builder:api_generate_sources")
+        }
+    }
+}
+
+// Keep each jParser classifier at the same path on build and publishing hosts.
+fun Project.configureLuaBinding() {
+    configureLuaHelpers()
+    val classifiers = layout.buildDirectory.dir("classifiers")
+    tasks.withType<Jar>().configureEach {
+        if (name.endsWith("_jar")) {
+            destinationDirectory.set(classifiers)
+            archiveFileName.set(archiveClassifier.map { "$it.jar" })
+        }
+    }
+}
+
+project(":lua:core").configureLuaHelpers()
+project(":lua:bindings:jni").configureLuaBinding()
+project(":lua:bindings:ffm").configureLuaBinding()
+project(":lua:bindings:web").configureLuaBinding()

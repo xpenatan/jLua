@@ -190,7 +190,7 @@ public class LuaLibrary {
 
         lua.registerFunction("__newindex", new LuaFunction() {
             @Override
-            public int onCall(LuaState luaState) {
+            public int invoke(LuaState luaState) {
                 luaState.luaL_error("Creating new Enum value is not allowed");
                 return 0;
             }
@@ -198,7 +198,7 @@ public class LuaLibrary {
 
         lua.registerFunction("__index", new LuaFunction() {
             @Override
-            public int onCall(LuaState luaState) {
+            public int invoke(LuaState luaState) {
                 luaState.luaL_error("Changing Enum value is not allowed");
                 return 0;
             }
@@ -290,7 +290,7 @@ public class LuaLibrary {
             {
                 lua.registerFunction("new", new LuaFunction() {
                     @Override
-                    public int onCall(LuaState luaState) {
+                    public int invoke(LuaState luaState) {
                         int javaInstanceId = listener.onCreateJavaInstance(luaState);
                         createInstanceObject(lua, className, javaInstanceId);
                         return 1;
@@ -423,7 +423,7 @@ public class LuaLibrary {
             {
                 lua.registerFunction("__gc", new LuaFunction() {
                     @Override
-                    public int onCall(LuaState luaState) {
+                    public int invoke(LuaState luaState) {
                         luaState.lua_getfield(-1, LUA_J_ID);
                         if(luaState.lua_isinteger(-1) != 0) {
                             long luaId = luaState.lua_tointeger(-1);

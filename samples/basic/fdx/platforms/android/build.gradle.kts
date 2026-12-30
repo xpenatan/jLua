@@ -6,11 +6,12 @@ plugins {
 }
 
 group = "lua.sample.fdx.android"
+val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
 
 android {
     enableKotlin = false
     namespace = "lua.sample.fdx.android"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "lua.sample.fdx.android"
@@ -34,19 +35,34 @@ android {
     }
 }
 
+if (examplesUseMavenArtifacts) {
+    dependencies {
+        implementation(libs.jluaJni)
+        runtimeOnly(variantOf(libs.jluaJni) { classifier("android-arm64-v8a") })
+        runtimeOnly(variantOf(libs.jluaJni) { classifier("android-armeabi-v7a") })
+        runtimeOnly(variantOf(libs.jluaJni) { classifier("android-x86") })
+        runtimeOnly(variantOf(libs.jluaJni) { classifier("android-x86_64") })
+    }
+} else {
+    val jniClassifiers = project(":lua:bindings:jni").layout.buildDirectory.dir("classifiers")
+    val androidAbi = providers.gradleProperty("androidAbi").getOrElse("*")
+    val luaNatives = fileTree(jniClassifiers) {
+        include("android-$androidAbi.jar")
+    }.builtBy(project(":lua:builder").tasks.named("jni_android_release"))
+    dependencies {
+        implementation(project(":lua:bindings:jni")) {
+            attributes {
+                attribute(Attribute.of("com.github.xpenatan.jparser.target", String::class.java), "bindings")
+            }
+        }
+        runtimeOnly(luaNatives)
+    }
+}
+
 dependencies {
     coreLibraryDesugaring(libs.desugarJdkLibs)
     implementation(project(":samples:basic:fdx:core"))
-    implementation(project(":lua:android:jni"))
     implementation(libs.libfdxBackendAndroid)
-}
-
-val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
-
-if(!examplesUseMavenArtifacts) {
-    tasks.named("preBuild") {
-        dependsOn(":lua:builder:jParser_build_android_jni")
-    }
 }
 
 fun adbExecutable(): String {
@@ -94,14 +110,11 @@ tasks.register<Exec>("lua_fdx_android_gles_run") {
         "-n",
         "lua.sample.fdx.android/.LuaFdxAndroidActivity"
     )
-    System.getProperties().stringPropertyNames()
-        .filter { it.startsWith("jlua.sample.") }
-        .sorted()
-        .forEach { key ->
-            val value = System.getProperty(key)
-            if(!value.isNullOrBlank()) {
-                command.addAll(listOf("--es", key, value))
-            }
-        }
+    fun forwardSampleProperty(key: String) {
+        val value = providers.gradleProperty(key).orNull ?: System.getProperty(key)
+        if (!value.isNullOrBlank()) command.addAll(listOf("--es", key, value))
+    }
+    forwardSampleProperty("jlua.sample.exitAfterFrames")
+    forwardSampleProperty("jlua.sample.failFast")
     commandLine(command)
 }

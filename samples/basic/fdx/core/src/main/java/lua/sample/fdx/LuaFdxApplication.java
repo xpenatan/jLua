@@ -3,7 +3,7 @@ package lua.sample.fdx;
 import io.github.libfdx.Fdx;
 import io.github.libfdx.application.Application;
 import io.github.libfdx.application.ApplicationAdapter;
-import io.github.libfdx.core.Logger;
+import io.github.libfdx.core.logging.Logger;
 import io.github.libfdx.graphics.GraphicsContext;
 import lua.sample.shared.LuaBasicSample;
 import lua.sample.shared.LuaBasicSampleHost;

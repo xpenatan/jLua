@@ -5,23 +5,25 @@ plugins {
     id("java")
 }
 
-val luaRuntimeProject = ":lua:desktop:ffm"
 val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
-val luaRuntimeClasspath by configurations.creating {
-    isCanBeConsumed = false
-    isCanBeResolved = true
+val luaBinding = if (examplesUseMavenArtifacts) libs.jluaFfm else project(":lua:bindings:ffm")
+val luaNatives = if (examplesUseMavenArtifacts) {
+    dependencies.variantOf(libs.jluaFfm) { classifier(rootProject.extra["desktopClassifier"] as String) }
+} else {
+    files(project(":lua:bindings:ffm").tasks.named("ffm_desktop_jar"))
 }
 
 dependencies {
     implementation(project(":samples:basic:gdx:gl:core"))
     implementation(libs.gdxBackendLwjgl3)
     implementation(variantOf(libs.gdxPlatform) { classifier("natives-desktop") })
-    luaRuntimeClasspath(project(luaRuntimeProject))
+    implementation(luaBinding)
+    runtimeOnly(luaNatives)
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 val sampleMainClass = "lua.sample.gdx.gl.desktop.LuaGdxDesktopLauncher"
@@ -30,10 +32,6 @@ tasks.register("lua_gdx_desktop_ffm_build") {
     group = "samples"
     description = "Builds the jLua libGDX OpenGL desktop FFM sample."
     dependsOn("classes")
-    if(!examplesUseMavenArtifacts) {
-        dependsOn("$luaRuntimeProject:jar")
-    }
-    inputs.files(luaRuntimeClasspath)
 }
 
 tasks.register<JavaExec>("lua_gdx_desktop_ffm_run") {
@@ -41,7 +39,7 @@ tasks.register<JavaExec>("lua_gdx_desktop_ffm_run") {
     description = "Runs the jLua libGDX OpenGL desktop FFM sample."
     dependsOn("lua_gdx_desktop_ffm_build")
     mainClass.set(sampleMainClass)
-    classpath = luaRuntimeClasspath + sourceSets["main"].runtimeClasspath
+    classpath = sourceSets["main"].runtimeClasspath
     javaLauncher.set(javaToolchains.launcherFor {
         languageVersion.set(JavaLanguageVersion.of(25))
     })

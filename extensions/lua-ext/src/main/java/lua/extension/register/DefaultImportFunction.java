@@ -7,10 +7,10 @@ import lua.LuaTypes;
 /**
  * Function that can only contains 1 string parameter.
  */
-public abstract class DefaultImportFunction extends LuaFunction implements ImportListener {
+public abstract class DefaultImportFunction implements LuaFunction, ImportListener {
 
     @Override
-    final public int onCall(LuaState luaState) {
+    final public int invoke(LuaState luaState) {
         int params = luaState.lua_gettop();
         boolean argError = false;
         if(params != 1) {

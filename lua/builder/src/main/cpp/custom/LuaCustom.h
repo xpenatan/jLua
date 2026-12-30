@@ -11,7 +11,8 @@ extern "C" {
 #include <iostream>
 #include <string>
 #include <vector>
-#include "RuntimeHelper.h"
+#include <functional>
+#include <utility>
 
 class LuaState;
 
@@ -62,10 +63,12 @@ public:
     LuaBuffer() = default;
 };
 
-class LuaFunction {
+// A registration owns one jParser callback slot for the lifetime of its Lua closures.
+class LuaFunctionRegistration {
+    std::function<int(LuaState*)> callback;
 public:
-    virtual ~LuaFunction() = default;
-    virtual int onCall(LuaState* luaState) = 0;
+    void setCallback(std::function<int(LuaState*)> listener) { callback = std::move(listener); }
+    int onCall(LuaState* state) const { return callback ? callback(state) : 0; }
 };
 
 static int lua_function2(lua_State* L);
@@ -84,7 +87,7 @@ public:
 
     // State and stack management
     void x_lua_close()                                        { if (L != NULL) { lua_close(L); L = NULL; } }
-    LuaState* x_lua_newthread()                               { lua_State* state = lua_newthread(L); return state == NULL ? NULL : new LuaState(state); }
+    LuaState x_lua_newthread()                                { return LuaState(lua_newthread(L)); }
     int x_lua_closethread(LuaState* from)                     { return lua_closethread(L, from == NULL ? NULL : from->L); }
     int x_lua_absindex(int idx)                               { return lua_absindex(L, idx); }
     int x_lua_gettop()                                        { return lua_gettop(L); }
@@ -109,7 +112,7 @@ public:
     const void* x_lua_tolstring(int index)                    { const char* result = lua_tolstring(L, index, &lastStringLength); return result; }
     lua_Unsigned x_lua_rawlen(int index)                      { return lua_rawlen(L, index); }
     void* x_lua_touserdata(int index)                         { return lua_touserdata(L, index); }
-    LuaState* x_lua_tothread(int index)                       { lua_State* state = lua_tothread(L, index); return state == NULL ? NULL : new LuaState(state); }
+    LuaState x_lua_tothread(int index)                        { return LuaState(lua_tothread(L, index)); }
     const void* x_lua_topointer(int index)                    { return lua_topointer(L, index); }
 
     // Convenience type checks
@@ -134,7 +137,7 @@ public:
     std::string x_lua_pushlstring(const char* string, size_t length) { size_t safeLength = luaBoundedStringLength(string, length); return luaCopyString(lua_pushlstring(L, string, safeLength), safeLength); }
     std::string x_lua_pushstring(const char* string)          { return luaCopyString(lua_pushstring(L, string)); }
     std::string x_lua_pushliteral(const char* string)         { return luaCopyString(lua_pushstring(L, string)); }
-    void x_lua_pushcclosure(LuaFunction* callback, int n) {
+    void x_lua_pushcclosure(LuaFunctionRegistration* callback, int n) {
         if (callback == NULL) {
             lua_pushnil(L);
             return;
@@ -143,7 +146,7 @@ public:
         lua_rotate(L, -(n + 1), 1);
         lua_pushcclosure(L, lua_function2, 1 + n);
     }
-    void x_lua_pushcfunction(LuaFunction* callback) {
+    void x_lua_pushcfunction(LuaFunctionRegistration* callback) {
         if (callback == NULL) {
             lua_pushnil(L);
             return;
@@ -226,7 +229,7 @@ public:
     void x_lua_remove(int index)                              { lua_remove(L, index); }
     void x_lua_replace(int index)                             { lua_replace(L, index); }
     void x_lua_pushglobaltable()                              { lua_pushglobaltable(L); }
-    void x_lua_register(const char* name, LuaFunction* callback) { x_lua_pushcfunction(callback); lua_setglobal(L, name); }
+    void x_lua_register(const char* name, LuaFunctionRegistration* callback) { x_lua_pushcfunction(callback); lua_setglobal(L, name); }
     // The trampoline occupies native upvalue 1. Hide it so Java callbacks see
     // the same 1-based user-upvalue indices as an ordinary lua_CFunction.
     int x_lua_upvalueindex(int i)                             { return lua_upvalueindex(i + 1); }
@@ -319,14 +322,14 @@ public:
     int x_luaL_loadbuffer(const char* buffer, size_t size, const char* name) { return luaL_loadbuffer(L, buffer, luaBoundedStringLength(buffer, size), name); }
     int x_luaL_loadstring(const char* string)                 { return luaL_loadstring(L, string); }
     static void* x_luaL_alloc(void* userData, void* pointer, size_t oldSize, size_t newSize) { return luaL_alloc(userData, pointer, oldSize, newSize); }
-    static LuaState* x_luaL_newstate()                        { lua_State* state = luaL_newstate(); return state == NULL ? NULL : new LuaState(state); }
+    static LuaState x_luaL_newstate()                         { return LuaState(luaL_newstate()); }
     unsigned x_luaL_makeseed()                               { return luaL_makeseed(L); }
     lua_Integer x_luaL_len(int index)                         { return luaL_len(L, index); }
     std::string x_luaL_gsub(const char* string, const char* pattern, const char* replacement) { return luaCopyString(luaL_gsub(L, string, pattern, replacement)); }
     int x_luaL_getmetafield(int objectIndex, const char* eventName) { return luaL_getmetafield(L, objectIndex, eventName); }
     int x_luaL_getmetatable(const char* typeName)             { return luaL_getmetatable(L, typeName); }
     int x_luaL_getsubtable(int index, const char* fieldName)  { return luaL_getsubtable(L, index, fieldName); }
-    void x_luaL_requiref(const char* moduleName, LuaFunction* openFunction, int global) {
+    void x_luaL_requiref(const char* moduleName, LuaFunctionRegistration* openFunction, int global) {
         // luaL_requiref accepts a bare lua_CFunction, while Java callbacks use
         // a closure whose private first upvalue stores the callback object.
         // Reproduce luaL_requiref's documented stack operations so that the
@@ -615,7 +618,7 @@ static void validate(lua_State* L, LuaState* lua) {
 }
 
 static int lua_function2(lua_State* L) {
-    LuaFunction* function = static_cast<LuaFunction*>(
+    LuaFunctionRegistration* function = static_cast<LuaFunctionRegistration*>(
             lua_touserdata(L, lua_upvalueindex(1))
     );
     if (function == NULL) {

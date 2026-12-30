@@ -1,7 +1,7 @@
 import java.io.File
 import java.util.Properties
 
-abstract class StageGdxJniLibs : Copy() {
+abstract class StageGdxJniLibs : Sync() {
     @get:OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 }
@@ -11,54 +11,62 @@ plugins {
 }
 
 group = "lua.sample.gdx.gl.android"
+val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
 
-val gdxNativeClassifiers = linkedMapOf(
-    "armeabi-v7a" to "natives-armeabi-v7a",
-    "arm64-v8a" to "natives-arm64-v8a",
-    "x86" to "natives-x86",
-    "x86_64" to "natives-x86_64"
-)
-val gdxNativeConfigurations = gdxNativeClassifiers.keys.associateWith { abi ->
-    configurations.create("gdxNatives${abi.replace("-", "").replace("_", "")}") {
-        isCanBeConsumed = false
-        isCanBeResolved = true
-    }
+val gdxNatives = configurations.create("gdxNatives") {
+    isCanBeConsumed = false
+    isCanBeResolved = true
 }
+
 val stageGdxJniLibs = tasks.register<StageGdxJniLibs>("stageGdxJniLibs") {
-    outputDirectory.convention(layout.buildDirectory.dir("generated/gdxJniLibs"))
-    gdxNativeConfigurations.forEach { (abi, configuration) ->
-        from(configuration.incoming.artifactView { }.files.elements.map { files ->
-            files.map { zipTree(it.asFile) }
+    outputDirectory.set(layout.buildDirectory.dir("generated/gdxJniLibs"))
+    fun includeAbi(abi: String) {
+        from(gdxNatives.elements.map { files ->
+            zipTree(files.single { it.asFile.name.endsWith("-natives-$abi.jar") }.asFile)
         }) {
-            include("*.so")
+            include("libgdx.so")
             into(abi)
         }
     }
+    includeAbi("armeabi-v7a")
+    includeAbi("arm64-v8a")
+    includeAbi("x86")
+    includeAbi("x86_64")
     into(outputDirectory)
-    doFirst {
-        delete(outputDirectory)
+}
+
+if (examplesUseMavenArtifacts) {
+    dependencies {
+        implementation(libs.jluaJni)
+        runtimeOnly(variantOf(libs.jluaJni) { classifier("android-arm64-v8a") })
+        runtimeOnly(variantOf(libs.jluaJni) { classifier("android-armeabi-v7a") })
+        runtimeOnly(variantOf(libs.jluaJni) { classifier("android-x86") })
+        runtimeOnly(variantOf(libs.jluaJni) { classifier("android-x86_64") })
     }
-    doLast {
-        val missing = gdxNativeClassifiers.keys.filter { abi ->
-            !outputDirectory.get().file("$abi/libgdx.so").asFile.isFile
+} else {
+    val jniClassifiers = project(":lua:bindings:jni").layout.buildDirectory.dir("classifiers")
+    val androidAbi = providers.gradleProperty("androidAbi").getOrElse("*")
+    val luaNatives = fileTree(jniClassifiers) {
+        include("android-$androidAbi.jar")
+    }.builtBy(project(":lua:builder").tasks.named("jni_android_release"))
+    dependencies {
+        implementation(project(":lua:bindings:jni")) {
+            attributes {
+                attribute(Attribute.of("com.github.xpenatan.jparser.target", String::class.java), "bindings")
+            }
         }
-        if(missing.isNotEmpty()) {
-            throw GradleException("Missing libGDX Android native libraries for ABI(s): ${missing.joinToString()}")
-        }
+        runtimeOnly(luaNatives)
     }
 }
 
 dependencies {
     implementation(project(":samples:basic:gdx:gl:core"))
-    implementation(project(":lua:android:jni"))
     implementation(libs.gdxBackendAndroid)
 
-    gdxNativeClassifiers.forEach { (abi, classifier) ->
-        add(
-            gdxNativeConfigurations.getValue(abi).name,
-            variantOf(libs.gdxPlatform) { classifier(classifier) }
-        )
-    }
+    gdxNatives(variantOf(libs.gdxPlatform) { classifier("natives-armeabi-v7a") })
+    gdxNatives(variantOf(libs.gdxPlatform) { classifier("natives-arm64-v8a") })
+    gdxNatives(variantOf(libs.gdxPlatform) { classifier("natives-x86") })
+    gdxNatives(variantOf(libs.gdxPlatform) { classifier("natives-x86_64") })
 }
 
 android {
@@ -82,8 +90,8 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 
@@ -141,14 +149,11 @@ tasks.register<Exec>("lua_gdx_android_jni_run") {
         "-n",
         "lua.sample.gdx.gl.android/.LuaGdxAndroidActivity"
     )
-    System.getProperties().stringPropertyNames()
-        .filter { it.startsWith("jlua.sample.") }
-        .sorted()
-        .forEach { key ->
-            val value = System.getProperty(key)
-            if(!value.isNullOrBlank()) {
-                command.addAll(listOf("--es", key, value))
-            }
-        }
+    fun forwardSampleProperty(key: String) {
+        val value = providers.gradleProperty(key).orNull ?: System.getProperty(key)
+        if (!value.isNullOrBlank()) command.addAll(listOf("--es", key, value))
+    }
+    forwardSampleProperty("jlua.sample.exitAfterFrames")
+    forwardSampleProperty("jlua.sample.failFast")
     commandLine(command)
 }

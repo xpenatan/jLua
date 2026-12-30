@@ -5,8 +5,8 @@ interface LuaState {
 
     // State and stack management
     void x_lua_close();
-    LuaState x_lua_newthread(); //[-NEW_OBJECT]
-    long x_lua_closethread(LuaState from);
+    [Value] LuaState x_lua_newthread();
+    long x_lua_closethread(LuaState? from);
     long x_lua_absindex(long idx);
     long x_lua_gettop();
     void x_lua_settop(long index);
@@ -23,14 +23,14 @@ interface LuaState {
     long x_lua_isinteger(long index);
     long x_lua_isuserdata(long index);
     long x_lua_type(long index);
-    [Const, Value] NativeString x_lua_typename(long type);
+    [Const] DOMString x_lua_typename(long type);
     double x_lua_tonumberx(long index);
     long long x_lua_tointegerx(long index);
     long x_lua_toboolean(long index);
     [Const] any x_lua_tolstring(long index);
     unsigned long long x_lua_rawlen(long index);
     any x_lua_touserdata(long index);
-    LuaState x_lua_tothread(long index); //[-NEW_OBJECT]
+    [Value] LuaState x_lua_tothread(long index);
     [Const] any x_lua_topointer(long index);
 
     // Convenience type checks
@@ -52,11 +52,11 @@ interface LuaState {
     void x_lua_pushnil();
     void x_lua_pushnumber(double n);
     void x_lua_pushinteger(long long n);
-    [Const, Value] NativeString x_lua_pushlstring([Const] DOMString s, unsigned long long len);
-    [Const, Value] NativeString x_lua_pushstring([Const] DOMString s);
-    [Const, Value] NativeString x_lua_pushliteral([Const] DOMString s);
-    void x_lua_pushcclosure(LuaFunction callback, long n);
-    void x_lua_pushcfunction(LuaFunction callback);
+    [Const] DOMString x_lua_pushlstring([Const] DOMString s, unsigned long long len);
+    [Const] DOMString x_lua_pushstring([Const] DOMString s);
+    [Const] DOMString x_lua_pushliteral([Const] DOMString s);
+    void x_lua_pushcclosure(LuaFunctionRegistration callback, long n);
+    void x_lua_pushcfunction(LuaFunctionRegistration callback);
     void x_lua_pushboolean(long value);
     void x_lua_pushlightuserdata(any pointer);
     long x_lua_pushthread();
@@ -89,7 +89,7 @@ interface LuaState {
     // Calls, coroutines, warnings, and GC
     void x_lua_call(long nargs, long nresults);
     long x_lua_pcall(long nargs, long nresults, long msgh);
-    long x_lua_resume(LuaState from, long nargs);
+    long x_lua_resume(LuaState? from, long nargs);
     long x_lua_status();
     long x_lua_isyieldable();
     long x_lua_yield(long nresults);
@@ -101,20 +101,20 @@ interface LuaState {
     long x_lua_next(long index);
     void x_lua_concat(long n);
     void x_lua_len(long index);
-    [Const, Value] NativeString x_lua_numbertocstring(long index);
+    [Const] DOMString x_lua_numbertocstring(long index);
     long x_lua_numbertointeger(double number);
     unsigned long long x_lua_stringtonumber([Const] DOMString string);
     void x_lua_toclose(long index);
     void x_lua_closeslot(long index);
     long long x_lua_tointeger(long index);
     double x_lua_tonumber(long index);
-    [Const, Value] NativeString x_lua_tostring(long index);
+    [Const] DOMString x_lua_tostring(long index);
     void x_lua_pop(long n);
     void x_lua_insert(long index);
     void x_lua_remove(long index);
     void x_lua_replace(long index);
     void x_lua_pushglobaltable();
-    void x_lua_register([Const] DOMString name, LuaFunction callback);
+    void x_lua_register([Const] DOMString name, LuaFunctionRegistration callback);
     long x_lua_upvalueindex(long i);
     double x_lua_version();
     [Const] any x_lua_getextraspace();
@@ -122,10 +122,10 @@ interface LuaState {
     // Debug API that does not require a C callback
     long x_lua_getstack(long level, LuaDebug debug);
     long x_lua_getinfo([Const] DOMString what, LuaDebug debug);
-    [Const, Value] NativeString x_lua_getlocal(LuaDebug debug, long n);
-    [Const, Value] NativeString x_lua_setlocal(LuaDebug debug, long n);
-    [Const, Value] NativeString x_lua_getupvalue(long functionIndex, long n);
-    [Const, Value] NativeString x_lua_setupvalue(long functionIndex, long n);
+    [Const] DOMString x_lua_getlocal(LuaDebug debug, long n);
+    [Const] DOMString x_lua_setlocal(LuaDebug debug, long n);
+    [Const] DOMString x_lua_getupvalue(long functionIndex, long n);
+    [Const] DOMString x_lua_setupvalue(long functionIndex, long n);
     any x_lua_upvalueid(long functionIndex, long n);
     void x_lua_upvaluejoin(long functionIndex1, long n1, long functionIndex2, long n2);
     long x_lua_gethookmask();
@@ -161,23 +161,23 @@ interface LuaState {
     long x_luaL_loadbuffer([Const] DOMString buffer, unsigned long long size, [Const] DOMString name);
     long x_luaL_loadstring([Const] DOMString string);
     static any x_luaL_alloc(any userData, any pointer, unsigned long long oldSize, unsigned long long newSize);
-    static LuaState x_luaL_newstate(); //[-NEW_OBJECT]
+    [Value] static LuaState x_luaL_newstate();
     unsigned long x_luaL_makeseed();
     long long x_luaL_len(long index);
-    [Const, Value] NativeString x_luaL_gsub([Const] DOMString string, [Const] DOMString pattern, [Const] DOMString replacement);
+    [Const] DOMString x_luaL_gsub([Const] DOMString string, [Const] DOMString pattern, [Const] DOMString replacement);
     long x_luaL_getmetafield(long objectIndex, [Const] DOMString eventName);
     long x_luaL_getmetatable([Const] DOMString typeName);
     long x_luaL_getsubtable(long index, [Const] DOMString fieldName);
-    void x_luaL_requiref([Const] DOMString moduleName, LuaFunction openFunction, long global);
-    void x_luaL_traceback(LuaState from, [Const] DOMString message, long level);
+    void x_luaL_requiref([Const] DOMString moduleName, LuaFunctionRegistration openFunction, long global);
+    void x_luaL_traceback(LuaState? from, [Const] DOMString message, long level);
     void x_luaL_checkversion();
 
     // Auxiliary convenience macros that map safely to Java
     void x_luaL_argcheck(long condition, long arg, [Const] DOMString extraMessage);
     void x_luaL_argexpected(long condition, long arg, [Const] DOMString typeName);
-    [Const, Value] NativeString x_luaL_checkstring(long arg);
-    [Const, Value] NativeString x_luaL_optstring(long arg, [Const] DOMString defaultValue);
-    [Const, Value] NativeString x_luaL_typename(long index);
+    [Const] DOMString x_luaL_checkstring(long arg);
+    [Const] DOMString x_luaL_optstring(long arg, [Const] DOMString defaultValue);
+    [Const] DOMString x_luaL_typename(long index);
     long x_luaL_dofile([Const] DOMString filename);
     long x_luaL_dostring([Const] DOMString string);
     void x_luaL_pushfail();
@@ -224,8 +224,8 @@ interface LuaState {
     long long getLastIntegerConversion();
     unsigned long long getLastStringLength();
 
-    [Const, Value] NativeString dumpStack();
-    [Const, Value] NativeString dumpTable();
+    [Const] DOMString dumpStack();
+    [Const] DOMString dumpTable();
 
     static void setIntToVoid(any pointer, long value);
     static long getIntFromVoid(any pointer);
@@ -239,10 +239,10 @@ interface LuaDebug {
     void LuaDebug();
 
     long getEvent();
-    [Const, Value] NativeString getName();
-    [Const, Value] NativeString getNameWhat();
-    [Const, Value] NativeString getWhat();
-    [Const, Value] NativeString getSource();
+    [Const] DOMString getName();
+    [Const] DOMString getNameWhat();
+    [Const] DOMString getWhat();
+    [Const] DOMString getSource();
     unsigned long long getSourceLength();
     long getCurrentLine();
     long getLineDefined();
@@ -254,7 +254,7 @@ interface LuaDebug {
     long getIsTailCall();
     long getFirstTransferredValue();
     long getTransferredValueCount();
-    [Const, Value] NativeString getShortSource();
+    [Const] DOMString getShortSource();
 };
 
 interface LuaBuffer {
@@ -267,5 +267,10 @@ interface LuaFunction {
 [JSImplementation="LuaFunction"]
 interface LuaFunctionImpl {
     void LuaFunctionImpl();
-    long onCall(LuaState luaState);
+    long invoke(LuaState luaState);
+};
+
+interface LuaFunctionRegistration {
+    void LuaFunctionRegistration();
+    void setCallback(LuaFunction listener);
 };
